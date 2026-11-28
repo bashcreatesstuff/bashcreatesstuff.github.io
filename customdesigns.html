@@ -584,6 +584,11 @@
   #colour-step .color-chip.selected span:not(.stock-badge) { color: var(--text, #f0f0fa); }
   .builder-note { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 8px; }
   .builder-note[hidden] { display: none; }
+  /* Phase Shift lamp swatch: a black D20 face whose glow fades through colours */
+  .lamp-face { width: 46px; height: 46px; flex-shrink: 0; overflow: visible; }
+  .lamp-face-body { fill: #111; stroke: #ff2d55; stroke-width: 4; stroke-linejoin: round; animation: lampHue 4s linear infinite; }
+  .lamp-face-num { fill: #ff2d55; font-weight: 800; text-anchor: middle; filter: drop-shadow(0 0 4px #ff2d55); animation: lampHue 4s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .lamp-face-body, .lamp-face-num { animation: none; } }
   /* Die-shaped swatches: the script swaps the circles for a D20 face (triangle) or D12 face (pentagon) */
   .color-swatch.die, .swatch-legend-swatch.die { width: 42px; height: 42px; border: none; border-radius: 0; overflow: visible; background: none !important; }
   .swatch-legend-swatch.die { width: 50px; height: 50px; }
@@ -969,7 +974,10 @@
         </div>
           </div>
           <div class="builder-note" id="lamp-note" hidden>
-            <div class="color-swatch lamp"></div>
+            <svg class="lamp-face" viewBox="0 0 100 100" aria-hidden="true">
+              <polygon class="lamp-face-body" points="50,4 97,90 3,90"/>
+              <text class="lamp-face-num" x="50" y="76" font-size="30">20</text>
+            </svg>
             <p>The lamp comes in one look: a black body lit from inside by LEDs that fade through colours on their own.</p>
           </div>
           <div class="builder-note" id="d12-note" hidden>

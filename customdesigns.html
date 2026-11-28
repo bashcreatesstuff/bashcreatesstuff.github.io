@@ -567,6 +567,31 @@
   .reviews-link:hover { text-decoration: underline; }
   @media (max-width: 860px) { .reviews-quotes { grid-template-columns: 1fr; } }
 
+  /* Build your vault */
+  .builder { margin-top: 0.4rem; }
+  .builder-step { display: flex; align-items: center; gap: 0.5rem; font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--text, #f0f0fa); margin: 0.9rem 0 0.55rem; }
+  .builder-step span { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.7rem; }
+  .builder-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .builder-item { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 0.6rem 0.7rem; background: transparent; border: 1px solid var(--border); border-radius: 10px; color: var(--text, #f0f0fa); font: inherit; text-align: left; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+  .builder-item:hover { border-color: var(--muted); }
+  .builder-item.selected { border-color: var(--accent); background: rgba(124,111,224,0.14); }
+  .builder-item-name { font-size: 0.78rem; font-weight: 600; line-height: 1.25; }
+  .builder-item-price { font-family: 'Space Mono', monospace; font-size: 1rem; font-weight: 700; color: var(--accent); }
+  .builder-item-soon { font-family: inherit; font-size: 0.65rem; font-weight: 500; color: var(--muted); }
+  #colour-step .color-chip { cursor: pointer; padding: 3px; border-radius: 10px; border: 1px solid transparent; }
+  #colour-step .color-chip:hover .color-swatch { border-color: var(--muted); }
+  #colour-step .color-chip.selected { border-color: var(--accent); background: rgba(124,111,224,0.14); }
+  #colour-step .color-chip.selected span:not(.stock-badge) { color: var(--text, #f0f0fa); }
+  .builder-note { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 8px; }
+  .builder-note[hidden] { display: none; }
+  .builder-note p { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
+  .builder-note .color-swatch { flex-shrink: 0; }
+  .builder-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.9rem; padding: 0.7rem 0.9rem; border: 1px solid var(--accent); border-radius: 8px; font-size: 0.8rem; }
+  .builder-summary #builder-pick { color: var(--text, #f0f0fa); }
+  .builder-cta { background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.78rem; padding: 0.45rem 0.9rem; border-radius: 6px; white-space: nowrap; }
+  .builder-cta:hover { background: #6a5ed0; }
+  @media (max-width: 520px) { .builder-items { grid-template-columns: 1fr; } }
+
   /* D12 teaser */
   .tile-forge { padding: 1.4rem 1.6rem; display: flex; align-items: center; gap: 1.6rem; border-color: var(--accent); }
   .forge-icon { width: 110px; height: 110px; flex-shrink: 0; color: var(--accent); }
@@ -859,10 +884,24 @@
         <h1>Dice Vaults /<br>Phase Shift RGB Lamp</h1>
         <p class="tagline">These giant dice measure about 7 inches tall and are big enough for a proper dice hoard. They also make a great conversation starter and decoration piece for your TTRPG space.</p>
         <p class="blurb">Every Dice Vault is designed from scratch, 3D printed, and assembled by hand. No AI used in the design process from start to finish.</p>
-        <div class="prices">
-          <span><strong>$40</strong>Dice Vault</span>
-          <span><strong>$55</strong>Phase Shift RGB Lamp</span>
-        </div>
+        <div class="builder" id="builder">
+          <h2 class="builder-step"><span>1</span>Pick your loot</h2>
+          <div class="builder-items" role="radiogroup" aria-label="Pick your loot">
+            <button type="button" class="builder-item selected" data-item="d20" aria-pressed="true">
+              <span class="builder-item-name">D20 Dice Vault</span>
+              <span class="builder-item-price">$40</span>
+            </button>
+            <button type="button" class="builder-item" data-item="d12" aria-pressed="false">
+              <span class="builder-item-name">D12 Dice Vault</span>
+              <span class="builder-item-price builder-item-soon">On the workbench</span>
+            </button>
+            <button type="button" class="builder-item" data-item="lamp" aria-pressed="false">
+              <span class="builder-item-name">Phase Shift RGB Lamp</span>
+              <span class="builder-item-price">$55</span>
+            </button>
+          </div>
+          <h2 class="builder-step" id="colour-heading"><span>2</span>Pick a colour</h2>
+          <div id="colour-step">
         <div class="swatch-legend">
           <div class="swatch-legend-swatch"></div>
           <div class="swatch-legend-labels">
@@ -913,9 +952,18 @@
             <div class="color-swatch" style="background: linear-gradient(135deg, #27774f 60%, #1a1a1a 60%);"></div>
             <span>Forest Green</span>
           </div>
-          <div class="color-chip" data-colour="phase-shift">
+        </div>
+          </div>
+          <div class="builder-note" id="lamp-note" hidden>
             <div class="color-swatch lamp"></div>
-            <span>Phase Shift RGB Lamp</span>
+            <p>The lamp comes in one look: a black body lit from inside by LEDs that fade through colours on their own.</p>
+          </div>
+          <div class="builder-note" id="d12-note" hidden>
+            <p>The D12 is still being designed, so there's no price or colour list yet. Email me if you'd like to hear when it's ready.</p>
+          </div>
+          <div class="builder-summary" aria-live="polite">
+            <span id="builder-pick">D20 Dice Vault, pick a colour above</span>
+            <a class="builder-cta" id="builder-cta" href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">Email to Order</a>
           </div>
         </div>
         <div class="print-time">
@@ -1136,7 +1184,7 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
-<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span class="page-version">v1.29 &nbsp;·&nbsp; Updated Nov 28, 2026</span></footer>
+<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span class="page-version">v1.30 &nbsp;·&nbsp; Updated Nov 28, 2026</span></footer>
 
 <script>
   (function() {
@@ -1164,6 +1212,85 @@
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') closeLightbox();
     });
+  })();
+
+  // Build your vault: pick an item, then a colour, and the Email to Order link fills itself in
+  (function() {
+    var builder = document.getElementById('builder');
+    if (!builder) return;
+    var items = {
+      d20:  { name: 'D20 Dice Vault', price: '$40', colours: true },
+      d12:  { name: 'D12 Dice Vault', price: null, colours: false },
+      lamp: { name: 'Phase Shift RGB Lamp', price: '$55', colours: false }
+    };
+    var item = 'd20', colour = null;
+    var itemBtns = builder.querySelectorAll('.builder-item');
+    var chips = builder.querySelectorAll('#colour-step .color-chip');
+    var colourStep = document.getElementById('colour-step');
+    var colourHeading = document.getElementById('colour-heading');
+    var lampNote = document.getElementById('lamp-note');
+    var d12Note = document.getElementById('d12-note');
+    var pick = document.getElementById('builder-pick');
+    var cta = document.getElementById('builder-cta');
+
+    function colourName(chip) { return chip.querySelector('span').textContent.trim(); }
+
+    function mail(subject, body) {
+      return 'mailto:info@bashcreates.ca?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
+    }
+
+    function update() {
+      var it = items[item];
+      itemBtns.forEach(function(b) {
+        var on = b.dataset.item === item;
+        b.classList.toggle('selected', on);
+        b.setAttribute('aria-pressed', on);
+      });
+      colourStep.hidden = !it.colours;
+      lampNote.hidden = item !== 'lamp';
+      d12Note.hidden = item !== 'd12';
+      colourHeading.lastChild.textContent = it.colours ? 'Pick a colour' : (item === 'lamp' ? 'Colour' : 'Colours');
+      chips.forEach(function(c) {
+        var on = c === colour;
+        c.classList.toggle('selected', on);
+        c.setAttribute('aria-pressed', on);
+      });
+
+      if (item === 'd12') {
+        pick.textContent = 'D12 Dice Vault, still on the workbench';
+        cta.textContent = 'Ask about the D12';
+        cta.href = mail('D12 Vault', "Hi Kyle, I'd like to hear when the D12 Dice Vault is ready.");
+      } else if (item === 'lamp') {
+        pick.textContent = 'Phase Shift RGB Lamp, $55';
+        cta.textContent = 'Email to Order';
+        cta.href = mail('Phase Shift RGB Lamp Order', "Hi Kyle, I'd like to order a Phase Shift RGB Lamp.");
+      } else if (!colour) {
+        pick.textContent = 'D20 Dice Vault, pick a colour above';
+        cta.textContent = 'Email to Order';
+        cta.href = mail('Custom D20 Dice Order');
+      } else {
+        var name = colourName(colour);
+        var stock = colour.classList.contains('in-stock') ? ' (In Stock)' : '';
+        pick.textContent = name + ' D20 Dice Vault, $40' + stock;
+        cta.textContent = 'Email to Order';
+        cta.href = mail('Custom D20 Dice Order: ' + name, "Hi Kyle, I'd like to order a D20 Dice Vault in " + name + '.');
+      }
+    }
+
+    itemBtns.forEach(function(b) {
+      b.addEventListener('click', function() { item = b.dataset.item; update(); });
+    });
+    chips.forEach(function(c) {
+      c.setAttribute('role', 'button');
+      c.setAttribute('tabindex', '0');
+      c.setAttribute('aria-label', colourName(c) + (c.classList.contains('in-stock') ? ', in stock' : ''));
+      function choose() { colour = (colour === c) ? null : c; update(); }
+      c.addEventListener('click', choose);
+      c.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); }
+      });
+    });
+    update();
   })();
 
   // Some mobile browsers stop a looping video after one play; restart it if so

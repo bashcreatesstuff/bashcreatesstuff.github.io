@@ -12,11 +12,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Custom Designs · Bash Creates</title>
-<meta name="description" content="Giant 3D-printed D20 dice vaults and colour-changing lamps, designed and hand assembled by Kyle in Kamloops, BC. $40 per vault, $55 per lamp.">
+<meta name="description" content="Giant 3D-printed D20 and D12 dice vaults and colour-changing lamps, designed and hand assembled by Kyle in Kamloops, BC. $40 per D20 vault, $35 per D12 vault, $55 per lamp.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bashcreates.ca/customdesigns">
 <meta property="og:title" content="Dice Vaults and Phase Shift RGB Lamps · Bash Creates">
-<meta property="og:description" content="Giant 3D-printed D20 dice vaults and colour-changing lamps, designed and hand assembled by Kyle in Kamloops, BC. $40 per vault, $55 per lamp.">
+<meta property="og:description" content="Giant 3D-printed D20 and D12 dice vaults and colour-changing lamps, designed and hand assembled by Kyle in Kamloops, BC. $40 per D20 vault, $35 per D12 vault, $55 per lamp.">
 <meta property="og:image" content="https://bashcreates.ca/dice-photos/share-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -98,11 +98,11 @@
   .prices strong { color: var(--accent); font-size: 1.15rem; margin-right: 0.35rem; }
   .how-to-order { margin: 1rem 0 0; padding: 0.8rem 0.9rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.8rem; line-height: 1.5; color: var(--muted); }
   .how-to-order h2 { font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--text, #f0f0fa); margin-bottom: 0.4rem; }
-  .how-to-order ol { padding-left: 1.2rem; display: grid; gap: 0.25rem; }
+  .how-to-order ol { padding-left: 1.2rem; display: grid; gap: 0.1rem; }
   .how-to-order a { color: var(--accent); }
   .lamp-details { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 1.6rem 1rem 0.8rem; font-size: 0.8rem; line-height: 1.5; color: #f0f0fa; background: linear-gradient(to top, rgba(10,9,20,0.9), rgba(10,9,20,0)); pointer-events: none; }
   .lamp-details strong, .tile-caption strong { font-family: 'Space Mono', monospace; }
-  .care-note { margin: 1rem 0 0; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; font-size: 0.8rem; line-height: 1.5; color: var(--muted); }
+  .care-note { margin: 0.6rem 0 0; padding: 0.5rem 0 0 0; border: none; border-top: 1px solid var(--border); border-radius: 0; font-size: 0.8rem; line-height: 1.5; color: var(--muted); }
   .care-note strong { color: var(--text, #f0f0fa); font-weight: 600; }
   .print-time {
     display: flex;
@@ -111,6 +111,12 @@
     gap: 0.6rem;
     margin-top: 0.9rem;
   }
+  /* Print time sits beside the main heading to keep the info tile short */
+  .info-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.4rem 1rem; }
+  .info-head .print-time { flex-direction: column; align-items: flex-end; gap: 0.25rem; margin: 1.6rem 0 0.4rem; }
+  .info-head .print-time-label { font-size: 0.7rem; }
+  .info-head .print-time-value { font-size: 1.1rem; }
+  @media (max-width: 520px) { .info-head .print-time { flex-direction: row; align-items: center; margin-top: 0.2rem; } }
   .print-time-label {
     font-size: 0.85rem;
     color: var(--muted);
@@ -567,6 +573,89 @@
   .reviews-link:hover { text-decoration: underline; }
   @media (max-width: 860px) { .reviews-quotes { grid-template-columns: 1fr; } }
 
+  /* Build your vault */
+  .builder { margin-top: 0.2rem; }
+  .builder-step { display: flex; align-items: center; gap: 0.5rem; font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--text, #f0f0fa); margin: 0.55rem 0 0.35rem; }
+  .builder-step span { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.7rem; }
+  .builder-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .builder-item { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 0.45rem 0.7rem; background: transparent; border: 1px solid var(--border); border-radius: 10px; color: var(--text, #f0f0fa); font: inherit; text-align: left; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+  .builder-item:hover { border-color: var(--muted); }
+  .builder-item.selected { border-color: var(--accent); background: rgba(124,111,224,0.14); }
+  .builder-item-name { font-size: 0.78rem; font-weight: 600; line-height: 1.25; }
+  .builder-item-price { font-family: 'Space Mono', monospace; font-size: 1rem; font-weight: 700; color: var(--accent); }
+  .builder-item-soon { font-family: inherit; font-size: 0.65rem; font-weight: 500; color: var(--muted); }
+  #colour-step .color-chip { cursor: pointer; padding: 3px; border-radius: 10px; border: 1px solid transparent; }
+  #colour-step .color-chip:hover .color-swatch { border-color: var(--muted); }
+  #colour-step .color-chip.selected { border-color: var(--accent); background: rgba(124,111,224,0.14); }
+  #colour-step .color-chip.selected span:not(.stock-badge) { color: var(--text, #f0f0fa); }
+  .builder-note { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 8px; }
+  .builder-note[hidden] { display: none; }
+  .builder-item, #colour-step .color-chip, .builder-cta { -webkit-tap-highlight-color: transparent; }
+  .step2-area { display: grid; }
+  .step2-area > * { grid-area: 1 / 1; }
+  .step2-area > .builder-note { align-self: stretch; flex-direction: column; justify-content: center; text-align: center; gap: 0.9rem; padding: 1rem 1.5rem; }
+  .step2-area .lamp-face { width: 96px; height: 96px; }
+  .step2-area .builder-note p { max-width: 30rem; }
+  .step2-area .is-off, .builder-step-row .is-off { visibility: hidden; }
+  /* Phase Shift lamp swatch: a black D20 face whose glow fades through colours */
+  .lamp-face { width: 46px; height: 46px; flex-shrink: 0; overflow: visible; }
+  .lamp-face-body { fill: #111; stroke: #ff2d55; stroke-width: 4; stroke-linejoin: round; animation: lampHue 4s linear infinite; }
+  .lamp-face-num { fill: #ff2d55; font-weight: 800; text-anchor: middle; filter: drop-shadow(0 0 4px #ff2d55); animation: lampHue 4s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .lamp-face-body, .lamp-face-num { animation: none; } }
+  /* Die-shaped swatches: the script swaps the circles for a D20 face (triangle) or D12 face (pentagon) */
+  .color-swatch.die, .swatch-legend-swatch.die { width: 46px; height: 46px; border: none; border-radius: 0; overflow: visible; background: none !important; }
+  .swatch-legend-swatch.die { width: 30px; height: 30px; }
+  /* Tighter colour grid once the die faces are drawn */
+  #colour-step .colors-row { grid-template-columns: repeat(6, 1fr); grid-auto-rows: auto; gap: 0; margin-top: 0; align-items: stretch; }
+  /* Every chip fills its row, so the lines under a row all sit at the same height */
+  #colour-step .color-chip { align-self: stretch; justify-content: flex-start; }
+  /* Short divider lines between every swatch; they stop short of each other so they never meet at the corners */
+  #colour-step .color-chip::before, #colour-step .color-chip::after { content: ''; position: absolute; background: rgba(124,111,224,0.4); pointer-events: none; }
+  #colour-step .color-chip::after { top: 14%; bottom: 14%; right: -1px; width: 1px; }
+  #colour-step .color-chip::before { left: 14%; right: 14%; bottom: -1px; height: 1px; }
+  #colour-step .color-chip:nth-child(6n)::after { display: none; }
+  #colour-step .color-chip:nth-child(n+13)::before { display: none; }
+  #colour-step .color-chip { gap: 2px; padding: 3px 1px; width: 100%; }
+  #colour-step .color-chip span:not(.stock-badge) { line-height: 1.2; }
+  #colour-step .color-chip { position: relative; }
+  /* In Stock pill tucks into the top corner of its chip so it doesn't add a row */
+  #colour-step .stock-badge { position: absolute; top: 1px; right: 1px; padding: 3px 5px; font-size: 0.5rem !important; background: rgba(10, 30, 22, 0.9); }
+  .builder-step-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+  .builder-step-row .swatch-legend { margin: 0.6rem 0 0.4rem; gap: 6px; }
+  .builder-step-row .swatch-legend[hidden] { display: none; }
+  .builder-step-row .swatch-legend-labels { gap: 2px; }
+  #colour-step .color-chip span:not(.stock-badge) { font-size: 0.58rem; white-space: nowrap; letter-spacing: -0.01em; }
+  @media (max-width: 520px) {
+    #colour-step .colors-row { grid-template-columns: repeat(4, 1fr); }
+    #colour-step .color-chip:nth-child(6n)::after, #colour-step .color-chip:nth-child(n+13)::before { display: block; }
+    #colour-step .color-chip:nth-child(4n)::after, #colour-step .color-chip:nth-child(n+17)::before { display: none; }
+    #colour-step .color-chip:last-child::after { display: none; }
+    /* On phones the lamp box shrinks to fit instead of keeping the colour grid's height */
+    .step2-area .is-off { display: none; }
+    .step2-area > .builder-note { padding: 1.2rem 1rem; }
+    /* Let long names wrap on phones so they don't run into the next swatch */
+    #colour-step .color-chip span:not(.stock-badge) { white-space: normal; line-height: 1.15; }
+    .builder-items { grid-template-columns: repeat(3, 1fr) !important; gap: 6px; }
+    .builder-item { padding: 0.45rem 0.5rem; }
+    .builder-item-name { font-size: 0.7rem; }
+    .builder-step-row .swatch-legend { display: none; }
+  }
+  .color-swatch.die svg, .swatch-legend-swatch.die svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .die-face { stroke: var(--border); stroke-width: 3; stroke-linejoin: round; }
+  .die-num { font-weight: 800; text-anchor: middle; }
+  .color-chip.in-stock .die-face { stroke: #3ecf8e; stroke-width: 5; }
+  #colour-step .color-chip:hover .die-face { stroke: var(--muted); }
+  #colour-step.hide-stock .stock-badge { visibility: hidden; }
+  #colour-step.hide-stock .color-chip.in-stock .die-face { stroke: var(--border); stroke-width: 3; }
+  #colour-step.hide-stock .color-chip.in-stock:hover .die-face { stroke: var(--muted); }
+  .builder-note p { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
+  .builder-note .color-swatch { flex-shrink: 0; }
+  .builder-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0; padding: 0.5rem 0.5rem 0.5rem 0.9rem; border: 1px solid var(--accent); border-radius: 8px; font-size: 0.8rem; }
+  .builder-summary #builder-pick { color: var(--text, #f0f0fa); }
+  .builder-cta { background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.78rem; padding: 0.45rem 0.9rem; border-radius: 6px; white-space: nowrap; }
+  .builder-cta:hover { background: #6a5ed0; }
+  @media (max-width: 520px) { .builder-items { grid-template-columns: 1fr; } }
+
   /* D12 teaser */
   .tile-forge { padding: 1.4rem 1.6rem; display: flex; align-items: center; gap: 1.6rem; border-color: var(--accent); }
   .forge-icon { width: 110px; height: 110px; flex-shrink: 0; color: var(--accent); }
@@ -575,6 +664,9 @@
   .forge-text p:last-child { margin-bottom: 0; }
   .forge-status { display: inline-block; font-size: 0.65rem; letter-spacing: 0.03em; border: 1px solid var(--accent); color: var(--accent); padding: 3px 9px; border-radius: 20px; }
   .forge-note a { color: var(--accent); }
+  .forge-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin-top: 0.8rem; }
+  .forge-price { font-family: 'Space Mono', monospace; font-size: 0.9rem; color: var(--text, #f0f0fa); }
+  .forge-price strong { color: var(--accent); font-size: 1.15rem; margin-right: 0.35rem; }
   @media (max-width: 520px) {
     .tile-forge { flex-direction: column; align-items: flex-start; gap: 1rem; }
     .forge-icon { width: 70px; height: 70px; }
@@ -856,86 +948,149 @@
     <div class="tile tile-2x2">
       <span class="badge-new">New &amp; Improved design for 2026!</span>
       <div class="tile-pad">
-        <h1>Dice Vaults /<br>Phase Shift RGB Lamp</h1>
+        <div class="info-head">
+          <h1>Dice Vaults /<br>Phase Shift RGB Lamp</h1>
+          <div class="print-time">
+            <span class="print-time-label">Total print time:</span>
+            <span class="print-time-readout">
+              <span class="print-time-value">~9hr 45min</span>
+              <span class="print-time-suffix">per die</span>
+            </span>
+          </div>
+        </div>
         <p class="tagline">These giant dice measure about 7 inches tall and are big enough for a proper dice hoard. They also make a great conversation starter and decoration piece for your TTRPG space.</p>
-        <p class="blurb">Every Dice Vault is designed from scratch, 3D printed, and assembled by hand. No AI used in the design process from start to finish.</p>
-        <div class="prices">
-          <span><strong>$40</strong>Dice Vault</span>
-          <span><strong>$55</strong>Phase Shift RGB Lamp</span>
-        </div>
-        <div class="swatch-legend">
-          <div class="swatch-legend-swatch"></div>
-          <div class="swatch-legend-labels">
-            <span class="swatch-legend-face">Body colour (top-left)</span>
-            <span class="swatch-legend-text">Text colour (bottom-right)</span>
+        <p class="blurb">Every Dice Vault is designed from scratch, 3D printed, and assembled by hand. No AI used on the vault design process from start to finish.</p>
+        <div class="builder" id="builder">
+          <h2 class="builder-step"><span>1</span>Pick your loot</h2>
+          <div class="builder-items" role="radiogroup" aria-label="Pick your loot">
+            <button type="button" class="builder-item selected" data-item="d20" aria-pressed="true">
+              <span class="builder-item-name">D20 Dice Vault</span>
+              <span class="builder-item-price">$40</span>
+            </button>
+            <button type="button" class="builder-item" data-item="d12" aria-pressed="false">
+              <span class="builder-item-name">D12 Dice Vault</span>
+              <span class="builder-item-price">$35</span>
+            </button>
+            <button type="button" class="builder-item" data-item="lamp" aria-pressed="false">
+              <span class="builder-item-name">Phase Shift RGB Lamp</span>
+              <span class="builder-item-price">$55</span>
+            </button>
           </div>
-        </div>
+          <div class="builder-step-row">
+            <h2 class="builder-step" id="colour-heading"><span>2</span>Pick a colour</h2>
+            <div class="swatch-legend" id="swatch-legend">
+              <div class="swatch-legend-swatch"></div>
+              <div class="swatch-legend-labels">
+                <span class="swatch-legend-face">Body colour</span>
+                <span class="swatch-legend-text">Number colour</span>
+              </div>
+            </div>
+          </div>
+          <div class="step2-area">
+          <div id="colour-step">
         <div class="colors-row">
-          <div class="color-chip" data-colour="eldritch-purple">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #2a2a2a 60%, #6b21a8 60%);"></div>
-            <span>Eldritch Purple</span>
-          </div>
-          <div class="color-chip" data-colour="midnight-blue">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #1c1c2e 60%, #2b46c9 60%);"></div>
-            <span>Midnight Blue</span>
-          </div>
-          <div class="color-chip" data-colour="shadow-red">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #c81e1e 60%);"></div>
-            <span>Shadow Red</span>
-          </div>
-          <div class="color-chip" data-colour="acid-green">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #7ed321 60%);"></div>
-            <span>Acid Green</span>
-          </div>
-          <div class="color-chip" data-colour="lavender-mist">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #c9a3dc 60%, #ffffff 60%);"></div>
-            <span>Lavender Mist</span>
-          </div>
-          <div class="color-chip" data-colour="ember-orange">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #e07820 60%, #1a1a1a 60%);"></div>
-            <span>Ember Orange</span>
-          </div>
-          <div class="color-chip in-stock" data-colour="pixie-pink">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #ff2d87 60%, #ffffff 60%);"></div>
-            <span>Pixie Pink</span>
-            <span class="stock-badge">In Stock</span>
-          </div>
-          <div class="color-chip" data-colour="dragon-red">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #cc2222 60%, #1a1a1a 60%);"></div>
-            <span>Dragon Red</span>
-          </div>
-          <div class="color-chip in-stock" data-colour="arcane-blue">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #3355bb 60%, #1a1a1a 60%);"></div>
-            <span>Arcane Blue</span>
-            <span class="stock-badge">In Stock</span>
-          </div>
-          <div class="color-chip" data-colour="forest-green">
-            <div class="color-swatch" style="background: linear-gradient(135deg, #27774f 60%, #1a1a1a 60%);"></div>
-            <span>Forest Green</span>
-          </div>
-          <div class="color-chip" data-colour="phase-shift">
-            <div class="color-swatch lamp"></div>
-            <span>Phase Shift RGB Lamp</span>
-          </div>
+          <!-- Colours run in pairs: each colour, then its flip (body and number colours swapped) -->
+              <div class="color-chip" data-colour="eldritch-purple">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #2a2a2a 60%, #6b21a8 60%);"></div>
+                <span>Eldritch Purple</span>
+              </div>
+              <div class="color-chip" data-colour="hex-violet">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #6b21a8 60%, #1a1a1a 60%);"></div>
+                <span>Hex Violet</span>
+              </div>
+              <div class="color-chip" data-colour="midnight-blue">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #1c1c2e 60%, #2b46c9 60%);"></div>
+                <span>Midnight Blue</span>
+              </div>
+              <div class="color-chip in-stock" data-colour="arcane-blue">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #3355bb 60%, #1a1a1a 60%);"></div>
+                <span>Arcane Blue</span>
+                <span class="stock-badge">In Stock</span>
+              </div>
+              <div class="color-chip" data-colour="shadow-red">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #c81e1e 60%);"></div>
+                <span>Shadow Red</span>
+              </div>
+              <div class="color-chip" data-colour="dragon-red">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #cc2222 60%, #1a1a1a 60%);"></div>
+                <span>Dragon Red</span>
+              </div>
+              <div class="color-chip" data-colour="acid-green">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #7ed321 60%);"></div>
+                <span>Acid Green</span>
+              </div>
+              <div class="color-chip" data-colour="ooze-green">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #7ed321 60%, #1a1a1a 60%);"></div>
+                <span>Ooze Green</span>
+              </div>
+              <div class="color-chip" data-colour="forest-green">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #27774f 60%, #1a1a1a 60%);"></div>
+                <span>Forest Green</span>
+              </div>
+              <div class="color-chip" data-colour="deepwood-green">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #27774f 60%);"></div>
+                <span>Deepwood Green</span>
+              </div>
+              <div class="color-chip" data-colour="ember-orange">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #e07820 60%, #1a1a1a 60%);"></div>
+                <span>Ember Orange</span>
+              </div>
+              <div class="color-chip" data-colour="smoldering-ember">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #e07820 60%);"></div>
+                <span>Smoldering Ember</span>
+              </div>
+              <div class="color-chip in-stock" data-colour="pixie-pink">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #f5547c 60%, #ffffff 60%);"></div>
+                <span>Pixie Pink</span>
+                <span class="stock-badge">In Stock</span>
+              </div>
+              <div class="color-chip" data-colour="fairy-dust">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #ffffff 60%, #f5547c 60%);"></div>
+                <span>Fairy Dust</span>
+              </div>
+              <div class="color-chip" data-colour="lavender-mist">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #c9a3dc 60%, #ffffff 60%);"></div>
+                <span>Lavender Mist</span>
+              </div>
+              <div class="color-chip" data-colour="fey-frost">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #ffffff 60%, #c9a3dc 60%);"></div>
+                <span>Fey Frost</span>
+              </div>
+              <div class="color-chip" data-colour="sakura-pink">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #e8afcf 60%, #ffffff 60%);"></div>
+                <span>Sakura Pink</span>
+              </div>
+              <div class="color-chip" data-colour="petal-frost">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #ffffff 60%, #e8afcf 60%);"></div>
+                <span>Petal Frost</span>
+              </div>
         </div>
-        <div class="print-time">
-          <span class="print-time-label">Total print time:</span>
-          <span class="print-time-readout">
-            <span class="print-time-value">~9hr 45min</span>
-            <span class="print-time-suffix">per die</span>
-          </span>
+          </div>
+          <div class="builder-note is-off" id="lamp-note" aria-hidden="true">
+            <svg class="lamp-face" viewBox="0 0 100 100" aria-hidden="true">
+              <polygon class="lamp-face-body" points="50,4 97,90 3,90"/>
+              <text class="lamp-face-num" x="50" y="76" font-size="30">20</text>
+            </svg>
+            <p>The lamp comes in one look: a black body lit from inside by LEDs that slowly fade from one colour to the next.</p>
+          </div>
+          </div>
+          <h2 class="builder-step"><span>3</span>Email to order</h2>
+          <div class="builder-summary" aria-live="polite">
+            <span id="builder-pick">D20 Dice Vault, pick a colour above</span>
+            <a class="builder-cta" id="builder-cta" href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">Email to Order</a>
+          </div>
         </div>
         <div class="how-to-order">
           <h2>How to claim your loot</h2>
           <ol>
-            <li><a href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">Email me</a> with the colour you'd like.</li>
+            <li>Build your vault above and tap Email to Order, or just <a href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">email me</a> with what you'd like.</li>
             <li>Pay by e-Transfer to info@bashcreates.ca.</li>
-            <li>If your colour is in stock it's ready right away. If not, it takes about a week to craft.</li>
+            <li>If it's in stock it's ready right away. If not, it takes about a week to craft.</li>
             <li>Pick up your loot in Kamloops.</li>
             <li>Start collecting dice. And more dice. And even more dice.</li>
           </ol>
+          <p class="care-note"><strong>Protect your loot:</strong> Dice Vaults and lamps are printed in PLA, which can soften and warp in high heat. Please don't leave them in a hot car, a sunny window, or near a heater or fireplace.</p>
         </div>
-        <p class="care-note"><strong>Protect your loot:</strong> Dice Vaults and lamps are printed in PLA, which can soften and warp in high heat. Please don't leave them in a hot car, a sunny window, or near a heater or fireplace.</p>
       </div>
     </div>
 
@@ -945,18 +1100,21 @@
       <span class="tile-caption">Some of the loot</span>
     </div>
 
-    <!-- D12 Vault teaser (in design, not for sale yet) -->
+    <!-- D12 Vault section -->
     <div class="tile tile-4x1 tile-forge">
       <svg class="forge-icon" viewBox="0 0 100 100" aria-hidden="true">
         <polygon points="50,6 93,37 77,88 23,88 7,37" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
         <text x="50" y="62" text-anchor="middle" font-family="'Space Mono', monospace" font-size="30" font-weight="700" fill="currentColor">12</text>
       </svg>
       <div class="forge-text">
-        <span class="forge-status">On the workbench</span>
+        <span class="forge-status">New</span>
         <h2>Fresh from the forge: the D12 Vault</h2>
-        <p>A twelve-sided Dice Vault is in the works, built the same way as the D20. It stands about 147 mm (just under 6 inches) tall, so it sits next to the D20 at the same size difference as a real d12 and d20 in a dice set.</p>
-        <p>The big change is the lid: one face lifts right off, held on by magnets at its five corners.</p>
-        <p class="forge-note">Price and colours will go up here once it's ready. Curious about it? <a href="mailto:info@bashcreates.ca?subject=D12%20Vault">Send me an email</a>.</p>
+        <p>The twelve-sided Dice Vault, built the same way as the D20. It stands about 147 mm (just under 6 inches) tall, so it sits next to the D20 at the same size difference as a real d12 and d20 in a dice set.</p>
+        <p>The big change is the lid: one face lifts right off, held on by magnets at its five corners. It comes in all the same colours as the D20.</p>
+        <div class="forge-buy">
+          <span class="forge-price"><strong>$35</strong>D12 Dice Vault</span>
+          <a class="builder-cta" href="#builder" id="forge-build">Build your D12</a>
+        </div>
       </div>
     </div>
 
@@ -1136,7 +1294,7 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
-<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span class="page-version">v1.29 &nbsp;·&nbsp; Updated Nov 28, 2026</span></footer>
+<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span class="page-version">v1.30 &nbsp;·&nbsp; Updated Nov 28, 2026</span></footer>
 
 <script>
   (function() {
@@ -1163,6 +1321,123 @@
     });
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') closeLightbox();
+    });
+  })();
+
+  // Build your vault: pick an item, then a colour, and the Email to Order link fills itself in
+  (function() {
+    var builder = document.getElementById('builder');
+    if (!builder) return;
+    var items = {
+      d20:  { name: 'D20 Dice Vault', price: '$40', colours: true },
+      d12:  { name: 'D12 Dice Vault', price: '$35', colours: true },
+      lamp: { name: 'Phase Shift RGB Lamp', price: '$55', colours: false }
+    };
+    var item = 'd20', colour = null;
+    var itemBtns = builder.querySelectorAll('.builder-item');
+    var chips = builder.querySelectorAll('#colour-step .color-chip');
+    var colourStep = document.getElementById('colour-step');
+    var colourHeading = document.getElementById('colour-heading');
+    var lampNote = document.getElementById('lamp-note');
+    var pick = document.getElementById('builder-pick');
+    var cta = document.getElementById('builder-cta');
+
+    function colourName(chip) { return chip.querySelector('span').textContent.trim(); }
+
+    // Die-shaped swatches, built from each chip's body and text colours
+    var shapes = {
+      d20: { points: '50,4 97,90 3,90', label: '20', y: 76, size: 30 },
+      d12: { points: '50,4 96,38 78,94 22,94 4,38', label: '12', y: 64, size: 30 }
+    };
+    var legendSwatch = document.querySelector('.swatch-legend-swatch');
+    legendSwatch.dataset.body = '#666688'; legendSwatch.dataset.text = '#ccccdd';
+    chips.forEach(function(c) {
+      var sw = c.querySelector('.color-swatch');
+      var cols = (sw.getAttribute('style') || '').match(/#[0-9a-fA-F]{6}/g) || ['#666688', '#ccccdd'];
+      sw.dataset.body = cols[0]; sw.dataset.text = cols[1];
+    });
+    var currentShape = null;
+    function drawSwatches(shape) {
+      if (shape === currentShape) return;
+      currentShape = shape;
+      var sh = shapes[shape];
+      [legendSwatch].concat(Array.prototype.slice.call(chips).map(function(c) { return c.querySelector('.color-swatch'); }))
+        .forEach(function(sw) {
+          sw.classList.add('die');
+          sw.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+            '<polygon class="die-face" points="' + sh.points + '" fill="' + sw.dataset.body + '"/>' +
+            '<text class="die-num" x="50" y="' + sh.y + '" font-size="' + sh.size + '" fill="' + sw.dataset.text + '">' + sh.label + '</text></svg>';
+        });
+    }
+
+    function mail(subject, body) {
+      return 'mailto:info@bashcreates.ca?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
+    }
+
+    function update() {
+      var it = items[item];
+      drawSwatches(item === 'd12' ? 'd12' : 'd20');
+      itemBtns.forEach(function(b) {
+        var on = b.dataset.item === item;
+        b.classList.toggle('selected', on);
+        b.setAttribute('aria-pressed', on);
+      });
+      // Step 2 keeps the same height for every item: the colour grid and the lamp note
+      // share one grid cell and the one not in use is only made invisible
+      colourStep.classList.toggle('is-off', !it.colours);
+      colourStep.setAttribute('aria-hidden', !it.colours);
+      document.getElementById('swatch-legend').classList.toggle('is-off', !it.colours);
+      colourStep.classList.toggle('hide-stock', item !== 'd20');
+      lampNote.classList.toggle('is-off', item !== 'lamp');
+      lampNote.setAttribute('aria-hidden', item !== 'lamp');
+      colourHeading.lastChild.textContent = it.colours ? 'Pick a colour' : (item === 'lamp' ? 'Colour' : 'Colours');
+      chips.forEach(function(c) {
+        var on = c === colour;
+        c.classList.toggle('selected', on);
+        c.setAttribute('aria-pressed', on);
+        c.setAttribute('aria-label', colourName(c) + (item === 'd20' && c.classList.contains('in-stock') ? ', in stock' : ''));
+      });
+
+      if (item === 'lamp') {
+        pick.textContent = 'Phase Shift RGB Lamp, $55';
+        cta.textContent = 'Email to Order';
+        cta.href = mail('Phase Shift RGB Lamp Order', "Hi Kyle, I'd like to order a Phase Shift RGB Lamp.");
+      } else {
+        var die = item === 'd12' ? 'D12' : 'D20';
+        cta.textContent = 'Email to Order';
+        if (!colour) {
+          pick.textContent = it.name + ', pick a colour above';
+          cta.href = mail('Custom ' + die + ' Dice Order');
+        } else {
+          var name = colourName(colour);
+          var stock = (item === 'd20' && colour.classList.contains('in-stock')) ? ' (In Stock)' : '';
+          pick.textContent = name + ' ' + it.name + ', ' + it.price + stock;
+          cta.href = mail('Custom ' + die + ' Dice Order: ' + name, "Hi Kyle, I'd like to order a " + it.name + ' in ' + name + '.');
+        }
+      }
+    }
+
+    itemBtns.forEach(function(b) {
+      b.addEventListener('click', function() { item = b.dataset.item; update(); });
+    });
+    chips.forEach(function(c) {
+      c.setAttribute('role', 'button');
+      c.setAttribute('tabindex', '0');
+      c.setAttribute('aria-label', colourName(c) + (c.classList.contains('in-stock') ? ', in stock' : ''));
+      function choose() { colour = (colour === c) ? null : c; update(); }
+      c.addEventListener('click', choose);
+      c.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); }
+      });
+    });
+    update();
+
+    // "Build your D12" in the D12 section picks the D12 and jumps up to the picker
+    var forgeBuild = document.getElementById('forge-build');
+    if (forgeBuild) forgeBuild.addEventListener('click', function(e) {
+      e.preventDefault();
+      item = 'd12'; update();
+      builder.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   })();
 

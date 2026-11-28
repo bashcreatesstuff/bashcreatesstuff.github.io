@@ -584,6 +584,8 @@
   #colour-step .color-chip.selected span:not(.stock-badge) { color: var(--text, #f0f0fa); }
   .builder-note { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 8px; }
   .builder-note[hidden] { display: none; }
+  #colour-step.hide-stock .stock-badge { display: none; }
+  #colour-step.hide-stock .color-chip.in-stock .color-swatch { border-color: var(--border); }
   .builder-note p { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
   .builder-note .color-swatch { flex-shrink: 0; }
   .builder-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.9rem; padding: 0.7rem 0.9rem; border: 1px solid var(--accent); border-radius: 8px; font-size: 0.8rem; }
@@ -893,7 +895,7 @@
             </button>
             <button type="button" class="builder-item" data-item="d12" aria-pressed="false">
               <span class="builder-item-name">D12 Dice Vault</span>
-              <span class="builder-item-price builder-item-soon">On the workbench</span>
+              <span class="builder-item-price">$40</span>
             </button>
             <button type="button" class="builder-item" data-item="lamp" aria-pressed="false">
               <span class="builder-item-name">Phase Shift RGB Lamp</span>
@@ -1220,7 +1222,7 @@
     if (!builder) return;
     var items = {
       d20:  { name: 'D20 Dice Vault', price: '$40', colours: true },
-      d12:  { name: 'D12 Dice Vault', price: null, colours: false },
+      d12:  { name: 'D12 Dice Vault', price: '$40', colours: true },
       lamp: { name: 'Phase Shift RGB Lamp', price: '$55', colours: false }
     };
     var item = 'd20', colour = null;
@@ -1247,33 +1249,33 @@
         b.setAttribute('aria-pressed', on);
       });
       colourStep.hidden = !it.colours;
+      colourStep.classList.toggle('hide-stock', item !== 'd20');
       lampNote.hidden = item !== 'lamp';
-      d12Note.hidden = item !== 'd12';
+      d12Note.hidden = true;
       colourHeading.lastChild.textContent = it.colours ? 'Pick a colour' : (item === 'lamp' ? 'Colour' : 'Colours');
       chips.forEach(function(c) {
         var on = c === colour;
         c.classList.toggle('selected', on);
         c.setAttribute('aria-pressed', on);
+        c.setAttribute('aria-label', colourName(c) + (item === 'd20' && c.classList.contains('in-stock') ? ', in stock' : ''));
       });
 
-      if (item === 'd12') {
-        pick.textContent = 'D12 Dice Vault, still on the workbench';
-        cta.textContent = 'Ask about the D12';
-        cta.href = mail('D12 Vault', "Hi Kyle, I'd like to hear when the D12 Dice Vault is ready.");
-      } else if (item === 'lamp') {
+      if (item === 'lamp') {
         pick.textContent = 'Phase Shift RGB Lamp, $55';
         cta.textContent = 'Email to Order';
         cta.href = mail('Phase Shift RGB Lamp Order', "Hi Kyle, I'd like to order a Phase Shift RGB Lamp.");
-      } else if (!colour) {
-        pick.textContent = 'D20 Dice Vault, pick a colour above';
-        cta.textContent = 'Email to Order';
-        cta.href = mail('Custom D20 Dice Order');
       } else {
-        var name = colourName(colour);
-        var stock = colour.classList.contains('in-stock') ? ' (In Stock)' : '';
-        pick.textContent = name + ' D20 Dice Vault, $40' + stock;
+        var die = item === 'd12' ? 'D12' : 'D20';
         cta.textContent = 'Email to Order';
-        cta.href = mail('Custom D20 Dice Order: ' + name, "Hi Kyle, I'd like to order a D20 Dice Vault in " + name + '.');
+        if (!colour) {
+          pick.textContent = it.name + ', pick a colour above';
+          cta.href = mail('Custom ' + die + ' Dice Order');
+        } else {
+          var name = colourName(colour);
+          var stock = (item === 'd20' && colour.classList.contains('in-stock')) ? ' (In Stock)' : '';
+          pick.textContent = name + ' ' + it.name + ', ' + it.price + stock;
+          cta.href = mail('Custom ' + die + ' Dice Order: ' + name, "Hi Kyle, I'd like to order a " + it.name + ' in ' + name + '.');
+        }
       }
     }
 

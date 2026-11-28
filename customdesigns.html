@@ -590,6 +590,7 @@
   #colour-step .color-chip.selected span:not(.stock-badge) { color: var(--text, #f0f0fa); }
   .builder-note { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 8px; }
   .builder-note[hidden] { display: none; }
+  .builder-item, #colour-step .color-chip, .builder-cta { -webkit-tap-highlight-color: transparent; }
   .step2-area { display: grid; }
   .step2-area > * { grid-area: 1 / 1; }
   .step2-area > .builder-note { align-self: stretch; flex-direction: column; justify-content: center; text-align: center; gap: 0.9rem; padding: 1rem 1.5rem; }
@@ -626,6 +627,9 @@
     #colour-step .colors-row { grid-template-columns: repeat(4, 1fr); }
     #colour-step .color-chip:nth-child(6n)::after, #colour-step .color-chip:nth-child(n+13)::before { display: block; }
     #colour-step .color-chip:nth-child(4n)::after, #colour-step .color-chip:nth-child(n+17)::before { display: none; }
+    #colour-step .color-chip:last-child::after { display: none; }
+    /* Let long names wrap on phones so they don't run into the next swatch */
+    #colour-step .color-chip span:not(.stock-badge) { white-space: normal; line-height: 1.15; }
     .builder-items { grid-template-columns: repeat(3, 1fr) !important; gap: 6px; }
     .builder-item { padding: 0.45rem 0.5rem; }
     .builder-item-name { font-size: 0.7rem; }

@@ -567,6 +567,19 @@
   .reviews-link:hover { text-decoration: underline; }
   @media (max-width: 860px) { .reviews-quotes { grid-template-columns: 1fr; } }
 
+  /* D12 teaser */
+  .tile-forge { padding: 1.4rem 1.6rem; display: flex; align-items: center; gap: 1.6rem; border-color: var(--accent); }
+  .forge-icon { width: 110px; height: 110px; flex-shrink: 0; color: var(--accent); }
+  .forge-text h2 { margin: 0.35rem 0 0.6rem; font-size: 1.25rem; }
+  .forge-text p { margin: 0 0 0.5rem; font-size: 0.85rem; line-height: 1.55; color: var(--muted); }
+  .forge-text p:last-child { margin-bottom: 0; }
+  .forge-status { display: inline-block; font-size: 0.65rem; letter-spacing: 0.03em; border: 1px solid var(--accent); color: var(--accent); padding: 3px 9px; border-radius: 20px; }
+  .forge-note a { color: var(--accent); }
+  @media (max-width: 520px) {
+    .tile-forge { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .forge-icon { width: 70px; height: 70px; }
+  }
+
   @media (max-width: 860px) {
     .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(190px, auto); }
     .tile-2x2 { grid-column: span 2; grid-row: span 2; }
@@ -932,6 +945,21 @@
       <span class="tile-caption">Some of the loot</span>
     </div>
 
+    <!-- D12 Vault teaser (in design, not for sale yet) -->
+    <div class="tile tile-4x1 tile-forge">
+      <svg class="forge-icon" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="50,6 93,37 77,88 23,88 7,37" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        <text x="50" y="62" text-anchor="middle" font-family="'Space Mono', monospace" font-size="30" font-weight="700" fill="currentColor">12</text>
+      </svg>
+      <div class="forge-text">
+        <span class="forge-status">On the workbench</span>
+        <h2>Fresh from the forge: the D12 Vault</h2>
+        <p>A twelve-sided Dice Vault is in the works, built the same way as the D20. It stands about 147 mm (just under 6 inches) tall, so it sits next to the D20 at the same size difference as a real d12 and d20 in a dice set.</p>
+        <p>The big change is the lid: one face lifts right off, held on by magnets at its five corners.</p>
+        <p class="forge-note">Price and colours will go up here once it's ready. Curious about it? <a href="mailto:info@bashcreates.ca?subject=D12%20Vault">Send me an email</a>.</p>
+      </div>
+    </div>
+
     <!-- Reviews (from Kyle's Facebook Marketplace profile) -->
     <div class="tile tile-4x1 tile-reviews">
       <div class="reviews-head">
@@ -1108,7 +1136,7 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
-<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span class="page-version">v1.28 &nbsp;·&nbsp; Updated Nov 17, 2026</span></footer>
+<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span class="page-version">v1.29 &nbsp;·&nbsp; Updated Nov 28, 2026</span></footer>
 
 <script>
   (function() {

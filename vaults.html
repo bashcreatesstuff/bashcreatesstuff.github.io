@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JB1TRN4F3Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JB1TRN4F3Z');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaults · Bash Creates</title>
+<meta name="description" content="Giant 3D-printed D20 and D12 dice vaults and colour-changing lamps, designed and hand assembled by Kyle in Kamloops, BC. $40 per D20 vault, $35 per D12 vault, $55 per lamp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bashcreates.ca/vaults">
+<link rel="canonical" href="https://bashcreates.ca/vaults">
+<meta property="og:title" content="Dice Vaults and Phase Shift RGB Lamps · Bash Creates">
+<meta property="og:description" content="Giant 3D-printed D20 and D12 dice vaults and colour-changing lamps, designed and hand assembled by Kyle in Kamloops, BC. $40 per D20 vault, $35 per D12 vault, $55 per lamp.">
+<meta property="og:image" content="https://bashcreates.ca/dice-photos/share-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Red, pink and orange D20 dice vaults on a wooden table">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&family=Orbitron:wght@700&family=Digital+Numbers&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #25253a;
+    --surface: #2e2e47;
+    --surface-hover: #35354f;
+    --border: #3d3d5c;
+    --text: #ffffff;
+    --muted: #a0a0c0;
+    --accent: #7c6fe0;
+  }
+
+  body {
+    background: url('Offline.png') center center / cover fixed, #25253a;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 18, 40, 0.88);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1120px;
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: block;
+    object-fit: cover;
+    margin-bottom: 0.85rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+  }
+
+  .tagline {
+    font-size: 0.9rem;
+    color: #c8c8e0;
+    margin-bottom: 0.6rem;
+  }
+
+  .blurb {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .prices { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0.9rem 0 1rem; font-family: 'Space Mono', monospace; font-size: 0.95rem; }
+  .prices span { white-space: nowrap; }
+  .prices strong { color: var(--accent); font-size: 1.15rem; margin-right: 0.35rem; }
+  .how-to-order { margin: 1rem 0 0; padding: 0.8rem 0.9rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.8rem; line-height: 1.5; color: var(--muted); }
+  .how-to-order h2 { font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--text, #f0f0fa); margin-bottom: 0.4rem; }
+  .how-to-order ol { padding-left: 1.2rem; display: grid; gap: 0.1rem; }
+  .how-to-order a { color: var(--accent); }
+  .lamp-details { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 1.6rem 1rem 0.8rem; font-size: 0.8rem; line-height: 1.5; color: #f0f0fa; background: linear-gradient(to top, rgba(10,9,20,0.9), rgba(10,9,20,0)); pointer-events: none; }
+  .lamp-details strong, .tile-caption strong { font-family: 'Space Mono', monospace; }
+  .care-note { margin: 0.6rem 0 0; padding: 0.5rem 0 0 0; border: none; border-top: 1px solid var(--border); border-radius: 0; font-size: 0.8rem; line-height: 1.5; color: var(--muted); }
+  .care-note strong { color: var(--text, #f0f0fa); font-weight: 600; }
+  .print-time {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+  }
+  /* Print time sits beside the main heading to keep the info tile short */
+  .info-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.4rem 1rem; }
+  .info-head .print-time { flex-direction: column; align-items: flex-end; gap: 0.25rem; margin: 1.6rem 0 0.4rem; }
+  .info-head .print-time-label { font-size: 0.7rem; }
+  .info-head .print-time-value { font-size: 1.1rem; }
+  @media (max-width: 520px) { .info-head .print-time { flex-direction: row; align-items: center; margin-top: 0.2rem; } }
+  .print-time-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .print-time-readout {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .print-time-suffix {
+    font-size: 0.75rem;
+    color: var(--muted);
+    opacity: 0.75;
+  }
+  .print-time-value {
+    font-family: 'Digital Numbers', monospace;
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    color: #39ff14;
+    background: #0e0e1a;
+    padding: 3px 10px;
+    border-radius: 4px;
+    border: 1px solid #1e1e38;
+    text-shadow: 0 0 6px rgba(57, 255, 20, 0.55);
+  }
+
+  /* Pinsomnia tile */
+  .tile-pinsomnia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1.4rem 1.8rem;
+    text-align: center;
+  }
+  .pinsomnia-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .pinsomnia-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .pinsomnia-caption {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .pinsomnia-link {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .pinsomnia-link:hover { text-decoration: underline; }
+
+  /* Bento grid */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: minmax(210px, auto) minmax(210px, auto);
+    grid-auto-rows: minmax(210px, auto);
+    gap: 14px;
+  }
+
+  .tile {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .tile-2x2 { grid-column: span 2; grid-row: span 2; }
+  .tile-2x1 { grid-column: span 2; grid-row: span 1; }
+  .tile-1x1 { grid-column: span 1; grid-row: span 1; }
+  .tile-4x1 { grid-column: span 4; grid-row: span 1; }
+
+  .tile-pad {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5rem 1.6rem;
+  }
+
+  .badge-new {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    padding: 5px 10px;
+    border-radius: 20px;
+    z-index: 2;
+  }
+
+  .tile-label {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.8rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    z-index: 2;
+    background: rgba(20, 18, 40, 0.55);
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  .tile-media {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    cursor: zoom-in;
+  }
+
+  .tile-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0.6rem 0.8rem 0.5rem;
+    font-size: 0.72rem;
+    color: #f0f0fa;
+    background: linear-gradient(to top, rgba(10,9,20,0.85), rgba(10,9,20,0));
+    pointer-events: none;
+  }
+
+  .video-tile {
+    grid-row: auto !important;
+    min-height: 420px;
+  }
+
+  .tile-4x1.video-tile {
+    height: 400px !important;
+    min-height: 0 !important;
+    overflow: hidden;
+  }
+
+  .tile-4x1.video-tile video {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    object-position: center 60%;
+    min-height: 0;
+  }
+
+  .video-tile video {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Legacy section */
+  .legacy-section { margin-top: 0.5rem; }
+
+  .legacy-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0 1.25rem;
+  }
+
+  .legacy-header-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    padding-left: 2px;
+  }
+
+  .legacy-header-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+
+  .legacy-bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    grid-auto-rows: 170px;
+  }
+
+  .legacy-note-bottom {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    opacity: 0.8;
+  }
+
+  /* Colors tile */
+  .colors-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* Every row matches the tallest one, so rows with In Stock badges don't sit taller than the rest */
+    grid-auto-rows: 1fr;
+    align-items: start;
+    gap: 14px 8px;
+    margin-top: 0.7rem;
+  }
+  .color-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    justify-self: center;
+  }
+  .color-swatch {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    overflow: hidden;
+  }
+
+  .color-swatch.lamp {
+    background: #111111;
+  }
+
+  .color-swatch.lamp::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(100% 20%, 100% 100%, 20% 100%);
+    background: #ff2d55;
+    animation: lampHue 4s linear infinite;
+  }
+
+  @keyframes lampHue {
+    0%   { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+  .color-chip span {
+    font-size: 0.62rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  /* In Stock badges: to update, add or remove "in-stock" on a colour chip and its badge span */
+  .color-chip.in-stock .color-swatch { border-color: #3ecf8e; }
+  .stock-badge {
+    font-size: 0.62rem !important;
+    font-weight: 700;
+    display: inline-block;
+    line-height: 1;
+    /* Trims the font's built-in space above capitals and below the baseline,
+       so equal padding centres the text on every system and browser */
+    text-box: trim-both cap alphabetic;
+    letter-spacing: 0.02em;
+    color: #3ecf8e !important;
+    background: rgba(62, 207, 142, 0.12);
+    border: 1px solid rgba(62, 207, 142, 0.55);
+    padding: 5px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  /* Same badge, pinned to the top-right of a photo tile */
+  .stock-badge.on-photo {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.8rem;
+    z-index: 2;
+    font-size: 0.68rem !important;
+    background: rgba(10, 30, 22, 0.78);
+    border-color: rgba(62, 207, 142, 0.8);
+    backdrop-filter: blur(4px);
+  }
+  .swatch-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
+  }
+  .swatch-legend-swatch {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    overflow: hidden;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #666688 60%, #ccccdd 60%);
+  }
+  .swatch-legend-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .swatch-legend-labels span {
+    font-size: 0.65rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .swatch-legend-labels span::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .swatch-legend-face::before { background: #666688; }
+  .swatch-legend-text::before { background: #ccccdd; }
+  .legacy-note {
+    font-size: 0.68rem;
+    color: var(--muted);
+    line-height: 1.4;
+    margin-top: 0.7rem;
+  }
+
+  /* Contact tile */
+  .tile-contact {
+    border-color: var(--accent);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.4rem 1.8rem;
+  }
+  .tile-contact .biz {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+  .biz-lower {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+  .tile-contact .biz-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.6rem;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .tile-contact .biz-owner {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .tile-contact .biz-tagline {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+  .tile-contact .links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .tile-contact a {
+    font-size: 0.85rem;
+    color: #c8c8e0;
+    text-decoration: none;
+  }
+  .tile-contact a:hover { color: var(--text); }
+  .tile-contact .cta {
+    padding: 0.55rem 1.3rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .tile-contact .cta:hover { background: #6a5ed0; }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 9, 20, 0.92);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.5rem;
+    color: var(--text);
+    font-size: 1.75rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.8;
+  }
+  .lightbox-close:hover { opacity: 1; }
+
+  footer {
+    margin-top: 2.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #ffffff;
+    position: relative;
+    z-index: 2;
+    opacity: 0.7;
+  }
+
+
+  /* Reviews */
+  .tile-reviews { padding: 1.4rem 1.6rem 1.3rem; display: flex; flex-direction: column; gap: 1.1rem; }
+  .reviews-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem 1rem; }
+  .reviews-score { display: flex; align-items: baseline; gap: 0.6rem; }
+  .reviews-stars { color: #ffb547; font-size: 1.15rem; letter-spacing: 0.08em; }
+  .reviews-count { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.95rem; }
+  .reviews-source { font-size: 0.75rem; color: var(--muted); }
+  .reviews-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .review { margin: 0; padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: 10px; background: rgba(124,111,224,0.07); display: flex; flex-direction: column; justify-content: space-between; gap: 0.8rem; }
+  .review blockquote { margin: 0; font-size: 0.88rem; line-height: 1.5; }
+  .review figcaption { font-size: 0.72rem; color: var(--muted); }
+  .review figcaption strong { color: var(--text, #f0f0fa); font-weight: 500; margin-right: 0.35rem; }
+  .reviews-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.72rem; color: var(--muted); }
+  .reviews-tag { border: 1px solid var(--border); border-radius: 20px; padding: 3px 9px; white-space: nowrap; }
+  .reviews-tag b { font-family: 'Space Mono', monospace; color: var(--accent); margin-left: 0.3rem; }
+  .reviews-names { flex-basis: 100%; margin-top: 0.3rem; }
+  .reviews-link { color: var(--accent); font-weight: 500; text-decoration: none; margin-top: 0.1rem; }
+  .reviews-link:hover { text-decoration: underline; }
+  @media (max-width: 860px) { .reviews-quotes { grid-template-columns: 1fr; } }
+
+  /* Build your vault */
+  .builder { margin-top: 0.2rem; }
+  .builder-step { display: flex; align-items: center; gap: 0.5rem; font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--text, #f0f0fa); margin: 0.55rem 0 0.35rem; }
+  .builder-step span { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.7rem; }
+  .builder-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .builder-item { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 0.45rem 0.7rem; background: transparent; border: 1px solid var(--border); border-radius: 10px; color: var(--text, #f0f0fa); font: inherit; text-align: left; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+  .builder-item:hover { border-color: var(--muted); }
+  .builder-item.selected { border-color: var(--accent); background: rgba(124,111,224,0.14); }
+  .builder-item-name { font-size: 0.78rem; font-weight: 600; line-height: 1.25; }
+  .builder-item-price { font-family: 'Space Mono', monospace; font-size: 1rem; font-weight: 700; color: var(--accent); }
+  .builder-item-soon { font-family: inherit; font-size: 0.65rem; font-weight: 500; color: var(--muted); }
+  #colour-step .color-chip { cursor: pointer; padding: 3px; border-radius: 10px; border: 1px solid transparent; }
+  #colour-step .color-chip:hover .color-swatch { border-color: var(--muted); }
+  #colour-step .color-chip.selected { border-color: var(--accent); background: rgba(124,111,224,0.14); }
+  #colour-step .color-chip.selected span:not(.stock-badge) { color: var(--text, #f0f0fa); }
+  .builder-note { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 8px; }
+  .builder-note[hidden] { display: none; }
+  .builder-item, #colour-step .color-chip, .builder-cta { -webkit-tap-highlight-color: transparent; }
+  .step2-area { display: grid; }
+  .step2-area > * { grid-area: 1 / 1; }
+  .step2-area > .builder-note { align-self: stretch; flex-direction: column; justify-content: center; text-align: center; gap: 0.9rem; padding: 1rem 1.5rem; }
+  .step2-area .lamp-face { width: 96px; height: 96px; }
+  .step2-area .builder-note p { max-width: 30rem; }
+  .step2-area .is-off, .builder-step-row .is-off { visibility: hidden; }
+  /* Phase Shift lamp swatch: a black D20 face whose glow fades through colours */
+  .lamp-face { width: 46px; height: 46px; flex-shrink: 0; overflow: visible; }
+  .lamp-face-body { fill: #111; stroke: #ff2d55; stroke-width: 4; stroke-linejoin: round; animation: lampHue 4s linear infinite; }
+  .lamp-face-num { fill: #ff2d55; font-weight: 800; text-anchor: middle; filter: drop-shadow(0 0 4px #ff2d55); animation: lampHue 4s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .lamp-face-body, .lamp-face-num { animation: none; } }
+  /* Die-shaped swatches: the script swaps the circles for a D20 face (triangle) or D12 face (pentagon) */
+  .color-swatch.die, .swatch-legend-swatch.die { width: 46px; height: 46px; border: none; border-radius: 0; overflow: visible; background: none !important; }
+  .swatch-legend-swatch.die { width: 30px; height: 30px; }
+  /* Tighter colour grid once the die faces are drawn */
+  #colour-step .colors-row { grid-template-columns: repeat(6, 1fr); grid-auto-rows: auto; gap: 0; margin-top: 0; align-items: stretch; }
+  /* Every chip fills its row, so the lines under a row all sit at the same height */
+  #colour-step .color-chip { align-self: stretch; justify-content: flex-start; }
+  /* Short divider lines between every swatch; they stop short of each other so they never meet at the corners */
+  #colour-step .color-chip::before, #colour-step .color-chip::after { content: ''; position: absolute; background: rgba(124,111,224,0.4); pointer-events: none; }
+  #colour-step .color-chip::after { top: 14%; bottom: 14%; right: -1px; width: 1px; }
+  #colour-step .color-chip::before { left: 14%; right: 14%; bottom: -1px; height: 1px; }
+  #colour-step .color-chip:nth-child(6n)::after { display: none; }
+  #colour-step .color-chip:nth-child(n+13)::before { display: none; }
+  #colour-step .color-chip { gap: 2px; padding: 3px 1px; width: 100%; }
+  #colour-step .color-chip span:not(.stock-badge) { line-height: 1.2; }
+  #colour-step .color-chip { position: relative; }
+  /* In Stock pill tucks into the top corner of its chip so it doesn't add a row */
+  #colour-step .stock-badge { position: absolute; top: 1px; right: 1px; padding: 3px 5px; font-size: 0.5rem !important; background: rgba(10, 30, 22, 0.9); }
+  .builder-step-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+  .builder-step-row .swatch-legend { margin: 0.6rem 0 0.4rem; gap: 6px; }
+  .builder-step-row .swatch-legend[hidden] { display: none; }
+  .builder-step-row .swatch-legend-labels { gap: 2px; }
+  #colour-step .color-chip span:not(.stock-badge) { font-size: 0.58rem; white-space: nowrap; letter-spacing: -0.01em; }
+  @media (max-width: 520px) {
+    #colour-step .colors-row { grid-template-columns: repeat(4, 1fr); }
+    #colour-step .color-chip:nth-child(6n)::after, #colour-step .color-chip:nth-child(n+13)::before { display: block; }
+    #colour-step .color-chip:nth-child(4n)::after, #colour-step .color-chip:nth-child(n+17)::before { display: none; }
+    #colour-step .color-chip:last-child::after { display: none; }
+    /* On phones the lamp box shrinks to fit instead of keeping the colour grid's height */
+    .step2-area .is-off { display: none; }
+    .step2-area > .builder-note { padding: 1.2rem 1rem; }
+    /* Let long names wrap on phones so they don't run into the next swatch */
+    #colour-step .color-chip span:not(.stock-badge) { white-space: normal; line-height: 1.15; }
+    .builder-items { grid-template-columns: repeat(3, 1fr) !important; gap: 6px; }
+    .builder-item { padding: 0.45rem 0.5rem; }
+    .builder-item-name { font-size: 0.7rem; }
+    .builder-step-row .swatch-legend { display: none; }
+  }
+  .color-swatch.die svg, .swatch-legend-swatch.die svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .die-face { stroke: var(--border); stroke-width: 3; stroke-linejoin: round; }
+  .die-num { font-weight: 800; text-anchor: middle; }
+  .color-chip.in-stock .die-face { stroke: #3ecf8e; stroke-width: 5; }
+  #colour-step .color-chip:hover .die-face { stroke: var(--muted); }
+  #colour-step.hide-stock .stock-badge { visibility: hidden; }
+  #colour-step.hide-stock .color-chip.in-stock .die-face { stroke: var(--border); stroke-width: 3; }
+  #colour-step.hide-stock .color-chip.in-stock:hover .die-face { stroke: var(--muted); }
+  .builder-note p { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
+  .builder-note .color-swatch { flex-shrink: 0; }
+  .builder-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0; padding: 0.5rem 0.5rem 0.5rem 0.9rem; border: 1px solid var(--accent); border-radius: 8px; font-size: 0.8rem; }
+  .builder-summary #builder-pick { color: var(--text, #f0f0fa); }
+  .builder-cta { background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.78rem; padding: 0.45rem 0.9rem; border-radius: 6px; white-space: nowrap; }
+  .builder-cta:hover { background: #6a5ed0; }
+  @media (max-width: 520px) { .builder-items { grid-template-columns: 1fr; } }
+
+  /* D12 teaser */
+  .tile-forge { padding: 1.4rem 1.6rem; display: flex; align-items: center; gap: 1.6rem; border-color: var(--accent); }
+  .forge-icon { width: 110px; height: 110px; flex-shrink: 0; color: var(--accent); }
+  .forge-text h2 { margin: 0.35rem 0 0.6rem; font-size: 1.25rem; }
+  .forge-text p { margin: 0 0 0.5rem; font-size: 0.85rem; line-height: 1.55; color: var(--muted); }
+  .forge-text p:last-child { margin-bottom: 0; }
+  .forge-status { display: inline-block; font-size: 0.65rem; letter-spacing: 0.03em; border: 1px solid var(--accent); color: var(--accent); padding: 3px 9px; border-radius: 20px; }
+  .forge-note a { color: var(--accent); }
+  .forge-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin-top: 0.8rem; }
+  .forge-price { font-family: 'Space Mono', monospace; font-size: 0.9rem; color: var(--text, #f0f0fa); }
+  .forge-price strong { color: var(--accent); font-size: 1.15rem; margin-right: 0.35rem; }
+  @media (max-width: 520px) {
+    .tile-forge { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .forge-icon { width: 70px; height: 70px; }
+  }
+
+  @media (max-width: 860px) {
+    .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(190px, auto); }
+    .tile-2x2 { grid-column: span 2; grid-row: span 2; }
+    .tile-2x1 { grid-column: span 2; }
+    .video-tile { min-height: 0; }
+    .tile-1x1 { grid-column: span 1; }
+    .tile-4x1 { grid-column: span 2; }
+    .legacy-bento { grid-template-columns: repeat(2, 1fr); }
+    .tile-pad { padding-top: 2.8rem; }
+  }
+
+  @media (max-width: 520px) {
+    .bento { grid-template-columns: 1fr; grid-auto-rows: minmax(220px, auto); }
+    .tile-2x2, .tile-2x1, .tile-1x1, .tile-4x1 { grid-column: span 1; }
+    .tile-2x2 { grid-row: span 2; }
+    .tile-contact { align-items: flex-start; padding: 1rem; }
+    .print-time { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+    .legacy-bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130px; }
+    .video-tile { min-height: 0; }
+  }
+
+  /* Intro splash */
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    animation: introFadeOut 0.6s ease-in 3.7s forwards;
+    pointer-events: none;
+  }
+  #intro::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.09) 2px,
+      rgba(0,0,0,0.09) 4px
+    );
+    pointer-events: none;
+    z-index: 10;
+  }
+  .glitch-wrap {
+    position: relative;
+    width: 300px;
+    height: 300px;
+  }
+  #introLogo {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    animation: portraitIn 1.1s ease-out 2.3s both;
+    /* Keep the portrait on its own layer after the animation ends, so it doesn't snap half a pixel when the fade finishes */
+    will-change: opacity, filter;
+  }
+
+  /* Neon tube sign traced in one continuous line; the portrait fades in underneath as it finishes */
+  .neon-trace {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    z-index: 1;
+    animation: neonOut 0.7s ease-in-out 2.65s forwards;
+  }
+  /* Stroke widths are in the drawing's own units (500 wide), so they scale with the portrait */
+  .neon-trace g {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .neon-trace path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: neonDraw var(--t) linear var(--d) forwards;
+  }
+  .neon-glow {
+    stroke: url(#neonBG);
+    stroke-width: 18;
+    opacity: 0.45;
+    filter: blur(5px);
+  }
+  .neon-tube {
+    stroke: url(#neonBG);
+    stroke-width: 7.5;
+    filter: drop-shadow(0 0 4px rgba(40, 220, 200, 0.9));
+  }
+  .neon-core {
+    stroke: url(#neonBGCore);
+    stroke-width: 2.7;
+  }
+
+  .intro-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .intro-line1 {
+    display: flex;
+    gap: 0.5rem;
+    overflow: hidden;
+  }
+  .intro-line1 span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.05em;
+    display: block;
+  }
+  .intro-bash {
+    animation: slideFromLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  }
+  .intro-creates {
+    animation: slideFromRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+  }
+  .intro-sub {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    display: block;
+    animation: fadeInUp 0.7s ease-out 0.85s both;
+  }
+  .intro-credit {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.03em;
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+  }
+  @keyframes neonDraw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes neonOut {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+  }
+
+  /* Fades in with a bright flash, then settles to normal brightness */
+  @keyframes portraitIn {
+    0%   { opacity: 0; filter: brightness(1); }
+    35%  { opacity: 1; filter: brightness(2.3) saturate(1.3); }
+    100% { opacity: 1; filter: brightness(1) saturate(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .neon-trace { display: none; }
+    #introLogo { animation: none; }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideFromLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideFromRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes introFadeOut {
+    from { opacity: 1; }
+    to   { opacity: 0; visibility: hidden; }
+  }
+
+  @media (max-width: 620px) {
+    #intro { padding: 2rem; }
+    .glitch-wrap, #introLogo { width: 200px; height: 200px; }
+    .intro-line1 { justify-content: center; }
+    .intro-line1 span { font-size: 1.3rem; }
+    .intro-sub { font-size: 0.85rem; }
+  }
+
+  .page-version { display: inline-block; margin-top: 0.35rem; font-size: 0.65rem; opacity: 0.6; letter-spacing: 0.03em; }
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="glitch-wrap">
+    <svg class="neon-trace" viewBox="0 0 500 500" aria-hidden="true">
+      <!-- One continuous neon line: up the shoulder, over the hair, round the face and through the glasses,
+           across the shoulder and up the arm, then round the ring to finish.
+           Drawn three times: outer glow, coloured tube, bright core. -->
+      <defs>
+        <linearGradient id="neonBG" gradientUnits="userSpaceOnUse" x1="250" y1="40" x2="250" y2="460">
+          <stop offset="0" stop-color="#6de5ff"/>
+          <stop offset="0.45" stop-color="#5d85fd"/>
+          <stop offset="0.85" stop-color="#7e1cf9"/>
+        </linearGradient>
+        <linearGradient id="neonBGCore" gradientUnits="userSpaceOnUse" x1="250" y1="40" x2="250" y2="460">
+          <stop offset="0" stop-color="#e0f9ff"/>
+          <stop offset="1" stop-color="#ecdeff"/>
+        </linearGradient>
+      </defs>
+      <g class="neon-glow">
+        <path d="M73.8 413.7 L81.2 404.4 L116 381.4 L138.9 367.8 L151.2 347.4 L154 346.2 L175 344.2 L178.6 341.8 L180.8 336 L180.8 326 L176.6 305.2 L165 298.5 L142.2 287.5 L139.2 283 L138.3 275.8 L130 281.3 L128 281.1 L124 278.8 L104 259 L94.3 245 L90.4 234 L90.1 225 L91.2 222 L100 215.5 L111 210.7 L113.6 207.1 L112.6 204 L104.4 194 L101.4 188 L99 173 L99.1 160 L100.6 155.8 L98.3 150.3 L102.8 151.1 L103.9 149.9 L105.2 132 L113 108 L117 102.4 L129 94.8 L134.6 89 L137.9 80 L138.9 67.8 L142.8 70 L150.6 81.9 L152.7 83.3 L155 83.1 L167 73.4 L182 63.4 L222 41.3 L246.1 21.2 L246.8 28 L243.6 44.8 L244.3 45.8 L254 47 L270 43.6 L284 37.2 L296 29 L297 36 L297 48 L294.6 62.4 L300 61.6 L307 58.6 L318.8 49.2 L319.8 46.3 L321.5 51.2 L321.8 71 L317.6 86 L314.3 89.9 L318.4 90.5 L319.9 92 L330.8 118 L332 126 L332 137 L330 154 L330 170 L333.8 195 L333 201.8 L344.5 209.2 L345.8 213 L346 218 L342 235 L332.8 250 L330 252.3 L324.6 251.4 L323.2 248.5 L323.8 260 L321.8 275 L320.6 278 L291 309 L277 320.1 L249 326.8 L243 327 L219 320.3 L186 307.4 L178 305.5 L142.2 287.5 L139.2 283 L138.3 275.8 L130 281.3 L127 280.7 L123 278 L103.2 258 L95.4 247 L93 242 L90.2 233 L90.6 223 L93 220.2 L100 215.5 L112.2 210.3 L115.8 209.7 L129.8 222 L134.4 231 L139 237 L141.9 238.9 L143.4 238.6 L143.8 236 L142.1 230 L144 214 L144 199 L141 178 L141.4 154 L143.2 151 L150 144 L174 125 L184.2 109.6 L193 109.4 L238 126.6 L249 129.9 L255 128.2 L270 118.8 L289 108.8 L294 107.6 L298.6 112 L304 122 L309 126.8 L314.9 130.2 L316.8 133 L319 152 L318.1 164 L320.7 185.9 L320.1 187.1 L319.1 185.9 L315.9 173.1 L312.8 170.3 L309.7 169.6 L301.6 170.5 L266.1 179.4 L263.3 181.1 L261.2 184.1 L261.2 192.5 L253.6 189.4 L247.5 188.4 L241.1 189.4 L231.5 192.8 L230.5 187.4 L228.4 184.6 L218.8 181.6 L171 178.9 L160.2 179.2 L156.4 180.2 L153.3 182.8 L152.5 186.5 L152.9 192.4 L150.8 194.4 L154.1 200 L156.9 211.6 L159.6 217.7 L163.9 221.7 L169.9 223.5 L211.4 225.4 L221.2 224.6 L224.3 223.1 L226.5 220.1 L229.3 211.5 L231.4 198.8 L232.8 196.3 L236 193.1 L241.1 190 L247.5 188.7 L253.7 190.1 L258.2 193.2 L260.8 196.6 L263.9 214.3 L266.2 218.7 L268.5 220.5 L278.5 222.1 L303 220.7 L311 218.4 L314.8 215.1 L317.7 206 L319.4 190.2 L320.2 188.9 L321 191 L322.2 215 L323.7 218.8 L324.9 219.1 L328.2 215 L332.9 203.6 L334.9 203.6 L344.5 209.2 L346 214 L345.8 221 L341.5 236 L331.9 250.9 L329 252.4 L325.2 251.8 L323.2 248.5 L323.8 260 L321.8 275 L319.8 279 L291 309 L274.6 323 L273 330 L273 338 L276.4 345.8 L287 348.8 L300 350.6 L309 358 L318 362.5 L343 372.6 L353 374.8 L397 375 L409.9 373.4 L414.9 375.8 L431 373 L455 375.2 L457.8 374.7 L461.6 371.3 L463.8 366.7 L464 364.2 L463 361.7 L457.3 355 L450.4 341 L441.4 316 L432.7 285 L426.2 269 L422.8 264.1 L420 262.1 L389 253.6 L385.4 251.8 L376.4 232 L376.2 229 L379.2 221.6 L374.2 209 L358.6 185 L345.7 169 L342.2 162 L343 155 L347 148 L355 141.8 L358 140.8 L360.8 141.5 L378.4 177 L387 189 L390 191.1 L391.8 191.3 L393.8 185 L395 165 L395 146 L392.2 122 L397 116.6 L405 116.2 L412 119.4 L416.8 123.2 L417.8 125 L419 133 L419 155 L417.2 174 L419.2 175.2 L430.5 173.2 L435 174.1 L437.8 176.1 L438.8 178 L438.4 185.8 L441.2 183.2 L446 182.6 L451 187 L453.6 191 L454.4 203 L460.4 219 L465.8 229 L465 241 L465.4 255 L482.3 280 L488 285 L489.5 288.2 L489.4 296.2 L485.6 313.2 L475.8 342.1 L462.9 369 L447.6 393 L427.7 417 L421.4 423 L418.1 424.8 L414.8 425.2 L410.5 422.6 L412.7 377.9 L412 401 L409.9 421.3 L411.2 428.6 L410.5 431.8 L408.6 434.8 L389.8 449.9 L365.6 464.8 L343.6 475.3 L316.7 484.6 L285 491.4 L252.6 493.9 L220.2 492.1 L192.3 487 L161.3 477.2 L135.5 465.4 L107.9 448.3 L82.9 427.7 L63.4 407.1 L44.3 381.2 L28.9 352.9 L17.2 322.9 L9.7 291.6 L6.3 259.6 L7.1 227.5 L12.2 195.7 L21.4 164.8 L34.6 135.5 L49.3 111.4 L69.2 86.2 L92.4 63.8 L118.3 44.7 L146.4 29.1 L176.4 17.4 L207.7 9.8 L235.7 6.5 L267.8 6.7 L299.7 11.2 L326.9 18.5 L356.7 30.7 L384.7 46.6 L407.2 63.5 L427.7 82.9 L448.1 107.7 L463.2 131.5 L477 160.6 L485.7 187.4 L491.9 219 L493.9 251.1 L492 280.9" pathLength="1" style="--d:0.2s;--t:2.4s"/>
+      </g>
+      <g class="neon-tube">
+        <path d="M73.8 413.7 L81.2 404.4 L116 381.4 L138.9 367.8 L151.2 347.4 L154 346.2 L175 344.2 L178.6 341.8 L180.8 336 L180.8 326 L176.6 305.2 L165 298.5 L142.2 287.5 L139.2 283 L138.3 275.8 L130 281.3 L128 281.1 L124 278.8 L104 259 L94.3 245 L90.4 234 L90.1 225 L91.2 222 L100 215.5 L111 210.7 L113.6 207.1 L112.6 204 L104.4 194 L101.4 188 L99 173 L99.1 160 L100.6 155.8 L98.3 150.3 L102.8 151.1 L103.9 149.9 L105.2 132 L113 108 L117 102.4 L129 94.8 L134.6 89 L137.9 80 L138.9 67.8 L142.8 70 L150.6 81.9 L152.7 83.3 L155 83.1 L167 73.4 L182 63.4 L222 41.3 L246.1 21.2 L246.8 28 L243.6 44.8 L244.3 45.8 L254 47 L270 43.6 L284 37.2 L296 29 L297 36 L297 48 L294.6 62.4 L300 61.6 L307 58.6 L318.8 49.2 L319.8 46.3 L321.5 51.2 L321.8 71 L317.6 86 L314.3 89.9 L318.4 90.5 L319.9 92 L330.8 118 L332 126 L332 137 L330 154 L330 170 L333.8 195 L333 201.8 L344.5 209.2 L345.8 213 L346 218 L342 235 L332.8 250 L330 252.3 L324.6 251.4 L323.2 248.5 L323.8 260 L321.8 275 L320.6 278 L291 309 L277 320.1 L249 326.8 L243 327 L219 320.3 L186 307.4 L178 305.5 L142.2 287.5 L139.2 283 L138.3 275.8 L130 281.3 L127 280.7 L123 278 L103.2 258 L95.4 247 L93 242 L90.2 233 L90.6 223 L93 220.2 L100 215.5 L112.2 210.3 L115.8 209.7 L129.8 222 L134.4 231 L139 237 L141.9 238.9 L143.4 238.6 L143.8 236 L142.1 230 L144 214 L144 199 L141 178 L141.4 154 L143.2 151 L150 144 L174 125 L184.2 109.6 L193 109.4 L238 126.6 L249 129.9 L255 128.2 L270 118.8 L289 108.8 L294 107.6 L298.6 112 L304 122 L309 126.8 L314.9 130.2 L316.8 133 L319 152 L318.1 164 L320.7 185.9 L320.1 187.1 L319.1 185.9 L315.9 173.1 L312.8 170.3 L309.7 169.6 L301.6 170.5 L266.1 179.4 L263.3 181.1 L261.2 184.1 L261.2 192.5 L253.6 189.4 L247.5 188.4 L241.1 189.4 L231.5 192.8 L230.5 187.4 L228.4 184.6 L218.8 181.6 L171 178.9 L160.2 179.2 L156.4 180.2 L153.3 182.8 L152.5 186.5 L152.9 192.4 L150.8 194.4 L154.1 200 L156.9 211.6 L159.6 217.7 L163.9 221.7 L169.9 223.5 L211.4 225.4 L221.2 224.6 L224.3 223.1 L226.5 220.1 L229.3 211.5 L231.4 198.8 L232.8 196.3 L236 193.1 L241.1 190 L247.5 188.7 L253.7 190.1 L258.2 193.2 L260.8 196.6 L263.9 214.3 L266.2 218.7 L268.5 220.5 L278.5 222.1 L303 220.7 L311 218.4 L314.8 215.1 L317.7 206 L319.4 190.2 L320.2 188.9 L321 191 L322.2 215 L323.7 218.8 L324.9 219.1 L328.2 215 L332.9 203.6 L334.9 203.6 L344.5 209.2 L346 214 L345.8 221 L341.5 236 L331.9 250.9 L329 252.4 L325.2 251.8 L323.2 248.5 L323.8 260 L321.8 275 L319.8 279 L291 309 L274.6 323 L273 330 L273 338 L276.4 345.8 L287 348.8 L300 350.6 L309 358 L318 362.5 L343 372.6 L353 374.8 L397 375 L409.9 373.4 L414.9 375.8 L431 373 L455 375.2 L457.8 374.7 L461.6 371.3 L463.8 366.7 L464 364.2 L463 361.7 L457.3 355 L450.4 341 L441.4 316 L432.7 285 L426.2 269 L422.8 264.1 L420 262.1 L389 253.6 L385.4 251.8 L376.4 232 L376.2 229 L379.2 221.6 L374.2 209 L358.6 185 L345.7 169 L342.2 162 L343 155 L347 148 L355 141.8 L358 140.8 L360.8 141.5 L378.4 177 L387 189 L390 191.1 L391.8 191.3 L393.8 185 L395 165 L395 146 L392.2 122 L397 116.6 L405 116.2 L412 119.4 L416.8 123.2 L417.8 125 L419 133 L419 155 L417.2 174 L419.2 175.2 L430.5 173.2 L435 174.1 L437.8 176.1 L438.8 178 L438.4 185.8 L441.2 183.2 L446 182.6 L451 187 L453.6 191 L454.4 203 L460.4 219 L465.8 229 L465 241 L465.4 255 L482.3 280 L488 285 L489.5 288.2 L489.4 296.2 L485.6 313.2 L475.8 342.1 L462.9 369 L447.6 393 L427.7 417 L421.4 423 L418.1 424.8 L414.8 425.2 L410.5 422.6 L412.7 377.9 L412 401 L409.9 421.3 L411.2 428.6 L410.5 431.8 L408.6 434.8 L389.8 449.9 L365.6 464.8 L343.6 475.3 L316.7 484.6 L285 491.4 L252.6 493.9 L220.2 492.1 L192.3 487 L161.3 477.2 L135.5 465.4 L107.9 448.3 L82.9 427.7 L63.4 407.1 L44.3 381.2 L28.9 352.9 L17.2 322.9 L9.7 291.6 L6.3 259.6 L7.1 227.5 L12.2 195.7 L21.4 164.8 L34.6 135.5 L49.3 111.4 L69.2 86.2 L92.4 63.8 L118.3 44.7 L146.4 29.1 L176.4 17.4 L207.7 9.8 L235.7 6.5 L267.8 6.7 L299.7 11.2 L326.9 18.5 L356.7 30.7 L384.7 46.6 L407.2 63.5 L427.7 82.9 L448.1 107.7 L463.2 131.5 L477 160.6 L485.7 187.4 L491.9 219 L493.9 251.1 L492 280.9" pathLength="1" style="--d:0.2s;--t:2.4s"/>
+      </g>
+      <g class="neon-core">
+        <path d="M73.8 413.7 L81.2 404.4 L116 381.4 L138.9 367.8 L151.2 347.4 L154 346.2 L175 344.2 L178.6 341.8 L180.8 336 L180.8 326 L176.6 305.2 L165 298.5 L142.2 287.5 L139.2 283 L138.3 275.8 L130 281.3 L128 281.1 L124 278.8 L104 259 L94.3 245 L90.4 234 L90.1 225 L91.2 222 L100 215.5 L111 210.7 L113.6 207.1 L112.6 204 L104.4 194 L101.4 188 L99 173 L99.1 160 L100.6 155.8 L98.3 150.3 L102.8 151.1 L103.9 149.9 L105.2 132 L113 108 L117 102.4 L129 94.8 L134.6 89 L137.9 80 L138.9 67.8 L142.8 70 L150.6 81.9 L152.7 83.3 L155 83.1 L167 73.4 L182 63.4 L222 41.3 L246.1 21.2 L246.8 28 L243.6 44.8 L244.3 45.8 L254 47 L270 43.6 L284 37.2 L296 29 L297 36 L297 48 L294.6 62.4 L300 61.6 L307 58.6 L318.8 49.2 L319.8 46.3 L321.5 51.2 L321.8 71 L317.6 86 L314.3 89.9 L318.4 90.5 L319.9 92 L330.8 118 L332 126 L332 137 L330 154 L330 170 L333.8 195 L333 201.8 L344.5 209.2 L345.8 213 L346 218 L342 235 L332.8 250 L330 252.3 L324.6 251.4 L323.2 248.5 L323.8 260 L321.8 275 L320.6 278 L291 309 L277 320.1 L249 326.8 L243 327 L219 320.3 L186 307.4 L178 305.5 L142.2 287.5 L139.2 283 L138.3 275.8 L130 281.3 L127 280.7 L123 278 L103.2 258 L95.4 247 L93 242 L90.2 233 L90.6 223 L93 220.2 L100 215.5 L112.2 210.3 L115.8 209.7 L129.8 222 L134.4 231 L139 237 L141.9 238.9 L143.4 238.6 L143.8 236 L142.1 230 L144 214 L144 199 L141 178 L141.4 154 L143.2 151 L150 144 L174 125 L184.2 109.6 L193 109.4 L238 126.6 L249 129.9 L255 128.2 L270 118.8 L289 108.8 L294 107.6 L298.6 112 L304 122 L309 126.8 L314.9 130.2 L316.8 133 L319 152 L318.1 164 L320.7 185.9 L320.1 187.1 L319.1 185.9 L315.9 173.1 L312.8 170.3 L309.7 169.6 L301.6 170.5 L266.1 179.4 L263.3 181.1 L261.2 184.1 L261.2 192.5 L253.6 189.4 L247.5 188.4 L241.1 189.4 L231.5 192.8 L230.5 187.4 L228.4 184.6 L218.8 181.6 L171 178.9 L160.2 179.2 L156.4 180.2 L153.3 182.8 L152.5 186.5 L152.9 192.4 L150.8 194.4 L154.1 200 L156.9 211.6 L159.6 217.7 L163.9 221.7 L169.9 223.5 L211.4 225.4 L221.2 224.6 L224.3 223.1 L226.5 220.1 L229.3 211.5 L231.4 198.8 L232.8 196.3 L236 193.1 L241.1 190 L247.5 188.7 L253.7 190.1 L258.2 193.2 L260.8 196.6 L263.9 214.3 L266.2 218.7 L268.5 220.5 L278.5 222.1 L303 220.7 L311 218.4 L314.8 215.1 L317.7 206 L319.4 190.2 L320.2 188.9 L321 191 L322.2 215 L323.7 218.8 L324.9 219.1 L328.2 215 L332.9 203.6 L334.9 203.6 L344.5 209.2 L346 214 L345.8 221 L341.5 236 L331.9 250.9 L329 252.4 L325.2 251.8 L323.2 248.5 L323.8 260 L321.8 275 L319.8 279 L291 309 L274.6 323 L273 330 L273 338 L276.4 345.8 L287 348.8 L300 350.6 L309 358 L318 362.5 L343 372.6 L353 374.8 L397 375 L409.9 373.4 L414.9 375.8 L431 373 L455 375.2 L457.8 374.7 L461.6 371.3 L463.8 366.7 L464 364.2 L463 361.7 L457.3 355 L450.4 341 L441.4 316 L432.7 285 L426.2 269 L422.8 264.1 L420 262.1 L389 253.6 L385.4 251.8 L376.4 232 L376.2 229 L379.2 221.6 L374.2 209 L358.6 185 L345.7 169 L342.2 162 L343 155 L347 148 L355 141.8 L358 140.8 L360.8 141.5 L378.4 177 L387 189 L390 191.1 L391.8 191.3 L393.8 185 L395 165 L395 146 L392.2 122 L397 116.6 L405 116.2 L412 119.4 L416.8 123.2 L417.8 125 L419 133 L419 155 L417.2 174 L419.2 175.2 L430.5 173.2 L435 174.1 L437.8 176.1 L438.8 178 L438.4 185.8 L441.2 183.2 L446 182.6 L451 187 L453.6 191 L454.4 203 L460.4 219 L465.8 229 L465 241 L465.4 255 L482.3 280 L488 285 L489.5 288.2 L489.4 296.2 L485.6 313.2 L475.8 342.1 L462.9 369 L447.6 393 L427.7 417 L421.4 423 L418.1 424.8 L414.8 425.2 L410.5 422.6 L412.7 377.9 L412 401 L409.9 421.3 L411.2 428.6 L410.5 431.8 L408.6 434.8 L389.8 449.9 L365.6 464.8 L343.6 475.3 L316.7 484.6 L285 491.4 L252.6 493.9 L220.2 492.1 L192.3 487 L161.3 477.2 L135.5 465.4 L107.9 448.3 L82.9 427.7 L63.4 407.1 L44.3 381.2 L28.9 352.9 L17.2 322.9 L9.7 291.6 L6.3 259.6 L7.1 227.5 L12.2 195.7 L21.4 164.8 L34.6 135.5 L49.3 111.4 L69.2 86.2 L92.4 63.8 L118.3 44.7 L146.4 29.1 L176.4 17.4 L207.7 9.8 L235.7 6.5 L267.8 6.7 L299.7 11.2 L326.9 18.5 L356.7 30.7 L384.7 46.6 L407.2 63.5 L427.7 82.9 L448.1 107.7 L463.2 131.5 L477 160.6 L485.7 187.4 L491.9 219 L493.9 251.1 L492 280.9" pathLength="1" style="--d:0.2s;--t:2.4s"/>
+      </g>
+    </svg>
+    <img src="BashProfilePic.png" alt="Bash Creates" id="introLogo">
+  </div>
+  <div class="intro-title">
+    <div class="intro-line1">
+      <span class="intro-bash">Bash</span>
+      <span class="intro-creates">Creates</span>
+    </div>
+    <span class="intro-sub">Vaults</span>
+  </div>
+  <span class="intro-credit">✦ Portrait art by Sif the Artist</span>
+</div>
+<div class="page">
+
+  <div class="bento">
+
+    <!-- Contact tile -->
+    <div class="tile tile-2x1 tile-contact">
+      <div class="biz">
+        <span class="biz-name">BASH CREATES</span>
+        <span class="biz-owner">(Kyle J)</span>
+      </div>
+      <div class="biz-lower">
+        <img src="BashProfilePic.png" alt="Bash Creates logo" style="height: 120px; object-fit: contain; flex-shrink: 0;">
+        <div class="links">
+          <a href="mailto:info@bashcreates.ca">info@bashcreates.ca</a>
+          <a href="https://bashcreates.ca/vaults">bashcreates.ca/vaults</a>
+          <a class="cta" href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">Email to Order</a>
+          <span style="font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem;">
+            E-transfers accepted at info@bashcreates.ca
+            <button id="copy-email-btn" title="Copy email" style="background: none; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); cursor: pointer; padding: 3px 6px; line-height: 1; display: inline-flex; flex-direction: column; align-items: center; gap: 2px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span style="font-size: 0.55rem;">Copy</span></button>
+          </span>
+          <span class="biz-tagline">🇨🇦 All items designed, printed &amp; hand assembled in Canada</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pinsomnia tile -->
+    <div class="tile tile-2x1 tile-pinsomnia">
+      <div class="pinsomnia-row">
+        <img src="Amaze.png" alt="Amazed face" style="height: 90px; border-radius: 6px; object-fit: contain; flex-shrink: 0;">
+        <div class="pinsomnia-text">
+          <p class="pinsomnia-caption"><span style="font-size: 1.3rem; color: var(--accent); display: inline-block; transform: scaleX(-1);">➔</span> How you'll feel browsing the incredible stuff from</p>
+          <a href="https://www.pinsomniadesigns.com" target="_blank" rel="noopener" class="pinsomnia-link">Pinsomnia Designs ↗</a>
+        </div>
+      </div>
+      <a href="https://www.pinsomniadesigns.com" target="_blank" rel="noopener" style="width: 100%; display: block;">
+        <img src="PinsomniaScreenshot.png" alt="Pinsomnia Designs shop preview" style="width: 100%; border-radius: 6px; object-fit: cover; object-position: top; display: block;">
+      </a>
+    </div>
+
+    <!-- Info tile -->
+    <div class="tile tile-2x2">
+      <span class="badge-new">New &amp; Improved design for 2026!</span>
+      <div class="tile-pad">
+        <div class="info-head">
+          <h1>Dice Vaults /<br>Phase Shift RGB Lamp</h1>
+          <div class="print-time">
+            <span class="print-time-label">Total print time:</span>
+            <span class="print-time-readout">
+              <span class="print-time-value">~9hr 45min</span>
+              <span class="print-time-suffix">per die</span>
+            </span>
+          </div>
+        </div>
+        <p class="tagline">These giant dice measure about 7 inches tall and are big enough for a proper dice hoard. They also make a great conversation starter and decoration piece for your TTRPG space.</p>
+        <p class="blurb">Every Dice Vault is designed from scratch, 3D printed, and assembled by hand. No AI used on the vault design process from start to finish.</p>
+        <div class="builder" id="builder">
+          <h2 class="builder-step"><span>1</span>Pick your loot</h2>
+          <div class="builder-items" role="radiogroup" aria-label="Pick your loot">
+            <button type="button" class="builder-item selected" data-item="d20" aria-pressed="true">
+              <span class="builder-item-name">D20 Dice Vault</span>
+              <span class="builder-item-price">$40</span>
+            </button>
+            <button type="button" class="builder-item" data-item="d12" aria-pressed="false">
+              <span class="builder-item-name">D12 Dice Vault</span>
+              <span class="builder-item-price">$35</span>
+            </button>
+            <button type="button" class="builder-item" data-item="lamp" aria-pressed="false">
+              <span class="builder-item-name">Phase Shift RGB Lamp</span>
+              <span class="builder-item-price">$55</span>
+            </button>
+          </div>
+          <div class="builder-step-row">
+            <h2 class="builder-step" id="colour-heading"><span>2</span>Pick a colour</h2>
+            <div class="swatch-legend" id="swatch-legend">
+              <div class="swatch-legend-swatch"></div>
+              <div class="swatch-legend-labels">
+                <span class="swatch-legend-face">Body colour</span>
+                <span class="swatch-legend-text">Number colour</span>
+              </div>
+            </div>
+          </div>
+          <div class="step2-area">
+          <div id="colour-step">
+        <div class="colors-row">
+          <!-- Colours run in pairs: each colour, then its flip (body and number colours swapped) -->
+              <div class="color-chip" data-colour="eldritch-purple">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #2a2a2a 60%, #6b21a8 60%);"></div>
+                <span>Eldritch Purple</span>
+              </div>
+              <div class="color-chip" data-colour="hex-violet">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #6b21a8 60%, #1a1a1a 60%);"></div>
+                <span>Hex Violet</span>
+              </div>
+              <div class="color-chip" data-colour="midnight-blue">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #1c1c2e 60%, #2b46c9 60%);"></div>
+                <span>Midnight Blue</span>
+              </div>
+              <div class="color-chip in-stock" data-colour="arcane-blue">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #3355bb 60%, #1a1a1a 60%);"></div>
+                <span>Arcane Blue</span>
+                <span class="stock-badge">In Stock</span>
+              </div>
+              <div class="color-chip" data-colour="shadow-red">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #c81e1e 60%);"></div>
+                <span>Shadow Red</span>
+              </div>
+              <div class="color-chip" data-colour="dragon-red">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #cc2222 60%, #1a1a1a 60%);"></div>
+                <span>Dragon Red</span>
+              </div>
+              <div class="color-chip" data-colour="acid-green">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #7ed321 60%);"></div>
+                <span>Acid Green</span>
+              </div>
+              <div class="color-chip" data-colour="ooze-green">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #7ed321 60%, #1a1a1a 60%);"></div>
+                <span>Ooze Green</span>
+              </div>
+              <div class="color-chip" data-colour="forest-green">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #27774f 60%, #1a1a1a 60%);"></div>
+                <span>Forest Green</span>
+              </div>
+              <div class="color-chip" data-colour="deepwood-green">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #27774f 60%);"></div>
+                <span>Deepwood Green</span>
+              </div>
+              <div class="color-chip" data-colour="ember-orange">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #e07820 60%, #1a1a1a 60%);"></div>
+                <span>Ember Orange</span>
+              </div>
+              <div class="color-chip" data-colour="smoldering-ember">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #e07820 60%);"></div>
+                <span>Smoldering Ember</span>
+              </div>
+              <div class="color-chip in-stock" data-colour="pixie-pink">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #f5547c 60%, #ffffff 60%);"></div>
+                <span>Pixie Pink</span>
+                <span class="stock-badge">In Stock</span>
+              </div>
+              <div class="color-chip" data-colour="fairy-dust">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #ffffff 60%, #f5547c 60%);"></div>
+                <span>Fairy Dust</span>
+              </div>
+              <div class="color-chip" data-colour="lavender-mist">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #c9a3dc 60%, #ffffff 60%);"></div>
+                <span>Lavender Mist</span>
+              </div>
+              <div class="color-chip" data-colour="fey-frost">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #ffffff 60%, #c9a3dc 60%);"></div>
+                <span>Fey Frost</span>
+              </div>
+              <div class="color-chip" data-colour="sakura-pink">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #e8afcf 60%, #ffffff 60%);"></div>
+                <span>Sakura Pink</span>
+              </div>
+              <div class="color-chip" data-colour="petal-frost">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #ffffff 60%, #e8afcf 60%);"></div>
+                <span>Petal Frost</span>
+              </div>
+        </div>
+          </div>
+          <div class="builder-note is-off" id="lamp-note" aria-hidden="true">
+            <svg class="lamp-face" viewBox="0 0 100 100" aria-hidden="true">
+              <polygon class="lamp-face-body" points="50,4 97,90 3,90"/>
+              <text class="lamp-face-num" x="50" y="76" font-size="30">20</text>
+            </svg>
+            <p>The lamp comes in one look: a black body lit from inside by LEDs that slowly fade from one colour to the next.</p>
+          </div>
+          </div>
+          <h2 class="builder-step"><span>3</span>Email to order</h2>
+          <div class="builder-summary" aria-live="polite">
+            <span id="builder-pick">D20 Dice Vault, pick a colour above</span>
+            <a class="builder-cta" id="builder-cta" href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">Email to Order</a>
+          </div>
+        </div>
+        <div class="how-to-order">
+          <h2>How to claim your loot</h2>
+          <ol>
+            <li>Build your vault above and tap Email to Order, or just <a href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">email me</a> with what you'd like.</li>
+            <li>Pay by e-Transfer to info@bashcreates.ca.</li>
+            <li>If it's in stock it's ready right away. If not, it takes about a week to craft.</li>
+            <li>Pick up your loot in Kamloops.</li>
+            <li>Start collecting dice. And more dice. And even more dice.</li>
+          </ol>
+          <p class="care-note"><strong>Protect your loot:</strong> Dice Vaults and lamps are printed in PLA, which can soften and warp in high heat. Please don't leave them in a hot car, a sunny window, or near a heater or fireplace.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero group shot -->
+    <div class="tile tile-2x2">
+      <img src="dice-photos/dice-vault-group-overhead.jpg" alt="Top-down view of all four Dice Vault colours" class="tile-media">
+      <span class="tile-caption">Some of the loot</span>
+    </div>
+
+    <!-- D12 Vault section -->
+    <div class="tile tile-4x1 tile-forge">
+      <svg class="forge-icon" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="50,6 93,37 77,88 23,88 7,37" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        <text x="50" y="62" text-anchor="middle" font-family="'Space Mono', monospace" font-size="30" font-weight="700" fill="currentColor">12</text>
+      </svg>
+      <div class="forge-text">
+        <span class="forge-status">New</span>
+        <h2>Fresh from the forge: the D12 Vault</h2>
+        <p>The twelve-sided Dice Vault, built the same way as the D20. It stands about 147 mm (just under 6 inches) tall, so it sits next to the D20 at the same size difference as a real d12 and d20 in a dice set.</p>
+        <p>The big change is the lid: one face lifts right off, held on by magnets at its five corners. It comes in all the same colours as the D20.</p>
+        <div class="forge-buy">
+          <span class="forge-price"><strong>$35</strong>D12 Dice Vault</span>
+          <a class="builder-cta" href="#builder" id="forge-build">Build your D12</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews (from Kyle's Facebook Marketplace profile) -->
+    <div class="tile tile-4x1 tile-reviews">
+      <div class="reviews-head">
+        <div class="reviews-score"><span class="reviews-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="reviews-count">5.0 from 16 reviews</span></div>
+        <span class="reviews-source">From my Facebook Marketplace profile, across everything I've sold</span>
+      </div>
+      <div class="reviews-quotes">
+        <figure class="review">
+          <blockquote>"Exactly as shown in the photos, great build quality and a perfect gift. Kyle was quick to respond with information and answered any questions I had. Very friendly to deal with, highly recommend"</blockquote>
+          <figcaption><strong>Hillary</strong>Dice Vault, Nov 2026</figcaption>
+        </figure>
+        <figure class="review">
+          <blockquote>"Absolutely phenomenal work, phenomenal publication, amazingly accommodating and very friendly service! Kyle was very quick to respond to every message and extremely fast in production time!"</blockquote>
+          <figcaption><strong>Nikki</strong>Dice Vault, Aug 2026</figcaption>
+        </figure>
+        <figure class="review">
+          <blockquote>"Exactly what I asked for, he even custom printed one for me in the colors I chose."</blockquote>
+          <figcaption><strong>Corwin</strong>Dice Vault, Nov 2025</figcaption>
+        </figure>
+      </div>
+      <div class="reviews-foot">
+        <span>Buyers called out:</span>
+        <span class="reviews-tag">Communication<b>11</b></span>
+        <span class="reviews-tag">Pricing<b>9</b></span>
+        <span class="reviews-tag">Punctuality<b>6</b></span>
+        <span class="reviews-tag">Item Description<b>6</b></span>
+        <span class="reviews-names">Also rated five stars by Corey, Isaac, Kayce, Kallie, Maddie, Dan, Bill, Ian, Kevin, Braeden, David and more.</span>
+        <a class="reviews-link" href="https://www.facebook.com/marketplace/profile/615375112/" target="_blank" rel="noopener">See all reviews on Facebook Marketplace &#8599;</a>
+      </div>
+    </div>
+
+    <!-- CAD drawing -->
+    <div class="tile tile-4x1">
+      <span class="tile-label">Designed From Scratch</span>
+      <img src="dice-photos/dice-vault-cad-design.jpg" alt="CAD layout of every numbered triangular panel that makes up a Dice Vault" class="tile-media">
+      <span class="tile-caption">Every panel starts in CAD</span>
+    </div>
+
+    <!-- Ember Orange -->
+    <div class="tile tile-1x1">
+      <img src="dice-photos/ember-orange-closed.jpg" alt="Ember Orange Dice Vault, closed" class="tile-media">
+      <span class="tile-caption"><strong>$40</strong> &nbsp;Ember Orange, closed</span>
+    </div>
+    <div class="tile tile-1x1">
+      <img src="dice-photos/ember-orange-open.jpg" alt="Ember Orange Dice Vault, open with dice inside" class="tile-media">
+      <span class="tile-caption">Ember Orange, open</span>
+    </div>
+
+    <!-- Pixie Pink -->
+    <div class="tile tile-1x1">
+      <span class="stock-badge on-photo">In Stock</span>
+      <img src="dice-photos/pixie-pink-closed.jpg" alt="Pixie Pink Dice Vault, closed" class="tile-media">
+      <span class="tile-caption"><strong>$40</strong> &nbsp;Pixie Pink, closed</span>
+    </div>
+    <div class="tile tile-1x1">
+      <span class="stock-badge on-photo">In Stock</span>
+      <img src="dice-photos/pixie-pink-open.jpg" alt="Pixie Pink Dice Vault, open with dice inside" class="tile-media">
+      <span class="tile-caption">Pixie Pink, open</span>
+    </div>
+
+    <!-- Arcane Blue — wide featured row -->
+    <div class="tile tile-2x1">
+      <span class="stock-badge on-photo">In Stock</span>
+      <img src="dice-photos/arcane-blue-closed.jpg" alt="Arcane Blue Dice Vault, closed" class="tile-media">
+      <span class="tile-caption"><strong>$40</strong> &nbsp;Arcane Blue, closed</span>
+    </div>
+    <div class="tile tile-2x1">
+      <span class="stock-badge on-photo">In Stock</span>
+      <img src="dice-photos/arcane-blue-open.jpg" alt="Arcane Blue Dice Vault, open with dice inside" class="tile-media">
+      <span class="tile-caption">Arcane Blue, open</span>
+    </div>
+
+    <!-- Dragon Red -->
+    <div class="tile tile-1x1">
+      <img src="dice-photos/dragon-red-closed.jpg" alt="Dragon Red Dice Vault, closed" class="tile-media">
+      <span class="tile-caption"><strong>$40</strong> &nbsp;Dragon Red, closed</span>
+    </div>
+    <div class="tile tile-1x1">
+      <img src="dice-photos/dragon-red-open.jpg" alt="Dragon Red Dice Vault, open with dice inside" class="tile-media">
+      <span class="tile-caption">Dragon Red, open</span>
+    </div>
+
+    <!-- Midnight Blue -->
+    <div class="tile tile-1x1">
+      <img src="dice-photos/new-midnight-blue-closed.jpg" alt="Midnight Blue Dice Vault, closed" class="tile-media">
+      <span class="tile-caption"><strong>$40</strong> &nbsp;Midnight Blue, closed</span>
+    </div>
+    <div class="tile tile-1x1">
+      <img src="dice-photos/new-midnight-blue-open.jpg" alt="Midnight Blue Dice Vault, open" class="tile-media">
+      <span class="tile-caption">Midnight Blue, open</span>
+    </div>
+
+    <!-- Forest Green: wide featured row -->
+    <div class="tile tile-2x1">
+      <img src="dice-photos/forest-green-closed.jpg" alt="Forest Green Dice Vault, closed" class="tile-media">
+      <span class="tile-caption"><strong>$40</strong> &nbsp;Forest Green, closed</span>
+    </div>
+    <div class="tile tile-2x1">
+      <img src="dice-photos/forest-green-open.jpg" alt="Forest Green Dice Vault, open with dice inside" class="tile-media" style="object-position: 50% 32%">
+      <span class="tile-caption">Forest Green, open</span>
+    </div>
+
+    <!-- Eldritch Purple + Shadow Red: small row -->
+    <div class="tile tile-1x1">
+      <img src="dice-photos/eldritch-purple-closed.jpg" alt="Eldritch Purple Dice Vault, closed" class="tile-media">
+      <span class="tile-caption"><strong>$40</strong> &nbsp;Eldritch Purple, closed</span>
+    </div>
+    <div class="tile tile-1x1">
+      <img src="dice-photos/eldritch-purple-open.jpg" alt="Eldritch Purple Dice Vault, open with dice inside" class="tile-media" style="object-position: 50% 32%">
+      <span class="tile-caption">Eldritch Purple, open</span>
+    </div>
+
+    <div class="tile tile-1x1">
+      <img src="dice-photos/shadow-red-closed.jpg" alt="Shadow Red Dice Vault, closed" class="tile-media">
+      <span class="tile-caption"><strong>$40</strong> &nbsp;Shadow Red, closed</span>
+    </div>
+    <div class="tile tile-1x1">
+      <img src="dice-photos/shadow-red-open.jpg" alt="Shadow Red Dice Vault, open with dice inside" class="tile-media" style="object-position: 50% 32%">
+      <span class="tile-caption">Shadow Red, open</span>
+    </div>
+
+    <!-- RGB Lamp autoplay - full width -->
+    <div class="tile tile-4x1 video-tile">
+      <span class="tile-label">Phase Shift RGB Lamp</span>
+      <video autoplay muted loop playsinline preload="auto">
+        <source src="dice-photos/RGB-Dice-V2.mp4" type="video/mp4">
+      </video>
+      <p class="lamp-details"><strong>$55</strong> &nbsp;Casts Light on your table. The same size as a Dice Vault, lit from inside by LEDs that fade through colours on their own. Plugs in with a USB cable and comes with a remote. Decorative only, does not hold dice.</p>
+    </div>
+
+    <!-- Print Time-Lapse -->
+    <div class="tile tile-2x2 video-tile">
+      <span class="tile-label">Print Time-Lapse</span>
+      <video autoplay muted loop playsinline preload="auto">
+        <source src="dice-photos/TimeLapse-web.mp4" type="video/mp4">
+        Your browser does not support embedded video.
+      </video>
+    </div>
+
+    <!-- Assembly Time-Lapse -->
+    <div class="tile tile-2x2 video-tile">
+      <span class="tile-label">Assembly Time-Lapse</span>
+      <video autoplay muted loop playsinline preload="auto">
+        <source src="dice-photos/BuildTimelapse-web.mp4" type="video/mp4">
+        Your browser does not support embedded video.
+      </video>
+    </div>
+
+    <!-- Contact -->
+  </div>
+
+  <!-- Legacy section -->
+  <div class="legacy-section">
+    <hr class="legacy-divider">
+    <p class="legacy-header-label">Legacy loot · colour reference</p>
+    <p class="legacy-header-desc">These photos were taken with an older design that's no longer in production. All colours shown are still available — just built with the current updated design.</p>
+    <div class="legacy-bento">
+      <div class="tile tile-2x1">
+        <img src="dice-photos/black-green-d20-closed.jpg" alt="Legacy Black and Neon Green Dice Vault, closed" class="tile-media">
+        <span class="tile-caption"><strong>$40</strong> &nbsp;Acid Green *</span>
+      </div>
+      <div class="tile tile-2x1">
+        <img src="dice-photos/black-green-d20-open.jpg" alt="Legacy Black and Neon Green Dice Vault, open" class="tile-media">
+        <span class="tile-caption">Acid Green, open *</span>
+      </div>
+    </div>
+    <p class="legacy-note-bottom">* Photos show an older font style. Current orders use the updated design.</p>
+  </div>
+
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span class="page-version">v1.31 &nbsp;·&nbsp; Updated Nov 28, 2026</span></footer>
+
+<script>
+  (function() {
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightboxImg');
+    var closeBtn = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.tile-media').forEach(function(img) {
+      img.addEventListener('click', function() {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function(e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  })();
+
+  // Build your vault: pick an item, then a colour, and the Email to Order link fills itself in
+  (function() {
+    var builder = document.getElementById('builder');
+    if (!builder) return;
+    var items = {
+      d20:  { name: 'D20 Dice Vault', price: '$40', colours: true },
+      d12:  { name: 'D12 Dice Vault', price: '$35', colours: true },
+      lamp: { name: 'Phase Shift RGB Lamp', price: '$55', colours: false }
+    };
+    var item = 'd20', colour = null;
+    var itemBtns = builder.querySelectorAll('.builder-item');
+    var chips = builder.querySelectorAll('#colour-step .color-chip');
+    var colourStep = document.getElementById('colour-step');
+    var colourHeading = document.getElementById('colour-heading');
+    var lampNote = document.getElementById('lamp-note');
+    var pick = document.getElementById('builder-pick');
+    var cta = document.getElementById('builder-cta');
+
+    function colourName(chip) { return chip.querySelector('span').textContent.trim(); }
+
+    // Die-shaped swatches, built from each chip's body and text colours
+    var shapes = {
+      d20: { points: '50,4 97,90 3,90', label: '20', y: 76, size: 30 },
+      d12: { points: '50,4 96,38 78,94 22,94 4,38', label: '12', y: 64, size: 30 }
+    };
+    var legendSwatch = document.querySelector('.swatch-legend-swatch');
+    legendSwatch.dataset.body = '#666688'; legendSwatch.dataset.text = '#ccccdd';
+    chips.forEach(function(c) {
+      var sw = c.querySelector('.color-swatch');
+      var cols = (sw.getAttribute('style') || '').match(/#[0-9a-fA-F]{6}/g) || ['#666688', '#ccccdd'];
+      sw.dataset.body = cols[0]; sw.dataset.text = cols[1];
+    });
+    var currentShape = null;
+    function drawSwatches(shape) {
+      if (shape === currentShape) return;
+      currentShape = shape;
+      var sh = shapes[shape];
+      [legendSwatch].concat(Array.prototype.slice.call(chips).map(function(c) { return c.querySelector('.color-swatch'); }))
+        .forEach(function(sw) {
+          sw.classList.add('die');
+          sw.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+            '<polygon class="die-face" points="' + sh.points + '" fill="' + sw.dataset.body + '"/>' +
+            '<text class="die-num" x="50" y="' + sh.y + '" font-size="' + sh.size + '" fill="' + sw.dataset.text + '">' + sh.label + '</text></svg>';
+        });
+    }
+
+    function mail(subject, body) {
+      return 'mailto:info@bashcreates.ca?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
+    }
+
+    function update() {
+      var it = items[item];
+      drawSwatches(item === 'd12' ? 'd12' : 'd20');
+      itemBtns.forEach(function(b) {
+        var on = b.dataset.item === item;
+        b.classList.toggle('selected', on);
+        b.setAttribute('aria-pressed', on);
+      });
+      // Step 2 keeps the same height for every item: the colour grid and the lamp note
+      // share one grid cell and the one not in use is only made invisible
+      colourStep.classList.toggle('is-off', !it.colours);
+      colourStep.setAttribute('aria-hidden', !it.colours);
+      document.getElementById('swatch-legend').classList.toggle('is-off', !it.colours);
+      colourStep.classList.toggle('hide-stock', item !== 'd20');
+      lampNote.classList.toggle('is-off', item !== 'lamp');
+      lampNote.setAttribute('aria-hidden', item !== 'lamp');
+      colourHeading.lastChild.textContent = it.colours ? 'Pick a colour' : (item === 'lamp' ? 'Colour' : 'Colours');
+      chips.forEach(function(c) {
+        var on = c === colour;
+        c.classList.toggle('selected', on);
+        c.setAttribute('aria-pressed', on);
+        c.setAttribute('aria-label', colourName(c) + (item === 'd20' && c.classList.contains('in-stock') ? ', in stock' : ''));
+      });
+
+      if (item === 'lamp') {
+        pick.textContent = 'Phase Shift RGB Lamp, $55';
+        cta.textContent = 'Email to Order';
+        cta.href = mail('Phase Shift RGB Lamp Order', "Hi Kyle, I'd like to order a Phase Shift RGB Lamp.");
+      } else {
+        var die = item === 'd12' ? 'D12' : 'D20';
+        cta.textContent = 'Email to Order';
+        if (!colour) {
+          pick.textContent = it.name + ', pick a colour above';
+          cta.href = mail('Custom ' + die + ' Dice Order');
+        } else {
+          var name = colourName(colour);
+          var stock = (item === 'd20' && colour.classList.contains('in-stock')) ? ' (In Stock)' : '';
+          pick.textContent = name + ' ' + it.name + ', ' + it.price + stock;
+          cta.href = mail('Custom ' + die + ' Dice Order: ' + name, "Hi Kyle, I'd like to order a " + it.name + ' in ' + name + '.');
+        }
+      }
+    }
+
+    itemBtns.forEach(function(b) {
+      b.addEventListener('click', function() { item = b.dataset.item; update(); });
+    });
+    chips.forEach(function(c) {
+      c.setAttribute('role', 'button');
+      c.setAttribute('tabindex', '0');
+      c.setAttribute('aria-label', colourName(c) + (c.classList.contains('in-stock') ? ', in stock' : ''));
+      function choose() { colour = (colour === c) ? null : c; update(); }
+      c.addEventListener('click', choose);
+      c.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); }
+      });
+    });
+    update();
+
+    // "Build your D12" in the D12 section picks the D12 and jumps up to the picker
+    var forgeBuild = document.getElementById('forge-build');
+    if (forgeBuild) forgeBuild.addEventListener('click', function(e) {
+      e.preventDefault();
+      item = 'd12'; update();
+      builder.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
+
+  // Some mobile browsers stop a looping video after one play; restart it if so
+  document.querySelectorAll('.video-tile video').forEach(function(v) {
+    v.addEventListener('ended', function() {
+      v.currentTime = 0;
+      var p = v.play();
+      if (p && p.catch) p.catch(function() {});
+    });
+  });
+
+  const copyBtn = document.getElementById('copy-email-btn');
+  const iconHTML = copyBtn.innerHTML;
+  copyBtn.addEventListener('click', function() {
+    navigator.clipboard.writeText('info@bashcreates.ca').then(() => {
+      copyBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span style="font-size:0.55rem;">Copied!</span>';
+      setTimeout(() => { copyBtn.innerHTML = iconHTML; }, 1500);
+    });
+  });
+</script>
+
+</body>
+</html>

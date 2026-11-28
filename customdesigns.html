@@ -615,6 +615,9 @@
   .forge-text p:last-child { margin-bottom: 0; }
   .forge-status { display: inline-block; font-size: 0.65rem; letter-spacing: 0.03em; border: 1px solid var(--accent); color: var(--accent); padding: 3px 9px; border-radius: 20px; }
   .forge-note a { color: var(--accent); }
+  .forge-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin-top: 0.8rem; }
+  .forge-price { font-family: 'Space Mono', monospace; font-size: 0.9rem; color: var(--text, #f0f0fa); }
+  .forge-price strong { color: var(--accent); font-size: 1.15rem; margin-right: 0.35rem; }
   @media (max-width: 520px) {
     .tile-forge { flex-direction: column; align-items: flex-start; gap: 1rem; }
     .forge-icon { width: 70px; height: 70px; }
@@ -1023,11 +1026,14 @@
         <text x="50" y="62" text-anchor="middle" font-family="'Space Mono', monospace" font-size="30" font-weight="700" fill="currentColor">12</text>
       </svg>
       <div class="forge-text">
-        <span class="forge-status">On the workbench</span>
+        <span class="forge-status">New</span>
         <h2>Fresh from the forge: the D12 Vault</h2>
-        <p>A twelve-sided Dice Vault is in the works, built the same way as the D20. It stands about 147 mm (just under 6 inches) tall, so it sits next to the D20 at the same size difference as a real d12 and d20 in a dice set.</p>
-        <p>The big change is the lid: one face lifts right off, held on by magnets at its five corners.</p>
-        <p class="forge-note">Price and colours will go up here once it's ready. Curious about it? <a href="mailto:info@bashcreates.ca?subject=D12%20Vault">Send me an email</a>.</p>
+        <p>The twelve-sided Dice Vault, built the same way as the D20. It stands about 147 mm (just under 6 inches) tall, so it sits next to the D20 at the same size difference as a real d12 and d20 in a dice set.</p>
+        <p>The big change is the lid: one face lifts right off, held on by magnets at its five corners. It comes in all the same colours as the D20.</p>
+        <div class="forge-buy">
+          <span class="forge-price"><strong>$40</strong>D12 Dice Vault</span>
+          <a class="builder-cta" href="#builder" id="forge-build">Build your D12</a>
+        </div>
       </div>
     </div>
 
@@ -1341,6 +1347,14 @@
       });
     });
     update();
+
+    // "Build your D12" in the D12 section picks the D12 and jumps up to the picker
+    var forgeBuild = document.getElementById('forge-build');
+    if (forgeBuild) forgeBuild.addEventListener('click', function(e) {
+      e.preventDefault();
+      item = 'd12'; update();
+      builder.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   })();
 
   // Some mobile browsers stop a looping video after one play; restart it if so

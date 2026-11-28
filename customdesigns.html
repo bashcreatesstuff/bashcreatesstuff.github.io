@@ -584,8 +584,16 @@
   #colour-step .color-chip.selected span:not(.stock-badge) { color: var(--text, #f0f0fa); }
   .builder-note { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 8px; }
   .builder-note[hidden] { display: none; }
+  /* Die-shaped swatches: the script swaps the circles for a D20 face (triangle) or D12 face (pentagon) */
+  .color-swatch.die, .swatch-legend-swatch.die { width: 42px; height: 42px; border: none; border-radius: 0; overflow: visible; background: none !important; }
+  .swatch-legend-swatch.die { width: 50px; height: 50px; }
+  .color-swatch.die svg, .swatch-legend-swatch.die svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .die-face { stroke: var(--border); stroke-width: 3; stroke-linejoin: round; }
+  .die-num { font-weight: 800; text-anchor: middle; }
+  .color-chip.in-stock .die-face { stroke: #3ecf8e; stroke-width: 5; }
+  #colour-step .color-chip:hover .die-face { stroke: var(--muted); }
   #colour-step.hide-stock .stock-badge { visibility: hidden; }
-  #colour-step.hide-stock .color-chip.in-stock .color-swatch { border-color: var(--border); }
+  #colour-step.hide-stock .color-chip.in-stock .die-face { stroke: var(--border); stroke-width: 3; }
   .builder-note p { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
   .builder-note .color-swatch { flex-shrink: 0; }
   .builder-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0; padding: 0.7rem 0.9rem; border: 1px solid var(--accent); border-radius: 8px; font-size: 0.8rem; }
@@ -907,8 +915,8 @@
         <div class="swatch-legend">
           <div class="swatch-legend-swatch"></div>
           <div class="swatch-legend-labels">
-            <span class="swatch-legend-face">Body colour (top-left)</span>
-            <span class="swatch-legend-text">Text colour (bottom-right)</span>
+            <span class="swatch-legend-face">Body colour</span>
+            <span class="swatch-legend-text">Number colour</span>
           </div>
         </div>
         <div class="colors-row">
@@ -983,7 +991,7 @@
         <div class="how-to-order">
           <h2>How to claim your loot</h2>
           <ol>
-            <li>Build your pick above and tap Email to Order, or just <a href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">email me</a> with what you'd like.</li>
+            <li>Build your vault above and tap Email to Order, or just <a href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">email me</a> with what you'd like.</li>
             <li>Pay by e-Transfer to info@bashcreates.ca.</li>
             <li>If it's in stock it's ready right away. If not, it takes about a week to craft.</li>
             <li>Pick up your loot in Kamloops.</li>
@@ -1242,12 +1250,39 @@
 
     function colourName(chip) { return chip.querySelector('span').textContent.trim(); }
 
+    // Die-shaped swatches, built from each chip's body and text colours
+    var shapes = {
+      d20: { points: '50,4 97,90 3,90', label: '20', y: 76, size: 30 },
+      d12: { points: '50,4 96,38 78,94 22,94 4,38', label: '12', y: 64, size: 30 }
+    };
+    var legendSwatch = document.querySelector('.swatch-legend-swatch');
+    legendSwatch.dataset.body = '#666688'; legendSwatch.dataset.text = '#ccccdd';
+    chips.forEach(function(c) {
+      var sw = c.querySelector('.color-swatch');
+      var cols = (sw.getAttribute('style') || '').match(/#[0-9a-fA-F]{6}/g) || ['#666688', '#ccccdd'];
+      sw.dataset.body = cols[0]; sw.dataset.text = cols[1];
+    });
+    var currentShape = null;
+    function drawSwatches(shape) {
+      if (shape === currentShape) return;
+      currentShape = shape;
+      var sh = shapes[shape];
+      [legendSwatch].concat(Array.prototype.slice.call(chips).map(function(c) { return c.querySelector('.color-swatch'); }))
+        .forEach(function(sw) {
+          sw.classList.add('die');
+          sw.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+            '<polygon class="die-face" points="' + sh.points + '" fill="' + sw.dataset.body + '"/>' +
+            '<text class="die-num" x="50" y="' + sh.y + '" font-size="' + sh.size + '" fill="' + sw.dataset.text + '">' + sh.label + '</text></svg>';
+        });
+    }
+
     function mail(subject, body) {
       return 'mailto:info@bashcreates.ca?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
     }
 
     function update() {
       var it = items[item];
+      drawSwatches(item === 'd12' ? 'd12' : 'd20');
       itemBtns.forEach(function(b) {
         var on = b.dataset.item === item;
         b.classList.toggle('selected', on);

@@ -590,6 +590,12 @@
   #colour-step .color-chip.selected span:not(.stock-badge) { color: var(--text, #f0f0fa); }
   .builder-note { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 8px; }
   .builder-note[hidden] { display: none; }
+  .step2-area { display: grid; }
+  .step2-area > * { grid-area: 1 / 1; }
+  .step2-area > .builder-note { align-self: stretch; flex-direction: column; justify-content: center; text-align: center; gap: 0.9rem; padding: 1rem 1.5rem; }
+  .step2-area .lamp-face { width: 96px; height: 96px; }
+  .step2-area .builder-note p { max-width: 30rem; }
+  .step2-area .is-off, .builder-step-row .is-off { visibility: hidden; }
   /* Phase Shift lamp swatch: a black D20 face whose glow fades through colours */
   .lamp-face { width: 46px; height: 46px; flex-shrink: 0; overflow: visible; }
   .lamp-face-body { fill: #111; stroke: #ff2d55; stroke-width: 4; stroke-linejoin: round; animation: lampHue 4s linear infinite; }
@@ -963,6 +969,7 @@
               </div>
             </div>
           </div>
+          <div class="step2-area">
           <div id="colour-step">
         <div class="colors-row">
           <!-- Each colour sits next to its flip (body and number colours swapped) -->
@@ -1060,15 +1067,13 @@
             </div>
         </div>
           </div>
-          <div class="builder-note" id="lamp-note" hidden>
+          <div class="builder-note is-off" id="lamp-note" aria-hidden="true">
             <svg class="lamp-face" viewBox="0 0 100 100" aria-hidden="true">
               <polygon class="lamp-face-body" points="50,4 97,90 3,90"/>
               <text class="lamp-face-num" x="50" y="76" font-size="30">20</text>
             </svg>
             <p>The lamp comes in one look: a black body lit from inside by LEDs that fade through colours on their own.</p>
           </div>
-          <div class="builder-note" id="d12-note" hidden>
-            <p>The D12 is still being designed, so there's no price or colour list yet. Email me if you'd like to hear when it's ready.</p>
           </div>
           <h2 class="builder-step"><span>3</span>Email to order</h2>
           <div class="builder-summary" aria-live="polite">
@@ -1335,7 +1340,6 @@
     var colourStep = document.getElementById('colour-step');
     var colourHeading = document.getElementById('colour-heading');
     var lampNote = document.getElementById('lamp-note');
-    var d12Note = document.getElementById('d12-note');
     var pick = document.getElementById('builder-pick');
     var cta = document.getElementById('builder-cta');
 
@@ -1379,11 +1383,14 @@
         b.classList.toggle('selected', on);
         b.setAttribute('aria-pressed', on);
       });
-      colourStep.hidden = !it.colours;
-      document.getElementById('swatch-legend').hidden = !it.colours;
+      // Step 2 keeps the same height for every item: the colour grid and the lamp note
+      // share one grid cell and the one not in use is only made invisible
+      colourStep.classList.toggle('is-off', !it.colours);
+      colourStep.setAttribute('aria-hidden', !it.colours);
+      document.getElementById('swatch-legend').classList.toggle('is-off', !it.colours);
       colourStep.classList.toggle('hide-stock', item !== 'd20');
-      lampNote.hidden = item !== 'lamp';
-      d12Note.hidden = true;
+      lampNote.classList.toggle('is-off', item !== 'lamp');
+      lampNote.setAttribute('aria-hidden', item !== 'lamp');
       colourHeading.lastChild.textContent = it.colours ? 'Pick a colour' : (item === 'lamp' ? 'Colour' : 'Colours');
       chips.forEach(function(c) {
         var on = c === colour;

@@ -590,8 +590,12 @@
   .lamp-face-num { fill: #ff2d55; font-weight: 800; text-anchor: middle; filter: drop-shadow(0 0 4px #ff2d55); animation: lampHue 4s linear infinite; }
   @media (prefers-reduced-motion: reduce) { .lamp-face-body, .lamp-face-num { animation: none; } }
   /* Die-shaped swatches: the script swaps the circles for a D20 face (triangle) or D12 face (pentagon) */
-  .color-swatch.die, .swatch-legend-swatch.die { width: 42px; height: 42px; border: none; border-radius: 0; overflow: visible; background: none !important; }
-  .swatch-legend-swatch.die { width: 50px; height: 50px; }
+  .color-swatch.die, .swatch-legend-swatch.die { width: 56px; height: 56px; border: none; border-radius: 0; overflow: visible; background: none !important; }
+  .swatch-legend-swatch.die { width: 46px; height: 46px; }
+  /* Tighter colour grid once the die faces are drawn */
+  #colour-step .colors-row { gap: 4px 4px; margin-top: 0.4rem; }
+  #colour-step .color-chip { gap: 2px; padding: 4px 2px; width: 100%; }
+  #colour-step .swatch-legend { margin-bottom: 0.2rem; }
   .color-swatch.die svg, .swatch-legend-swatch.die svg { width: 100%; height: 100%; display: block; overflow: visible; }
   .die-face { stroke: var(--border); stroke-width: 3; stroke-linejoin: round; }
   .die-num { font-weight: 800; text-anchor: middle; }

@@ -606,7 +606,9 @@
   .color-swatch.die, .swatch-legend-swatch.die { width: 46px; height: 46px; border: none; border-radius: 0; overflow: visible; background: none !important; }
   .swatch-legend-swatch.die { width: 30px; height: 30px; }
   /* Tighter colour grid once the die faces are drawn */
-  #colour-step .colors-row { grid-template-columns: repeat(6, 1fr); grid-auto-rows: auto; gap: 0; margin-top: 0; }
+  #colour-step .colors-row { grid-template-columns: repeat(6, 1fr); grid-auto-rows: auto; gap: 0; margin-top: 0; align-items: stretch; }
+  /* Every chip fills its row, so the lines under a row all sit at the same height */
+  #colour-step .color-chip { align-self: stretch; justify-content: flex-start; }
   /* Short divider lines between every swatch; they stop short of each other so they never meet at the corners */
   #colour-step .color-chip::before, #colour-step .color-chip::after { content: ''; position: absolute; background: rgba(124,111,224,0.4); pointer-events: none; }
   #colour-step .color-chip::after { top: 14%; bottom: 14%; right: -1px; width: 1px; }
@@ -628,6 +630,9 @@
     #colour-step .color-chip:nth-child(6n)::after, #colour-step .color-chip:nth-child(n+13)::before { display: block; }
     #colour-step .color-chip:nth-child(4n)::after, #colour-step .color-chip:nth-child(n+17)::before { display: none; }
     #colour-step .color-chip:last-child::after { display: none; }
+    /* On phones the lamp box shrinks to fit instead of keeping the colour grid's height */
+    .step2-area .is-off { display: none; }
+    .step2-area > .builder-note { padding: 1.2rem 1rem; }
     /* Let long names wrap on phones so they don't run into the next swatch */
     #colour-step .color-chip span:not(.stock-badge) { white-space: normal; line-height: 1.15; }
     .builder-items { grid-template-columns: repeat(3, 1fr) !important; gap: 6px; }

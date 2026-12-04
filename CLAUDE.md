@@ -25,4 +25,6 @@ Kyle does not want the site to look like a dropshipping or scam store (his examp
 - **Generic trust badges:** "100% Secure", "Premium Quality", money-back seals, walls of payment logos.
 - **Images that aren't Kyle's:** supplier, stock or AI images. Every photo is of something he made, and the CAD and time-lapses stay.
 
+**Writing style:** new or rewritten site copy should read clean and professional, not chatty. Avoid first-person, conversational phrasing like "my profile" or "everything I've sold"; prefer neutral wording ("the seller profile", "all items sold"). Existing first-person lines elsewhere stay unless Kyle asks to change them.
+
 Keep doing what already works: Kyle's name and portrait, real photos, how things are made, one calm way to order (Email to Order), plain prices, and only claims that are true.

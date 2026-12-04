@@ -643,6 +643,13 @@
   .builder-item.selected { border-color: var(--accent); background: rgba(124,111,224,0.14); }
   .builder-item-name { font-size: 0.78rem; font-weight: 600; line-height: 1.25; }
   .builder-item-price { font-family: 'Space Mono', monospace; font-size: 1rem; font-weight: 700; color: var(--accent); }
+  /* Keep each item name on one line where it fits: columns size to their names, text shrinks a little in tight spaces,
+     and on narrow phones every name splits into the same two lines (never a lone "Lamp"). */
+  .builder-items { grid-template-columns: auto auto auto; container-type: inline-size; }
+  .builder-item-name .nw { white-space: nowrap; }
+  .builder-item-name { font-size: clamp(0.66rem, calc((100cqi - 100px) / 25), 0.78rem); }
+  @media (max-width: 420px) { .builder-item-name .nw { display: block; } }
+  @media (max-width: 340px) { .builder-item-name .nw { white-space: normal; } }
   .builder-item-soon { font-family: inherit; font-size: 0.65rem; font-weight: 500; color: var(--muted); }
   #colour-step .color-chip { cursor: pointer; padding: 3px; border-radius: 10px; border: 1px solid transparent; }
   #colour-step .color-chip:hover .color-swatch { border-color: var(--muted); }
@@ -695,9 +702,9 @@
     .step2-area > .builder-note { padding: 1.2rem 1rem; }
     /* Let long names wrap on phones so they don't run into the next swatch */
     #colour-step .color-chip span:not(.stock-badge) { white-space: normal; line-height: 1.15; }
-    .builder-items { grid-template-columns: repeat(3, 1fr) !important; gap: 6px; }
+    .builder-items { grid-template-columns: auto auto auto !important; gap: 6px; }
     .builder-item { padding: 0.45rem 0.5rem; }
-    .builder-item-name { font-size: 0.7rem; }
+    .builder-item-name { font-size: clamp(0.64rem, calc((100cqi - 80px) / 25), 0.72rem); }
     .builder-step-row .swatch-legend { display: none; }
   }
   .color-swatch.die svg, .swatch-legend-swatch.die svg { width: 100%; height: 100%; display: block; overflow: visible; }
@@ -1021,15 +1028,15 @@
           <h2 class="builder-step"><span>1</span>Pick your loot</h2>
           <div class="builder-items" role="radiogroup" aria-label="Pick your loot">
             <button type="button" class="builder-item selected" data-item="d20" aria-pressed="true">
-              <span class="builder-item-name">D20 Dice Vault</span>
+              <span class="builder-item-name"><span class="nw">D20</span> <span class="nw">Dice Vault</span></span>
               <span class="builder-item-price">$40</span>
             </button>
             <button type="button" class="builder-item" data-item="d12" aria-pressed="false">
-              <span class="builder-item-name">D12 Dice Vault</span>
+              <span class="builder-item-name"><span class="nw">D12</span> <span class="nw">Dice Vault</span></span>
               <span class="builder-item-price">$35</span>
             </button>
             <button type="button" class="builder-item" data-item="lamp" aria-pressed="false">
-              <span class="builder-item-name">Phase Shift RGB Lamp</span>
+              <span class="builder-item-name"><span class="nw">Phase Shift</span> <span class="nw">RGB Lamp</span></span>
               <span class="builder-item-price">$55</span>
             </button>
           </div>
@@ -1349,7 +1356,7 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
-<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.41 &nbsp;·&nbsp; Updated Dec 4, 2026</span></footer>
+<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.42 &nbsp;·&nbsp; Updated Dec 4, 2026</span></footer>
 <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 
 <script>

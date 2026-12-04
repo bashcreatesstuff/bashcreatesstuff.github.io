@@ -401,23 +401,42 @@
     border-color: rgba(62, 207, 142, 0.8);
     backdrop-filter: blur(4px);
   }
-  /* Price badge, pinned to the top-left of each vault photo (the In Stock badge sits top-right) */
-  .price-badge.on-photo {
+  /* One badge group per colour, sitting across the gap between its closed and open photos.
+     The script places it: centred on the gap, stacked when the photos sit side by side,
+     in a row when they stack on phones. */
+  .bento, .legacy-bento { position: relative; }
+  .pair-badges {
     position: absolute;
-    top: 0.7rem;
-    left: 0.8rem;
-    z-index: 2;
+    z-index: 3;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .pair-badges.row { flex-direction: row; }
+  .price-badge {
     font-family: 'Space Mono', monospace;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 700;
     line-height: 1;
     text-box: trim-both cap alphabetic;
     color: #fff;
-    background: rgba(37, 37, 58, 0.82);
-    border: 1px solid rgba(169, 156, 245, 0.85);
-    padding: 6px 10px;
+    background: rgba(37, 37, 58, 0.9);
+    border: 1px solid rgba(169, 156, 245, 0.9);
+    padding: 7px 11px;
     border-radius: 20px;
     backdrop-filter: blur(4px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    white-space: nowrap;
+  }
+  .stock-badge.on-gap {
+    font-size: 0.68rem !important;
+    background: rgba(10, 30, 22, 0.9);
+    border-color: rgba(62, 207, 142, 0.85);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
   }
   .swatch-legend {
     display: flex;
@@ -1153,101 +1172,81 @@
     </div>
 
     <!-- Ember Orange -->
-    <div class="tile tile-1x1">
-      <span class="price-badge on-photo">$40</span>
-      <img src="dice-photos/ember-orange-closed.jpg" alt="Ember Orange Dice Vault, closed" class="tile-media">
+    <div class="tile tile-1x1" data-price="$40">
+            <img src="dice-photos/ember-orange-closed.jpg" alt="Ember Orange Dice Vault, closed" class="tile-media">
       <span class="tile-caption">Ember Orange, closed</span>
     </div>
     <div class="tile tile-1x1">
-      <span class="price-badge on-photo">$40</span>
-      <img src="dice-photos/ember-orange-open.jpg" alt="Ember Orange Dice Vault, open with dice inside" class="tile-media">
+            <img src="dice-photos/ember-orange-open.jpg" alt="Ember Orange Dice Vault, open with dice inside" class="tile-media">
       <span class="tile-caption">Ember Orange, open</span>
     </div>
 
     <!-- Pixie Pink -->
-    <div class="tile tile-1x1">
-      <span class="price-badge on-photo">$40</span>
-      <span class="stock-badge on-photo">In Stock</span>
+    <div class="tile tile-1x1" data-price="$40" data-stock>
       <img src="dice-photos/pixie-pink-closed.jpg" alt="Pixie Pink Dice Vault, closed" class="tile-media">
       <span class="tile-caption">Pixie Pink, closed</span>
     </div>
     <div class="tile tile-1x1">
-      <span class="price-badge on-photo">$40</span>
-      <span class="stock-badge on-photo">In Stock</span>
       <img src="dice-photos/pixie-pink-open.jpg" alt="Pixie Pink Dice Vault, open with dice inside" class="tile-media">
       <span class="tile-caption">Pixie Pink, open</span>
     </div>
 
     <!-- Arcane Blue — wide featured row -->
-    <div class="tile tile-2x1">
-      <span class="price-badge on-photo">$40</span>
-      <span class="stock-badge on-photo">In Stock</span>
+    <div class="tile tile-2x1" data-price="$40" data-stock>
       <img src="dice-photos/arcane-blue-closed.jpg" alt="Arcane Blue Dice Vault, closed" class="tile-media">
       <span class="tile-caption">Arcane Blue, closed</span>
     </div>
     <div class="tile tile-2x1">
-      <span class="price-badge on-photo">$40</span>
-      <span class="stock-badge on-photo">In Stock</span>
       <img src="dice-photos/arcane-blue-open.jpg" alt="Arcane Blue Dice Vault, open with dice inside" class="tile-media">
       <span class="tile-caption">Arcane Blue, open</span>
     </div>
 
     <!-- Dragon Red -->
-    <div class="tile tile-1x1">
-      <span class="price-badge on-photo">$40</span>
-      <img src="dice-photos/dragon-red-closed.jpg" alt="Dragon Red Dice Vault, closed" class="tile-media">
+    <div class="tile tile-1x1" data-price="$40">
+            <img src="dice-photos/dragon-red-closed.jpg" alt="Dragon Red Dice Vault, closed" class="tile-media">
       <span class="tile-caption">Dragon Red, closed</span>
     </div>
     <div class="tile tile-1x1">
-      <span class="price-badge on-photo">$40</span>
-      <img src="dice-photos/dragon-red-open.jpg" alt="Dragon Red Dice Vault, open with dice inside" class="tile-media">
+            <img src="dice-photos/dragon-red-open.jpg" alt="Dragon Red Dice Vault, open with dice inside" class="tile-media">
       <span class="tile-caption">Dragon Red, open</span>
     </div>
 
     <!-- Midnight Blue -->
-    <div class="tile tile-1x1">
-      <span class="price-badge on-photo">$40</span>
-      <img src="dice-photos/new-midnight-blue-closed.jpg" alt="Midnight Blue Dice Vault, closed" class="tile-media">
+    <div class="tile tile-1x1" data-price="$40">
+            <img src="dice-photos/new-midnight-blue-closed.jpg" alt="Midnight Blue Dice Vault, closed" class="tile-media">
       <span class="tile-caption">Midnight Blue, closed</span>
     </div>
     <div class="tile tile-1x1">
-      <span class="price-badge on-photo">$40</span>
-      <img src="dice-photos/new-midnight-blue-open.jpg" alt="Midnight Blue Dice Vault, open" class="tile-media">
+            <img src="dice-photos/new-midnight-blue-open.jpg" alt="Midnight Blue Dice Vault, open" class="tile-media">
       <span class="tile-caption">Midnight Blue, open</span>
     </div>
 
     <!-- Forest Green: wide featured row -->
-    <div class="tile tile-2x1">
-      <span class="price-badge on-photo">$40</span>
-      <img src="dice-photos/forest-green-closed.jpg" alt="Forest Green Dice Vault, closed" class="tile-media">
+    <div class="tile tile-2x1" data-price="$40">
+            <img src="dice-photos/forest-green-closed.jpg" alt="Forest Green Dice Vault, closed" class="tile-media">
       <span class="tile-caption">Forest Green, closed</span>
     </div>
     <div class="tile tile-2x1">
-      <span class="price-badge on-photo">$40</span>
-      <img src="dice-photos/forest-green-open.jpg" alt="Forest Green Dice Vault, open with dice inside" class="tile-media" style="object-position: 50% 32%">
+            <img src="dice-photos/forest-green-open.jpg" alt="Forest Green Dice Vault, open with dice inside" class="tile-media" style="object-position: 50% 32%">
       <span class="tile-caption">Forest Green, open</span>
     </div>
 
     <!-- Eldritch Purple + Shadow Red: small row -->
-    <div class="tile tile-1x1">
-      <span class="price-badge on-photo">$40</span>
-      <img src="dice-photos/eldritch-purple-closed.jpg" alt="Eldritch Purple Dice Vault, closed" class="tile-media">
+    <div class="tile tile-1x1" data-price="$40">
+            <img src="dice-photos/eldritch-purple-closed.jpg" alt="Eldritch Purple Dice Vault, closed" class="tile-media">
       <span class="tile-caption">Eldritch Purple, closed</span>
     </div>
     <div class="tile tile-1x1">
-      <span class="price-badge on-photo">$40</span>
-      <img src="dice-photos/eldritch-purple-open.jpg" alt="Eldritch Purple Dice Vault, open with dice inside" class="tile-media" style="object-position: 50% 32%">
+            <img src="dice-photos/eldritch-purple-open.jpg" alt="Eldritch Purple Dice Vault, open with dice inside" class="tile-media" style="object-position: 50% 32%">
       <span class="tile-caption">Eldritch Purple, open</span>
     </div>
 
-    <div class="tile tile-1x1">
-      <span class="price-badge on-photo">$40</span>
-      <img src="dice-photos/shadow-red-closed.jpg" alt="Shadow Red Dice Vault, closed" class="tile-media">
+    <div class="tile tile-1x1" data-price="$40">
+            <img src="dice-photos/shadow-red-closed.jpg" alt="Shadow Red Dice Vault, closed" class="tile-media">
       <span class="tile-caption">Shadow Red, closed</span>
     </div>
     <div class="tile tile-1x1">
-      <span class="price-badge on-photo">$40</span>
-      <img src="dice-photos/shadow-red-open.jpg" alt="Shadow Red Dice Vault, open with dice inside" class="tile-media" style="object-position: 50% 32%">
+            <img src="dice-photos/shadow-red-open.jpg" alt="Shadow Red Dice Vault, open with dice inside" class="tile-media" style="object-position: 50% 32%">
       <span class="tile-caption">Shadow Red, open</span>
     </div>
 
@@ -1287,14 +1286,12 @@
     <p class="legacy-header-label">Legacy loot · colour reference</p>
     <p class="legacy-header-desc">These photos were taken with an older design that's no longer in production. All colours shown are still available — just built with the current updated design.</p>
     <div class="legacy-bento">
-      <div class="tile tile-2x1">
-        <span class="price-badge on-photo">$40</span>
-        <img src="dice-photos/black-green-d20-closed.jpg" alt="Legacy Black and Neon Green Dice Vault, closed" class="tile-media">
+      <div class="tile tile-2x1" data-price="$40">
+                <img src="dice-photos/black-green-d20-closed.jpg" alt="Legacy Black and Neon Green Dice Vault, closed" class="tile-media">
         <span class="tile-caption">Acid Green *</span>
       </div>
       <div class="tile tile-2x1">
-        <span class="price-badge on-photo">$40</span>
-        <img src="dice-photos/black-green-d20-open.jpg" alt="Legacy Black and Neon Green Dice Vault, open" class="tile-media">
+                <img src="dice-photos/black-green-d20-open.jpg" alt="Legacy Black and Neon Green Dice Vault, open" class="tile-media">
         <span class="tile-caption">Acid Green, open *</span>
       </div>
     </div>
@@ -1474,5 +1471,40 @@
   });
 </script>
 
+<script>
+// Price and In Stock badges sit across the gap between each colour's closed and open photo.
+// The closed tile carries data-price (and data-stock when in stock); the open tile is the next tile.
+(function () {
+  var pairs = [];
+  document.querySelectorAll('.tile[data-price]').forEach(function (closed) {
+    var open = closed.nextElementSibling;
+    if (!open || !open.classList.contains('tile')) return;
+    var g = document.createElement('div');
+    g.className = 'pair-badges';
+    g.innerHTML = '<span class="price-badge">' + closed.dataset.price + '</span>' +
+      (closed.hasAttribute('data-stock') ? '<span class="stock-badge on-gap">In Stock</span>' : '');
+    closed.parentNode.appendChild(g);
+    pairs.push([closed, open, g]);
+  });
+  function place() {
+    pairs.forEach(function (p) {
+      var box = p[0].parentNode.getBoundingClientRect(), a = p[0].getBoundingClientRect(), b = p[1].getBoundingClientRect(), g = p[2];
+      var sideBySide = Math.abs(a.top - b.top) < a.height / 2;
+      g.classList.toggle('row', !sideBySide);
+      if (sideBySide) {
+        g.style.left = ((a.right + b.left) / 2 - box.left) + 'px';
+        g.style.top = (a.top + a.height / 2 - box.top) + 'px';
+      } else {
+        g.style.left = (a.left + a.width / 2 - box.left) + 'px';
+        g.style.top = ((a.bottom + b.top) / 2 - box.top) + 'px';
+      }
+    });
+  }
+  place();
+  addEventListener('resize', place);
+  addEventListener('load', place);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(place); pairs.forEach(function (p) { ro.observe(p[0]); }); }
+})();
+</script>
 </body>
 </html>

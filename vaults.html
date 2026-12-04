@@ -376,8 +376,9 @@
     color: var(--muted);
     text-align: center;
   }
-  /* In Stock badges: to update, add or remove "in-stock" on a colour chip and its badge span */
-  .color-chip.in-stock .color-swatch { border-color: #3ecf8e; }
+  /* In Stock badges: "in-stock" on a colour chip = D20 in stock, data-stock-d12 = D12 in stock.
+     Each in-stock chip has a badge span; the script adds "stock-now" for the die that's picked. */
+  .color-chip.stock-now .color-swatch { border-color: #3ecf8e; }
   .stock-badge {
     font-size: 0.62rem !important;
     font-weight: 700;
@@ -702,11 +703,9 @@
   .color-swatch.die svg, .swatch-legend-swatch.die svg { width: 100%; height: 100%; display: block; overflow: visible; }
   .die-face { stroke: var(--border); stroke-width: 3; stroke-linejoin: round; }
   .die-num { font-weight: 800; text-anchor: middle; }
-  .color-chip.in-stock .die-face { stroke: #3ecf8e; stroke-width: 5; }
+  .color-chip.stock-now .die-face { stroke: #3ecf8e; stroke-width: 5; }
   #colour-step .color-chip:hover .die-face { stroke: var(--muted); }
-  #colour-step.hide-stock .stock-badge { visibility: hidden; }
-  #colour-step.hide-stock .color-chip.in-stock .die-face { stroke: var(--border); stroke-width: 3; }
-  #colour-step.hide-stock .color-chip.in-stock:hover .die-face { stroke: var(--muted); }
+  #colour-step .color-chip:not(.stock-now) .stock-badge { visibility: hidden; }
   .builder-note p { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
   .builder-note .color-swatch { flex-shrink: 0; }
   .builder-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0; padding: 0.5rem 0.5rem 0.5rem 0.9rem; border: 1px solid var(--accent); border-radius: 8px; font-size: 0.8rem; }
@@ -1114,9 +1113,10 @@
                 <div class="color-swatch" style="background: linear-gradient(135deg, #ffffff 60%, #c9a3dc 60%);"></div>
                 <span>Fey Frost</span>
               </div>
-              <div class="color-chip" data-colour="sakura-pink">
+              <div class="color-chip" data-colour="sakura-pink" data-stock-d12>
                 <div class="color-swatch" style="background: linear-gradient(135deg, #e8afcf 60%, #ffffff 60%);"></div>
                 <span>Sakura Pink</span>
+                <span class="stock-badge">In Stock</span>
               </div>
               <div class="color-chip" data-colour="petal-frost">
                 <div class="color-swatch" style="background: linear-gradient(135deg, #ffffff 60%, #e8afcf 60%);"></div>
@@ -1349,7 +1349,7 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
-<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.37 &nbsp;·&nbsp; Updated Dec 4, 2026</span></footer>
+<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.38 &nbsp;·&nbsp; Updated Dec 4, 2026</span></footer>
 <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 
 <script>
@@ -1443,15 +1443,17 @@
       colourStep.classList.toggle('is-off', !it.colours);
       colourStep.setAttribute('aria-hidden', !it.colours);
       document.getElementById('swatch-legend').classList.toggle('is-off', !it.colours);
-      colourStep.classList.toggle('hide-stock', item !== 'd20');
       lampNote.classList.toggle('is-off', item !== 'lamp');
       lampNote.setAttribute('aria-hidden', item !== 'lamp');
       colourHeading.lastChild.textContent = it.colours ? 'Pick a colour' : (item === 'lamp' ? 'Colour' : 'Colours');
+      // Stock is per die: "in-stock" class for the D20, data-stock-d12 for the D12
+      function inStock(c) { return item === 'd20' ? c.classList.contains('in-stock') : item === 'd12' ? c.hasAttribute('data-stock-d12') : false; }
       chips.forEach(function(c) {
         var on = c === colour;
+        c.classList.toggle('stock-now', inStock(c));
         c.classList.toggle('selected', on);
         c.setAttribute('aria-pressed', on);
-        c.setAttribute('aria-label', colourName(c) + (item === 'd20' && c.classList.contains('in-stock') ? ', in stock' : ''));
+        c.setAttribute('aria-label', colourName(c) + (inStock(c) ? ', in stock' : ''));
       });
 
       if (item === 'lamp') {
@@ -1466,7 +1468,7 @@
           cta.href = mail('Custom ' + die + ' Dice Order');
         } else {
           var name = colourName(colour);
-          var stock = (item === 'd20' && colour.classList.contains('in-stock')) ? ' (In Stock)' : '';
+          var stock = inStock(colour) ? ' (In Stock)' : '';
           pick.textContent = name + ' ' + it.name + ', ' + it.price + stock;
           cta.href = mail('Custom ' + die + ' Dice Order: ' + name, "Hi Kyle, I'd like to order a " + it.name + ' in ' + name + '.');
         }

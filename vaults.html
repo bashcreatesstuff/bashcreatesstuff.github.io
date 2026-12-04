@@ -421,18 +421,33 @@
     font-size: 0.82rem;
     font-weight: 700;
     line-height: 1;
-    text-box: trim-both cap alphabetic;
     color: #fff;
-    background: rgba(37, 37, 58, 0.9);
-    border: 1px solid rgba(169, 156, 245, 0.9);
-    padding: 7px 11px;
-    border-radius: 20px;
+    background: rgba(37, 37, 58, 0.92);
+    border: 2px solid rgba(169, 156, 245, 0.95);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     backdrop-filter: blur(4px);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     white-space: nowrap;
   }
   .stock-badge.on-gap {
-    font-size: 0.68rem !important;
+    font-size: 0.62rem !important;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border-radius: 50%;
+    border-width: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.15;
+    white-space: normal;
+    text-box: none;
     background: rgba(10, 30, 22, 0.9);
     border-color: rgba(62, 207, 142, 0.85);
     backdrop-filter: blur(4px);
@@ -1482,7 +1497,7 @@
     var g = document.createElement('div');
     g.className = 'pair-badges';
     g.innerHTML = '<span class="price-badge">' + closed.dataset.price + '</span>' +
-      (closed.hasAttribute('data-stock') ? '<span class="stock-badge on-gap">In Stock</span>' : '');
+      (closed.hasAttribute('data-stock') ? '<span class="stock-badge on-gap">In<br>Stock</span>' : '');
     closed.parentNode.appendChild(g);
     pairs.push([closed, open, g]);
   });

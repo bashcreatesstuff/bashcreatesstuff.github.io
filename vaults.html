@@ -12,12 +12,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vaults · Bash Creates</title>
-<meta name="description" content="Giant 3D-printed D20 dice vaults and colour-changing lamps, designed and hand assembled by Kyle in Kamloops, BC. $40 per vault, $55 per lamp.">
+<meta name="description" content="Giant 3D-printed D20 and D12 dice vaults and colour-changing lamps, designed and hand assembled by Kyle in Kamloops, BC. $40 per D20 vault, $35 per D12 vault, $55 per lamp.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bashcreates.ca/vaults">
 <link rel="canonical" href="https://bashcreates.ca/vaults">
 <meta property="og:title" content="Dice Vaults and Phase Shift RGB Lamps · Bash Creates">
-<meta property="og:description" content="Giant 3D-printed D20 dice vaults and colour-changing lamps, designed and hand assembled by Kyle in Kamloops, BC. $40 per vault, $55 per lamp.">
+<meta property="og:description" content="Giant 3D-printed D20 and D12 dice vaults and colour-changing lamps, designed and hand assembled by Kyle in Kamloops, BC. $40 per D20 vault, $35 per D12 vault, $55 per lamp.">
 <meta property="og:image" content="https://bashcreates.ca/dice-photos/share-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -632,7 +632,7 @@
   .builder { margin-top: 0.2rem; }
   .builder-step { display: flex; align-items: center; gap: 0.5rem; font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--text, #f0f0fa); margin: 0.55rem 0 0.35rem; }
   .builder-step span { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.7rem; }
-  .builder-items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .builder-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .builder-item { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 0.45rem 0.7rem; background: transparent; border: 1px solid var(--border); border-radius: 10px; color: var(--text, #f0f0fa); font: inherit; text-align: left; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
   .builder-item:hover { border-color: var(--muted); }
   .builder-item.selected { border-color: var(--accent); background: rgba(124,111,224,0.14); }
@@ -690,7 +690,7 @@
     .step2-area > .builder-note { padding: 1.2rem 1rem; }
     /* Let long names wrap on phones so they don't run into the next swatch */
     #colour-step .color-chip span:not(.stock-badge) { white-space: normal; line-height: 1.15; }
-    .builder-items { grid-template-columns: repeat(2, 1fr) !important; gap: 6px; }
+    .builder-items { grid-template-columns: repeat(3, 1fr) !important; gap: 6px; }
     .builder-item { padding: 0.45rem 0.5rem; }
     .builder-item-name { font-size: 0.7rem; }
     .builder-step-row .swatch-legend { display: none; }
@@ -1012,7 +1012,7 @@
             </span>
           </div>
         </div>
-        <p class="tagline">These giant dice stand about 7 inches tall and are big enough for a proper dice hoard. They also make a great conversation starter and decoration piece for your TTRPG space.</p>
+        <p class="tagline">These giant dice stand about 7 inches tall for the D20 and just under 6 inches for the D12, big enough for a proper dice hoard. They also make a great conversation starter and decoration piece for your TTRPG space.</p>
         <p class="blurb">Every Dice Vault is designed from scratch, 3D printed, and assembled by hand. No AI used on the vault design process from start to finish.</p>
         <div class="builder" id="builder">
           <h2 class="builder-step"><span>1</span>Pick your loot</h2>
@@ -1020,6 +1020,10 @@
             <button type="button" class="builder-item selected" data-item="d20" aria-pressed="true">
               <span class="builder-item-name">D20 Dice Vault</span>
               <span class="builder-item-price">$40</span>
+            </button>
+            <button type="button" class="builder-item" data-item="d12" aria-pressed="false">
+              <span class="builder-item-name">D12 Dice Vault</span>
+              <span class="builder-item-price">$35</span>
             </button>
             <button type="button" class="builder-item" data-item="lamp" aria-pressed="false">
               <span class="builder-item-name">Phase Shift RGB Lamp</span>
@@ -1148,6 +1152,24 @@
     <div class="tile tile-2x2">
       <img src="dice-photos/dice-vault-group-overhead.jpg" alt="Top-down view of all four Dice Vault colours" class="tile-media">
       <span class="tile-caption">Some of the loot</span>
+    </div>
+
+    <!-- D12 Vault section -->
+    <div class="tile tile-4x1 tile-forge">
+      <svg class="forge-icon" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="50,6 93,37 77,88 23,88 7,37" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        <text x="50" y="62" text-anchor="middle" font-family="'Space Mono', monospace" font-size="30" font-weight="700" fill="currentColor">12</text>
+      </svg>
+      <div class="forge-text">
+        <span class="forge-status">New</span>
+        <h2>Fresh from the forge: the D12 Vault</h2>
+        <p>The twelve-sided Dice Vault, built the same way as the D20. It stands about 147 mm (just under 6 inches) tall, so it sits next to the D20 at the same size difference as a real d12 and d20 in a dice set.</p>
+        <p>The big change is the lid: one face lifts right off, held on by magnets at its five corners. It comes in all the same colours as the D20.</p>
+        <div class="forge-buy">
+          <span class="forge-price"><strong>$35</strong>D12 Dice Vault</span>
+          <a class="builder-cta" href="#builder" id="forge-build">Build your D12</a>
+        </div>
+      </div>
     </div>
 
     <!-- Reviews (from Kyle's Facebook Marketplace profile) -->
@@ -1323,7 +1345,7 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
-<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span class="page-version">v1.35 &nbsp;·&nbsp; Updated Dec 4, 2026</span></footer>
+<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span class="page-version">v1.36 &nbsp;·&nbsp; Updated Dec 4, 2026</span></footer>
 
 <script>
   (function() {

@@ -738,9 +738,11 @@
   .builder-note .color-swatch { flex-shrink: 0; }
   .builder-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0; padding: 0.5rem 0.5rem 0.5rem 0.9rem; border: 1px solid var(--accent); border-radius: 8px; font-size: 0.8rem; }
   .builder-actions { display: inline-flex; align-items: center; gap: 0.4rem; }
-  .builder-review { background: transparent; border: 1px solid var(--accent); color: var(--text, #f0f0fa); font: inherit; font-size: 0.78rem; font-weight: 600; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .builder-review { background: transparent; border: 1px solid var(--accent); color: var(--text, #f0f0fa); font: inherit; font-size: 0.78rem; font-weight: 600; padding: calc(0.45rem - 1px) 0.65rem; line-height: inherit; border-radius: 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .builder-review:hover, .builder-review[aria-pressed="true"] { background: rgba(124,111,224,0.14); }
   .builder-review[hidden] { display: none; }
+  .builder-clear { background: none; border: 0; padding: 0.2rem 0.1rem; color: var(--muted); font: inherit; font-size: 0.74rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
+  .builder-clear:hover { color: var(--text, #f0f0fa); }
   /* Order review: shown in step 2's cell (in place of the colours), so the picker never gets taller as lines are added.
      The inner box is absolutely placed so a long order scrolls instead of stretching the cell. */
   .order-panel { position: relative; min-height: 0; }
@@ -760,8 +762,8 @@
   .builder-add { margin-top: 0.2rem; background: transparent; border: 1px solid var(--accent); color: var(--text, #f0f0fa); font: inherit; font-size: 0.78rem; font-weight: 600; padding: 0.4rem 0.9rem; border-radius: 6px; cursor: pointer; }
   .builder-add:hover:not(:disabled) { background: rgba(124,111,224,0.14); }
   .builder-add:disabled { opacity: 0.4; cursor: default; }
-  /* How many of a colour are in the order, for the die that's picked */
-  #colour-step b.chip-count { position: absolute; top: 1px; left: 1px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #fff; font-family: 'Space Mono', monospace; font-size: 0.6rem; font-weight: 700; line-height: 16px; text-align: center; z-index: 2; white-space: nowrap; }
+  /* How many of a colour are in the order, for the die that's picked. Sits just under the stock pills' row so neither hides the other */
+  #colour-step b.chip-count { position: absolute; top: 20px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #fff; font-family: 'Space Mono', monospace; font-size: 0.6rem; font-weight: 700; line-height: 16px; text-align: center; z-index: 2; white-space: nowrap; }
   #colour-step .colors-row.maxed .color-chip:not(.selected) { cursor: default; opacity: 0.55; }
   .builder-summary #builder-pick { color: var(--text, #f0f0fa); }
   .builder-cta { background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.78rem; padding: 0.45rem 0.9rem; border-radius: 6px; white-space: nowrap; }
@@ -1193,9 +1195,12 @@
             </div>
           </div>
           </div>
-          <h2 class="builder-step"><span>3</span>Email to order</h2>
+          <div class="builder-step-row">
+            <h2 class="builder-step"><span>3</span>Email to order</h2>
+            <button type="button" class="builder-clear" id="builder-clear">Clear all</button>
+          </div>
           <div class="builder-summary">
-            <span id="builder-pick" aria-live="polite">Tap a colour to add a D20 Dice Vault</span>
+            <span id="builder-pick" aria-live="polite">Tap a colour to add it</span>
             <span class="builder-actions">
               <button type="button" class="builder-review" id="builder-review" hidden>Review</button>
               <a class="builder-cta" id="builder-cta" href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">Email to Order</a>
@@ -1459,6 +1464,7 @@
     var orderBox = document.getElementById('builder-order');
     var orderPanel = document.getElementById('order-panel');
     var reviewBtn = document.getElementById('builder-review');
+    var clearBtn = document.getElementById('builder-clear');
     var reviewing = false;       // step 2 shows the order list instead of the colours
     var lampAdd = document.getElementById('lamp-add');
     var colorsRow = builder.querySelector('#colour-step .colors-row');
@@ -1525,6 +1531,9 @@
       orderPanel.setAttribute('aria-hidden', !reviewing);
       colourHeading.lastChild.textContent = reviewing ? 'Your order' : it.colours ? 'Pick colours' : (item === 'lamp' ? 'Colour' : 'Colours');
       reviewBtn.hidden = !total;
+      // Hidden without leaving the layout, so the row never changes height
+      clearBtn.style.visibility = total ? 'visible' : 'hidden';
+      clearBtn.setAttribute('aria-hidden', !total);
       reviewBtn.textContent = reviewing ? 'Done' : 'Review';
       reviewBtn.setAttribute('aria-pressed', reviewing);
       // Stock is per die: "in-stock" class for the D20, data-stock-d12 for the D12
@@ -1605,12 +1614,12 @@
 
       cta.textContent = 'Email to Order';
       if (!total) {
-        pick.textContent = item === 'lamp' ? 'Tap Add a lamp to add it to your order' : 'Tap a colour to add a ' + items[item].name;
+        pick.textContent = item === 'lamp' ? 'Tap Add a lamp above' : 'Tap a colour to add it';
         cta.href = item === 'lamp' ? mail('Phase Shift RGB Lamp Order') : mail('Custom ' + (item === 'd12' ? 'D12' : 'D20') + ' Dice Order');
         return;
       }
       var sum = order.reduce(function(t, l) { return t + prices[l.item] * l.qty; }, 0);
-      pick.textContent = total + (total === 1 ? ' item, ' : ' items, ') + money(sum) + (total >= MAX ? ' (most per order)' : '');
+      pick.textContent = total + (total === 1 ? ' item, ' : ' items, ') + money(sum) + (total >= MAX ? ' (max)' : '');
       pick.title = total >= MAX ? 'Up to 5 items per order. For more, send an email.' : '';
       var lines = order.map(function(l) { return l.qty + ' x ' + label(l) + ' (' + money(prices[l.item] * l.qty) + ')'; });
       var onlyLamps = order.every(function(l) { return l.item === 'lamp'; });
@@ -1632,6 +1641,7 @@
     });
     lampAdd.addEventListener('click', function() { add('lamp', null); });
     reviewBtn.addEventListener('click', function() { reviewing = !reviewing; update(); });
+    clearBtn.addEventListener('click', function() { order = []; reviewing = false; update(); });
     document.getElementById('order-back').addEventListener('click', function() { reviewing = false; update(); });
     update();
     // Columns change at the phone breakpoint, so recheck which corner the On Hold pill sits in

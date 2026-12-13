@@ -746,11 +746,15 @@
   .qty-btn:disabled { opacity: 0.35; cursor: default; }
   .lamp-qty { display: inline-flex; align-items: center; gap: 0.7rem; font-family: 'Space Mono', monospace; font-size: 1rem; color: var(--text, #f0f0fa); }
   .lamp-qty .n { min-width: 1.2ch; text-align: center; }
-  /* How many of a colour are in the order, for the die that's picked. Sits just under the stock pills' row so neither hides the other */
-  #colour-step b.chip-count { position: absolute; top: 20px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #fff; font-family: 'Space Mono', monospace; font-size: 0.6rem; font-weight: 700; line-height: 16px; text-align: center; z-index: 2; white-space: nowrap; }
+  /* How many of a colour are in the order (for the die that's picked): a pill in the chip's top-right corner.
+     A chosen chip's stock pill moves to the top-left to make room. */
+  #colour-step b.chip-count { position: absolute; top: 1px; right: 1px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #fff; font-family: 'Space Mono', monospace; font-size: 0.6rem; font-weight: 700; line-height: 16px; text-align: center; z-index: 2; white-space: nowrap; }
   #colour-step .colors-row.maxed .color-chip:not(.selected) { cursor: default; opacity: 0.55; }
-  /* Minus on a chosen colour takes one away (tapping the colour adds one) */
-  #colour-step .chip-minus { position: absolute; top: 20px; left: 3px; width: 22px; height: 22px; font-size: 0.9rem; background: rgba(20,20,40,0.92); z-index: 2; }
+  /* A chosen colour shows minus and plus over its die, either side of the number */
+  #colour-step .chip-minus, #colour-step .chip-plus { position: absolute; top: 22px; width: 24px; height: 24px; font-size: 0.95rem; background: rgba(20,20,40,0.92); z-index: 2; }
+  #colour-step .chip-minus { left: 2px; }
+  #colour-step .chip-plus { right: 2px; }
+  #colour-step .color-chip.selected .stock-badge { right: auto; left: 1px; }
   .builder-summary #builder-pick { color: var(--text, #f0f0fa); }
   .builder-cta { background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.78rem; padding: 0.45rem 0.9rem; border-radius: 6px; white-space: nowrap; }
   .builder-cta:hover { background: #6a5ed0; }
@@ -1514,10 +1518,10 @@
       function onHold(c) { return item === 'd12' && c.hasAttribute('data-hold-d12'); }
       chips.forEach(function(c) {
         var n = qtyOf(item, c), on = n > 0;
-        var badge = c.querySelector('.chip-count'), minus = c.querySelector('.chip-minus');
+        var badge = c.querySelector('.chip-count'), minus = c.querySelector('.chip-minus'), plus = c.querySelector('.chip-plus');
         if (on) {
           if (!badge) { badge = document.createElement('b'); badge.className = 'chip-count'; badge.setAttribute('aria-hidden', 'true'); c.appendChild(badge); }
-          badge.textContent = '\u00d7' + n;
+          badge.textContent = n;
           if (!minus) {
             minus = document.createElement('button'); minus.type = 'button'; minus.className = 'qty-btn chip-minus'; minus.textContent = '\u2212';
             minus.addEventListener('click', function(e) { e.stopPropagation(); remove(item, c); });
@@ -1525,9 +1529,18 @@
             c.appendChild(minus);
           }
           minus.setAttribute('aria-label', 'Remove one ' + colourName(c));
+          if (!plus) {
+            plus = document.createElement('button'); plus.type = 'button'; plus.className = 'qty-btn chip-plus'; plus.textContent = '+';
+            plus.addEventListener('click', function(e) { e.stopPropagation(); add(item, c); });
+            plus.addEventListener('keydown', function(e) { e.stopPropagation(); });
+            c.appendChild(plus);
+          }
+          plus.setAttribute('aria-label', 'Add one more ' + colourName(c));
+          plus.disabled = total >= MAX;
         } else {
           if (badge) badge.remove();
           if (minus) minus.remove();
+          if (plus) plus.remove();
         }
         c.classList.toggle('stock-now', inStock(c));
         c.classList.toggle('hold-now', onHold(c));
@@ -1536,7 +1549,7 @@
           hb.classList.remove('flip', 'short');
           if (onHold(c)) {
             // Too wide for the chip: shorten to "On Hold" so it doesn't reach into the next chip
-            if (hb.getBoundingClientRect().width > c.getBoundingClientRect().width + 2) hb.classList.add('short');
+            if (on || hb.getBoundingClientRect().width > c.getBoundingClientRect().width + 2) hb.classList.add('short');
             var gl = c.parentElement.getBoundingClientRect().left;
             if (hb.getBoundingClientRect().left < gl) hb.classList.add('flip');
           }

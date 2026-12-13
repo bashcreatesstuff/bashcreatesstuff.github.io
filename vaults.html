@@ -710,7 +710,28 @@
   .die-face { stroke: var(--border); stroke-width: 3; stroke-linejoin: round; }
   .die-num { font-weight: 800; text-anchor: middle; }
   #colour-step .color-chip:hover .die-face { stroke: var(--muted); }
-  #colour-step .color-chip:not(.stock-now) .stock-badge { visibility: hidden; }
+  #colour-step .color-chip:not(.stock-now) .stock-badge:not(.hold-badge) { visibility: hidden; }
+  /* On Hold: a finished D12 that's in stock but set aside for a buyer. The chip keeps data-stock-d12,
+     and data-hold-d12 swaps its pill for one combined "In Stock · On Hold" pill (D12 picked only). */
+  #colour-step .color-chip:not(.hold-now) .hold-badge { visibility: hidden; }
+  .stock-badge.hold-badge .hold-in { color: #3ecf8e; }
+  .stock-badge.hold-badge .hold-sep { margin: 0 2px; }
+  #colour-step .color-chip .stock-badge.hold-badge, #colour-step .color-chip .stock-badge.hold-badge span { white-space: nowrap; }
+  #colour-step .color-chip .stock-badge.hold-badge span { font-size: inherit !important; line-height: inherit; letter-spacing: inherit; font-weight: inherit; margin-top: 0; }
+  #colour-step .color-chip .stock-badge.hold-badge .hold-sep { margin: 0 2px; }
+  /* Wider than a chip: it sits in the top-right corner like the In Stock pill and reaches left over the gap.
+     A chip in the first column flips it to the top-left corner (set by the script) so it never runs off the grid. */
+  #colour-step .stock-badge.hold-badge { padding: 3px 4px; letter-spacing: 0; z-index: 3; font-size: 0.5rem !important; }
+  #colour-step .stock-badge.hold-badge.flip { right: auto; left: 1px; }
+  /* When the full pill is wider than the chip (phones, narrow windows) the script shortens it to just "On Hold",
+     so it stays inside the chip and off the die icon. Screen readers still hear "in stock, on hold". */
+  #colour-step .stock-badge.hold-badge.short { padding: 3px 5px; }
+  #colour-step .stock-badge.hold-badge.short .hold-in, #colour-step .stock-badge.hold-badge.short .hold-sep { display: none; }
+  .stock-badge.hold-badge {
+    color: #f0b45a !important;
+    background: rgba(240, 180, 90, 0.12);
+    border-color: rgba(240, 180, 90, 0.55);
+  }
   .builder-note p { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
   .builder-note .color-swatch { flex-shrink: 0; }
   .builder-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0; padding: 0.5rem 0.5rem 0.5rem 0.9rem; border: 1px solid var(--accent); border-radius: 8px; font-size: 0.8rem; }
@@ -1052,10 +1073,10 @@
           <div id="colour-step">
         <div class="colors-row">
           <!-- Colours run in pairs: each colour, then its flip (body and number colours swapped) -->
-              <div class="color-chip" data-colour="eldritch-purple" data-stock-d12>
+              <div class="color-chip" data-colour="eldritch-purple" data-stock-d12 data-hold-d12>
                 <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #6b21a8 60%);"></div>
                 <span>Eldritch Purple</span>
-                <span class="stock-badge">In Stock</span>
+                <span class="stock-badge hold-badge"><span class="hold-in">In Stock</span><span class="hold-sep">·</span><span class="hold-on">On Hold</span></span>
               </div>
               <div class="color-chip" data-colour="hex-purple">
                 <div class="color-swatch" style="background: linear-gradient(135deg, #6b21a8 60%, #1a1a1a 60%);"></div>
@@ -1065,10 +1086,9 @@
                 <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #2b46c9 60%);"></div>
                 <span>Midnight Blue</span>
               </div>
-              <div class="color-chip in-stock" data-colour="arcane-blue">
+              <div class="color-chip" data-colour="arcane-blue">
                 <div class="color-swatch" style="background: linear-gradient(135deg, #3355bb 60%, #1a1a1a 60%);"></div>
                 <span>Arcane Blue</span>
-                <span class="stock-badge">In Stock</span>
               </div>
               <div class="color-chip" data-colour="shadow-red">
                 <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #c81e1e 60%);"></div>
@@ -1119,10 +1139,10 @@
                 <div class="color-swatch" style="background: linear-gradient(135deg, #ffffff 60%, #c9a3dc 60%);"></div>
                 <span>Lavender Frost</span>
               </div>
-              <div class="color-chip" data-colour="sakura-pink" data-stock-d12>
+              <div class="color-chip" data-colour="sakura-pink" data-stock-d12 data-hold-d12>
                 <div class="color-swatch" style="background: linear-gradient(135deg, #e8afcf 60%, #ffffff 60%);"></div>
                 <span>Sakura Pink</span>
-                <span class="stock-badge">In Stock</span>
+                <span class="stock-badge hold-badge"><span class="hold-in">In Stock</span><span class="hold-sep">·</span><span class="hold-on">On Hold</span></span>
               </div>
               <div class="color-chip" data-colour="sakura-frost">
                 <div class="color-swatch" style="background: linear-gradient(135deg, #ffffff 60%, #e8afcf 60%);"></div>
@@ -1241,7 +1261,7 @@
     </div>
 
     <!-- Arcane Blue — wide featured row -->
-    <div class="tile tile-2x1" data-price="$40" data-stock>
+    <div class="tile tile-2x1" data-price="$40">
       <img src="dice-photos/arcane-blue-closed.jpg" alt="Arcane Blue Dice Vault, closed" class="tile-media">
       <span class="tile-caption">Arcane Blue, closed</span>
     </div>
@@ -1355,7 +1375,7 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
-<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.43 &nbsp;·&nbsp; Updated Dec 11, 2026</span></footer>
+<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.44 &nbsp;·&nbsp; Updated Dec 13, 2026</span></footer>
 <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 
 <script>
@@ -1454,12 +1474,24 @@
       colourHeading.lastChild.textContent = it.colours ? 'Pick a colour' : (item === 'lamp' ? 'Colour' : 'Colours');
       // Stock is per die: "in-stock" class for the D20, data-stock-d12 for the D12
       function inStock(c) { return item === 'd20' ? c.classList.contains('in-stock') : item === 'd12' ? c.hasAttribute('data-stock-d12') : false; }
+      function onHold(c) { return item === 'd12' && c.hasAttribute('data-hold-d12'); }
       chips.forEach(function(c) {
         var on = c === colour;
         c.classList.toggle('stock-now', inStock(c));
+        c.classList.toggle('hold-now', onHold(c));
+        var hb = c.querySelector('.hold-badge');
+        if (hb) {
+          hb.classList.remove('flip', 'short');
+          if (onHold(c)) {
+            // Too wide for the chip: shorten to "On Hold" so it doesn't reach into the next chip
+            if (hb.getBoundingClientRect().width > c.getBoundingClientRect().width + 2) hb.classList.add('short');
+            var gl = c.parentElement.getBoundingClientRect().left;
+            if (hb.getBoundingClientRect().left < gl) hb.classList.add('flip');
+          }
+        }
         c.classList.toggle('selected', on);
         c.setAttribute('aria-pressed', on);
-        c.setAttribute('aria-label', colourName(c) + (inStock(c) ? ', in stock' : ''));
+        c.setAttribute('aria-label', colourName(c) + (inStock(c) ? ', in stock' : '') + (onHold(c) ? ', on hold' : ''));
       });
 
       if (item === 'lamp') {
@@ -1495,6 +1527,8 @@
       });
     });
     update();
+    // Columns change at the phone breakpoint, so recheck which corner the On Hold pill sits in
+    addEventListener('resize', update);
 
     // "Build your D12" in the D12 section picks the D12 and jumps up to the picker
     var forgeBuild = document.getElementById('forge-build');

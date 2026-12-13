@@ -660,7 +660,9 @@
   .step2-area { display: grid; }
   .step2-area > * { grid-area: 1 / 1; }
   .step2-area > .builder-note { align-self: stretch; flex-direction: column; justify-content: center; text-align: center; gap: 0.9rem; padding: 1rem 1.5rem; }
-  .step2-area .lamp-face { width: 96px; height: 96px; }
+  .step2-area .lamp-face { width: 72px; height: 72px; }
+  /* The lamp note shares a cell with the colour grid, so it stays compact enough with its Add button not to make the grid taller */
+  .step2-area > .builder-note { gap: 0.6rem !important; padding-top: 0.6rem !important; padding-bottom: 0.6rem !important; }
   .step2-area .builder-note p { max-width: 30rem; }
   .step2-area .is-off, .builder-step-row .is-off { visibility: hidden; }
   /* Phase Shift lamp swatch: a black D20 face whose glow fades through colours */
@@ -734,7 +736,25 @@
   }
   .builder-note p { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
   .builder-note .color-swatch { flex-shrink: 0; }
-  .builder-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0; padding: 0.5rem 0.5rem 0.5rem 0.9rem; border: 1px solid var(--accent); border-radius: 8px; font-size: 0.8rem; }
+  .builder-summary { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0; padding: 0.5rem 0.5rem 0.5rem 0.9rem; border: 1px solid var(--accent); border-radius: 8px; font-size: 0.8rem; }
+  .builder-total-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  /* Order list: one line per item and colour, with a quantity stepper (up to 5 items per order) */
+  .builder-order { display: flex; flex-direction: column; gap: 0.3rem; }
+  .builder-order:empty { display: none; }
+  .order-line { display: grid; grid-template-columns: 1fr auto 3.2rem; align-items: center; gap: 0.6rem; padding: 0 0.4rem 0.3rem 0; border-bottom: 1px solid var(--border); }
+  .order-name { color: var(--text, #f0f0fa); line-height: 1.3; }
+  .order-qty { display: inline-flex; align-items: center; gap: 0.35rem; font-family: 'Space Mono', monospace; }
+  .order-qty button { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); background: transparent; color: var(--text, #f0f0fa); font: inherit; font-size: 0.9rem; line-height: 1; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
+  .order-qty button:hover:not(:disabled) { border-color: var(--muted); }
+  .order-qty button:disabled { opacity: 0.35; cursor: default; }
+  .order-qty .n { min-width: 1ch; text-align: center; }
+  .order-price { font-family: 'Space Mono', monospace; text-align: right; color: var(--text, #f0f0fa); }
+  .builder-add { margin-top: 0.2rem; background: transparent; border: 1px solid var(--accent); color: var(--text, #f0f0fa); font: inherit; font-size: 0.78rem; font-weight: 600; padding: 0.4rem 0.9rem; border-radius: 6px; cursor: pointer; }
+  .builder-add:hover:not(:disabled) { background: rgba(124,111,224,0.14); }
+  .builder-add:disabled { opacity: 0.4; cursor: default; }
+  /* How many of a colour are in the order, for the die that's picked */
+  #colour-step b.chip-count { position: absolute; top: 1px; left: 1px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #fff; font-family: 'Space Mono', monospace; font-size: 0.6rem; font-weight: 700; line-height: 16px; text-align: center; z-index: 2; white-space: nowrap; }
+  #colour-step .colors-row.maxed .color-chip:not(.selected) { cursor: default; opacity: 0.55; }
   .builder-summary #builder-pick { color: var(--text, #f0f0fa); }
   .builder-cta { background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.78rem; padding: 0.45rem 0.9rem; border-radius: 6px; white-space: nowrap; }
   .builder-cta:hover { background: #6a5ed0; }
@@ -1156,12 +1176,16 @@
               <text class="lamp-face-num" x="50" y="76" font-size="30">20</text>
             </svg>
             <p>The lamp comes in one look: a black body lit from inside by LEDs that slowly fade from one colour to the next.</p>
+            <button type="button" class="builder-add" id="lamp-add">Add a lamp</button>
           </div>
           </div>
           <h2 class="builder-step"><span>3</span>Email to order</h2>
-          <div class="builder-summary" aria-live="polite">
-            <span id="builder-pick">D20 Dice Vault, pick a colour above</span>
-            <a class="builder-cta" id="builder-cta" href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">Email to Order</a>
+          <div class="builder-summary">
+            <div class="builder-order" id="builder-order"></div>
+            <div class="builder-total-row">
+              <span id="builder-pick" aria-live="polite">Tap a colour to add a D20 Dice Vault</span>
+              <a class="builder-cta" id="builder-cta" href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">Email to Order</a>
+            </div>
           </div>
         </div>
         <div class="how-to-order">
@@ -1375,7 +1399,7 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
-<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.44 &nbsp;·&nbsp; Updated Dec 13, 2026</span></footer>
+<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.45 &nbsp;·&nbsp; Updated Dec 13, 2026</span></footer>
 <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 
 <script>
@@ -1406,7 +1430,7 @@
     });
   })();
 
-  // Build your vault: pick an item, then a colour, and the Email to Order link fills itself in
+  // Build your order: pick an item, tap colours to add them (up to 5 items), and the Email to Order link fills itself in
   (function() {
     var builder = document.getElementById('builder');
     if (!builder) return;
@@ -1415,7 +1439,13 @@
       d12:  { name: 'D12 Dice Vault', price: '$35', colours: true },
       lamp: { name: 'Phase Shift RGB Lamp', price: '$55', colours: false }
     };
-    var item = 'd20', colour = null;
+    var item = 'd20';
+    var MAX = 5;                 // most items per order
+    var order = [];              // [{ item: 'd20', chip: colour chip or null for the lamp, qty: 1 }]
+    var orderBox = document.getElementById('builder-order');
+    var lampAdd = document.getElementById('lamp-add');
+    var colorsRow = builder.querySelector('#colour-step .colors-row');
+    var prices = { d20: 40, d12: 35, lamp: 55 };
     var itemBtns = builder.querySelectorAll('.builder-item');
     var chips = builder.querySelectorAll('#colour-step .color-chip');
     var colourStep = document.getElementById('colour-step');
@@ -1471,12 +1501,18 @@
       document.getElementById('swatch-legend').classList.toggle('is-off', !it.colours);
       lampNote.classList.toggle('is-off', item !== 'lamp');
       lampNote.setAttribute('aria-hidden', item !== 'lamp');
-      colourHeading.lastChild.textContent = it.colours ? 'Pick a colour' : (item === 'lamp' ? 'Colour' : 'Colours');
+      colourHeading.lastChild.textContent = it.colours ? 'Pick colours' : (item === 'lamp' ? 'Colour' : 'Colours');
+      var total = count();
       // Stock is per die: "in-stock" class for the D20, data-stock-d12 for the D12
       function inStock(c) { return item === 'd20' ? c.classList.contains('in-stock') : item === 'd12' ? c.hasAttribute('data-stock-d12') : false; }
       function onHold(c) { return item === 'd12' && c.hasAttribute('data-hold-d12'); }
       chips.forEach(function(c) {
-        var on = c === colour;
+        var n = qtyOf(item, c), on = n > 0;
+        var badge = c.querySelector('.chip-count');
+        if (on) {
+          if (!badge) { badge = document.createElement('b'); badge.className = 'chip-count'; badge.setAttribute('aria-hidden', 'true'); c.appendChild(badge); }
+          badge.textContent = '\u00d7' + n;
+        } else if (badge) badge.remove();
         c.classList.toggle('stock-now', inStock(c));
         c.classList.toggle('hold-now', onHold(c));
         var hb = c.querySelector('.hold-badge');
@@ -1491,26 +1527,71 @@
         }
         c.classList.toggle('selected', on);
         c.setAttribute('aria-pressed', on);
-        c.setAttribute('aria-label', colourName(c) + (inStock(c) ? ', in stock' : '') + (onHold(c) ? ', on hold' : ''));
+        c.setAttribute('aria-label', 'Add ' + colourName(c) + (inStock(c) ? ', in stock' : '') + (onHold(c) ? ', on hold' : '') + (n ? ', ' + n + ' in your order' : ''));
+        c.setAttribute('aria-disabled', total >= MAX);
+      });
+      colorsRow.classList.toggle('maxed', total >= MAX);
+      lampAdd.disabled = total >= MAX;
+      renderOrder(total);
+
+    }
+
+    function label(line) {
+      return line.item === 'lamp' ? 'Phase Shift RGB Lamp' : colourName(line.chip) + ' ' + items[line.item].name;
+    }
+    function count() { return order.reduce(function(t, l) { return t + l.qty; }, 0); }
+    function qtyOf(it, chip) {
+      for (var i = 0; i < order.length; i++) if (order[i].item === it && order[i].chip === chip) return order[i].qty;
+      return 0;
+    }
+    function add(it, chip) {
+      if (count() >= MAX) return;
+      for (var i = 0; i < order.length; i++) if (order[i].item === it && order[i].chip === chip) { order[i].qty++; update(); return; }
+      order.push({ item: it, chip: chip, qty: 1 });
+      update();
+    }
+    function change(i, d) {
+      if (d > 0 && count() >= MAX) return;
+      order[i].qty += d;
+      if (order[i].qty <= 0) order.splice(i, 1);
+      update();
+    }
+    function money(n) { return '$' + n; }
+
+    function renderOrder(total) {
+      orderBox.innerHTML = '';
+      order.forEach(function(l, i) {
+        var row = document.createElement('div');
+        row.className = 'order-line';
+        var name = document.createElement('span'); name.className = 'order-name'; name.textContent = label(l);
+        var q = document.createElement('span'); q.className = 'order-qty';
+        var minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '\u2212';
+        minus.setAttribute('aria-label', 'One less ' + label(l));
+        minus.addEventListener('click', function() { change(i, -1); });
+        var n = document.createElement('span'); n.className = 'n'; n.textContent = l.qty;
+        var plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+';
+        plus.setAttribute('aria-label', 'One more ' + label(l));
+        plus.disabled = total >= MAX;
+        plus.addEventListener('click', function() { change(i, 1); });
+        q.appendChild(minus); q.appendChild(n); q.appendChild(plus);
+        var pr = document.createElement('span'); pr.className = 'order-price'; pr.textContent = money(prices[l.item] * l.qty);
+        row.appendChild(name); row.appendChild(q); row.appendChild(pr);
+        orderBox.appendChild(row);
       });
 
-      if (item === 'lamp') {
-        pick.textContent = 'Phase Shift RGB Lamp, $55';
-        cta.textContent = 'Email to Order';
-        cta.href = mail('Phase Shift RGB Lamp Order', "Hi Kyle, I'd like to order a Phase Shift RGB Lamp.");
-      } else {
-        var die = item === 'd12' ? 'D12' : 'D20';
-        cta.textContent = 'Email to Order';
-        if (!colour) {
-          pick.textContent = it.name + ', pick a colour above';
-          cta.href = mail('Custom ' + die + ' Dice Order');
-        } else {
-          var name = colourName(colour);
-          var stock = inStock(colour) ? ' (In Stock)' : '';
-          pick.textContent = name + ' ' + it.name + ', ' + it.price + stock;
-          cta.href = mail('Custom ' + die + ' Dice Order: ' + name, "Hi Kyle, I'd like to order a " + it.name + ' in ' + name + '.');
-        }
+      cta.textContent = 'Email to Order';
+      if (!total) {
+        pick.textContent = item === 'lamp' ? 'Tap Add a lamp to add it to your order' : 'Tap a colour to add a ' + items[item].name;
+        cta.href = item === 'lamp' ? mail('Phase Shift RGB Lamp Order') : mail('Custom ' + (item === 'd12' ? 'D12' : 'D20') + ' Dice Order');
+        return;
       }
+      var sum = order.reduce(function(t, l) { return t + prices[l.item] * l.qty; }, 0);
+      pick.textContent = total + (total === 1 ? ' item, ' : ' items, ') + money(sum) +
+        (total >= MAX ? '. Up to 5 per order; for more, send an email.' : '');
+      var lines = order.map(function(l) { return l.qty + ' x ' + label(l) + ' (' + money(prices[l.item] * l.qty) + ')'; });
+      var onlyLamps = order.every(function(l) { return l.item === 'lamp'; });
+      cta.href = mail(onlyLamps ? 'Phase Shift RGB Lamp Order' : 'Dice Vault Order',
+        "Hi Kyle, I'd like to order:\n\n" + lines.join('\n') + '\n\nTotal: ' + money(sum));
     }
 
     itemBtns.forEach(function(b) {
@@ -1519,13 +1600,13 @@
     chips.forEach(function(c) {
       c.setAttribute('role', 'button');
       c.setAttribute('tabindex', '0');
-      c.setAttribute('aria-label', colourName(c) + (c.classList.contains('in-stock') ? ', in stock' : ''));
-      function choose() { colour = (colour === c) ? null : c; update(); }
+      function choose() { add(item, c); }
       c.addEventListener('click', choose);
       c.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); }
       });
     });
+    lampAdd.addEventListener('click', function() { add('lamp', null); });
     update();
     // Columns change at the phone breakpoint, so recheck which corner the On Hold pill sits in
     addEventListener('resize', update);

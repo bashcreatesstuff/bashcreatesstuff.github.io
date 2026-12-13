@@ -711,10 +711,15 @@
   .die-num { font-weight: 800; text-anchor: middle; }
   #colour-step .color-chip:hover .die-face { stroke: var(--muted); }
   #colour-step .color-chip:not(.stock-now) .stock-badge:not(.hold-badge) { visibility: hidden; }
-  /* On Hold: a finished D12 that's in stock but set aside for a buyer. The chip keeps data-stock-d12
-     and its In Stock pill, and data-hold-d12 adds an "On Hold" pill just under it (D12 picked only). */
+  /* On Hold: a finished D12 that's in stock but set aside for a buyer. The chip keeps data-stock-d12,
+     and data-hold-d12 swaps its pill for one combined "In Stock · On Hold" pill (D12 picked only). */
   #colour-step .color-chip:not(.hold-now) .hold-badge { visibility: hidden; }
-  #colour-step .stock-badge.hold-badge { top: 17px; }
+  .stock-badge.hold-badge .hold-in { color: #3ecf8e; }
+  #colour-step .color-chip .stock-badge.hold-badge, #colour-step .color-chip .stock-badge.hold-badge .hold-in { white-space: nowrap; }
+  /* Wider than a chip: it sits in the top-right corner like the In Stock pill and reaches left over the gap.
+     A chip in the first column flips it to the top-left corner (set by the script) so it never runs off the grid. */
+  #colour-step .stock-badge.hold-badge { padding: 3px 4px; letter-spacing: 0; z-index: 3; }
+  #colour-step .stock-badge.hold-badge.flip { right: auto; left: 1px; }
   .stock-badge.hold-badge {
     color: #f0b45a !important;
     background: rgba(240, 180, 90, 0.12);
@@ -1064,8 +1069,7 @@
               <div class="color-chip" data-colour="eldritch-purple" data-stock-d12 data-hold-d12>
                 <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #6b21a8 60%);"></div>
                 <span>Eldritch Purple</span>
-                <span class="stock-badge">In Stock</span>
-                <span class="stock-badge hold-badge">On Hold</span>
+                <span class="stock-badge hold-badge"><span class="hold-in">In Stock</span> · On Hold</span>
               </div>
               <div class="color-chip" data-colour="hex-purple">
                 <div class="color-swatch" style="background: linear-gradient(135deg, #6b21a8 60%, #1a1a1a 60%);"></div>
@@ -1131,8 +1135,7 @@
               <div class="color-chip" data-colour="sakura-pink" data-stock-d12 data-hold-d12>
                 <div class="color-swatch" style="background: linear-gradient(135deg, #e8afcf 60%, #ffffff 60%);"></div>
                 <span>Sakura Pink</span>
-                <span class="stock-badge">In Stock</span>
-                <span class="stock-badge hold-badge">On Hold</span>
+                <span class="stock-badge hold-badge"><span class="hold-in">In Stock</span> · On Hold</span>
               </div>
               <div class="color-chip" data-colour="sakura-frost">
                 <div class="color-swatch" style="background: linear-gradient(135deg, #ffffff 60%, #e8afcf 60%);"></div>
@@ -1469,6 +1472,14 @@
         var on = c === colour;
         c.classList.toggle('stock-now', inStock(c));
         c.classList.toggle('hold-now', onHold(c));
+        var hb = c.querySelector('.hold-badge');
+        if (hb) {
+          hb.classList.remove('flip');
+          if (onHold(c)) {
+            var gl = c.parentElement.getBoundingClientRect().left;
+            if (hb.getBoundingClientRect().left < gl) hb.classList.add('flip');
+          }
+        }
         c.classList.toggle('selected', on);
         c.setAttribute('aria-pressed', on);
         c.setAttribute('aria-label', colourName(c) + (inStock(c) ? ', in stock' : '') + (onHold(c) ? ', on hold' : ''));
@@ -1507,6 +1518,8 @@
       });
     });
     update();
+    // Columns change at the phone breakpoint, so recheck which corner the On Hold pill sits in
+    addEventListener('resize', update);
 
     // "Build your D12" in the D12 section picks the D12 and jumps up to the picker
     var forgeBuild = document.getElementById('forge-build');

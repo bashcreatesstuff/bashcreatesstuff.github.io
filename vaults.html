@@ -738,33 +738,19 @@
   .builder-note .color-swatch { flex-shrink: 0; }
   .builder-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0; padding: 0.5rem 0.5rem 0.5rem 0.9rem; border: 1px solid var(--accent); border-radius: 8px; font-size: 0.8rem; }
   .builder-actions { display: inline-flex; align-items: center; gap: 0.4rem; }
-  .builder-review { background: transparent; border: 1px solid var(--accent); color: var(--text, #f0f0fa); font: inherit; font-size: 0.78rem; font-weight: 600; padding: calc(0.45rem - 1px) 0.65rem; line-height: inherit; border-radius: 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .builder-review:hover, .builder-review[aria-pressed="true"] { background: rgba(124,111,224,0.14); }
-  .builder-review[hidden] { display: none; }
   .builder-clear { background: none; border: 0; padding: 0.2rem 0.1rem; color: var(--muted); font: inherit; font-size: 0.74rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
   .builder-clear:hover { color: var(--text, #f0f0fa); }
-  /* Order review: shown in step 2's cell (in place of the colours), so the picker never gets taller as lines are added.
-     The inner box is absolutely placed so a long order scrolls instead of stretching the cell. */
-  .order-panel { position: relative; min-height: 0; }
-  .order-panel-inner { position: absolute; inset: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.4rem 0.2rem 0.4rem 0; }
-  .order-panel-inner .builder-add { align-self: flex-start; }
-  @media (max-width: 520px) { .order-panel-inner { position: static; } }
-  /* Order list: one line per item and colour, with a quantity stepper (up to 5 items per order) */
-  .builder-order { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8rem; }
-  .order-line { display: grid; grid-template-columns: 1fr auto 3.2rem; align-items: center; gap: 0.6rem; padding: 0 0.4rem 0.3rem 0; border-bottom: 1px solid var(--border); }
-  .order-name { color: var(--text, #f0f0fa); line-height: 1.3; }
-  .order-qty { display: inline-flex; align-items: center; gap: 0.35rem; font-family: 'Space Mono', monospace; }
-  .order-qty button { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); background: transparent; color: var(--text, #f0f0fa); font: inherit; font-size: 0.9rem; line-height: 1; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
-  .order-qty button:hover:not(:disabled) { border-color: var(--muted); }
-  .order-qty button:disabled { opacity: 0.35; cursor: default; }
-  .order-qty .n { min-width: 1ch; text-align: center; }
-  .order-price { font-family: 'Space Mono', monospace; text-align: right; color: var(--text, #f0f0fa); }
-  .builder-add { margin-top: 0.2rem; background: transparent; border: 1px solid var(--accent); color: var(--text, #f0f0fa); font: inherit; font-size: 0.78rem; font-weight: 600; padding: 0.4rem 0.9rem; border-radius: 6px; cursor: pointer; }
-  .builder-add:hover:not(:disabled) { background: rgba(124,111,224,0.14); }
-  .builder-add:disabled { opacity: 0.4; cursor: default; }
+  /* Quantity buttons: the lamp's stepper, and the minus on any colour that's in the order */
+  .qty-btn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--accent); background: transparent; color: var(--text, #f0f0fa); font: inherit; font-size: 1rem; line-height: 1; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .qty-btn:hover:not(:disabled) { background: rgba(124,111,224,0.2); }
+  .qty-btn:disabled { opacity: 0.35; cursor: default; }
+  .lamp-qty { display: inline-flex; align-items: center; gap: 0.7rem; font-family: 'Space Mono', monospace; font-size: 1rem; color: var(--text, #f0f0fa); }
+  .lamp-qty .n { min-width: 1.2ch; text-align: center; }
   /* How many of a colour are in the order, for the die that's picked. Sits just under the stock pills' row so neither hides the other */
   #colour-step b.chip-count { position: absolute; top: 20px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #fff; font-family: 'Space Mono', monospace; font-size: 0.6rem; font-weight: 700; line-height: 16px; text-align: center; z-index: 2; white-space: nowrap; }
   #colour-step .colors-row.maxed .color-chip:not(.selected) { cursor: default; opacity: 0.55; }
+  /* Minus on a chosen colour takes one away (tapping the colour adds one) */
+  #colour-step .chip-minus { position: absolute; top: 20px; left: 3px; width: 22px; height: 22px; font-size: 0.9rem; background: rgba(20,20,40,0.92); z-index: 2; }
   .builder-summary #builder-pick { color: var(--text, #f0f0fa); }
   .builder-cta { background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.78rem; padding: 0.45rem 0.9rem; border-radius: 6px; white-space: nowrap; }
   .builder-cta:hover { background: #6a5ed0; }
@@ -1186,13 +1172,11 @@
               <text class="lamp-face-num" x="50" y="76" font-size="30">20</text>
             </svg>
             <p>The lamp comes in one look: a black body lit from inside by LEDs that slowly fade from one colour to the next.</p>
-            <button type="button" class="builder-add" id="lamp-add">Add a lamp</button>
-          </div>
-          <div class="order-panel is-off" id="order-panel" aria-hidden="true">
-            <div class="order-panel-inner">
-              <div class="builder-order" id="builder-order"></div>
-              <button type="button" class="builder-add" id="order-back">Add more</button>
-            </div>
+            <span class="lamp-qty">
+              <button type="button" class="qty-btn" id="lamp-minus" aria-label="One less lamp">&minus;</button>
+              <span class="n" id="lamp-n">0</span>
+              <button type="button" class="qty-btn" id="lamp-plus" aria-label="One more lamp">+</button>
+            </span>
           </div>
           </div>
           <div class="builder-step-row">
@@ -1202,7 +1186,6 @@
           <div class="builder-summary">
             <span id="builder-pick" aria-live="polite">Tap a colour to add it</span>
             <span class="builder-actions">
-              <button type="button" class="builder-review" id="builder-review" hidden>Review</button>
               <a class="builder-cta" id="builder-cta" href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">Email to Order</a>
             </span>
           </div>
@@ -1461,12 +1444,8 @@
     var item = 'd20';
     var MAX = 5;                 // most items per order
     var order = [];              // [{ item: 'd20', chip: colour chip or null for the lamp, qty: 1 }]
-    var orderBox = document.getElementById('builder-order');
-    var orderPanel = document.getElementById('order-panel');
-    var reviewBtn = document.getElementById('builder-review');
+    var lampMinus = document.getElementById('lamp-minus'), lampPlus = document.getElementById('lamp-plus'), lampN = document.getElementById('lamp-n');
     var clearBtn = document.getElementById('builder-clear');
-    var reviewing = false;       // step 2 shows the order list instead of the colours
-    var lampAdd = document.getElementById('lamp-add');
     var colorsRow = builder.querySelector('#colour-step .colors-row');
     var prices = { d20: 40, d12: 35, lamp: 55 };
     var itemBtns = builder.querySelectorAll('.builder-item');
@@ -1520,32 +1499,36 @@
       // Step 2 keeps the same height for every item: the colour grid and the lamp note
       // share one grid cell and the one not in use is only made invisible
       var total = count();
-      if (!total) reviewing = false;
-      var showColours = it.colours && !reviewing, showLamp = item === 'lamp' && !reviewing;
+      var showColours = it.colours, showLamp = item === 'lamp';
       colourStep.classList.toggle('is-off', !showColours);
       colourStep.setAttribute('aria-hidden', !showColours);
       document.getElementById('swatch-legend').classList.toggle('is-off', !showColours);
       lampNote.classList.toggle('is-off', !showLamp);
       lampNote.setAttribute('aria-hidden', !showLamp);
-      orderPanel.classList.toggle('is-off', !reviewing);
-      orderPanel.setAttribute('aria-hidden', !reviewing);
-      colourHeading.lastChild.textContent = reviewing ? 'Your order' : it.colours ? 'Pick colours' : (item === 'lamp' ? 'Colour' : 'Colours');
-      reviewBtn.hidden = !total;
+      colourHeading.lastChild.textContent = it.colours ? 'Pick colours' : (item === 'lamp' ? 'How many' : 'Colours');
       // Hidden without leaving the layout, so the row never changes height
       clearBtn.style.visibility = total ? 'visible' : 'hidden';
       clearBtn.setAttribute('aria-hidden', !total);
-      reviewBtn.textContent = reviewing ? 'Done' : 'Review';
-      reviewBtn.setAttribute('aria-pressed', reviewing);
       // Stock is per die: "in-stock" class for the D20, data-stock-d12 for the D12
       function inStock(c) { return item === 'd20' ? c.classList.contains('in-stock') : item === 'd12' ? c.hasAttribute('data-stock-d12') : false; }
       function onHold(c) { return item === 'd12' && c.hasAttribute('data-hold-d12'); }
       chips.forEach(function(c) {
         var n = qtyOf(item, c), on = n > 0;
-        var badge = c.querySelector('.chip-count');
+        var badge = c.querySelector('.chip-count'), minus = c.querySelector('.chip-minus');
         if (on) {
           if (!badge) { badge = document.createElement('b'); badge.className = 'chip-count'; badge.setAttribute('aria-hidden', 'true'); c.appendChild(badge); }
           badge.textContent = '\u00d7' + n;
-        } else if (badge) badge.remove();
+          if (!minus) {
+            minus = document.createElement('button'); minus.type = 'button'; minus.className = 'qty-btn chip-minus'; minus.textContent = '\u2212';
+            minus.addEventListener('click', function(e) { e.stopPropagation(); remove(item, c); });
+            minus.addEventListener('keydown', function(e) { e.stopPropagation(); });
+            c.appendChild(minus);
+          }
+          minus.setAttribute('aria-label', 'Remove one ' + colourName(c));
+        } else {
+          if (badge) badge.remove();
+          if (minus) minus.remove();
+        }
         c.classList.toggle('stock-now', inStock(c));
         c.classList.toggle('hold-now', onHold(c));
         var hb = c.querySelector('.hold-badge');
@@ -1564,7 +1547,10 @@
         c.setAttribute('aria-disabled', total >= MAX);
       });
       colorsRow.classList.toggle('maxed', total >= MAX);
-      lampAdd.disabled = total >= MAX;
+      var lamps = qtyOf('lamp', null);
+      lampN.textContent = lamps;
+      lampMinus.disabled = !lamps;
+      lampPlus.disabled = total >= MAX;
       renderOrder(total);
 
     }
@@ -1583,52 +1569,33 @@
       order.push({ item: it, chip: chip, qty: 1 });
       update();
     }
-    function change(i, d) {
-      if (d > 0 && count() >= MAX) return;
-      order[i].qty += d;
-      if (order[i].qty <= 0) order.splice(i, 1);
+    function remove(it, chip) {
+      for (var i = 0; i < order.length; i++) if (order[i].item === it && order[i].chip === chip) {
+        if (--order[i].qty <= 0) order.splice(i, 1);
+        break;
+      }
       update();
     }
     function money(n) { return '$' + n; }
 
     function renderOrder(total) {
-      orderBox.innerHTML = '';
-      order.forEach(function(l, i) {
-        var row = document.createElement('div');
-        row.className = 'order-line';
-        var name = document.createElement('span'); name.className = 'order-name'; name.textContent = label(l);
-        var q = document.createElement('span'); q.className = 'order-qty';
-        var minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '\u2212';
-        minus.setAttribute('aria-label', 'One less ' + label(l));
-        minus.addEventListener('click', function() { change(i, -1); });
-        var n = document.createElement('span'); n.className = 'n'; n.textContent = l.qty;
-        var plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+';
-        plus.setAttribute('aria-label', 'One more ' + label(l));
-        plus.disabled = total >= MAX;
-        plus.addEventListener('click', function() { change(i, 1); });
-        q.appendChild(minus); q.appendChild(n); q.appendChild(plus);
-        var pr = document.createElement('span'); pr.className = 'order-price'; pr.textContent = money(prices[l.item] * l.qty);
-        row.appendChild(name); row.appendChild(q); row.appendChild(pr);
-        orderBox.appendChild(row);
-      });
-
       cta.textContent = 'Email to Order';
       if (!total) {
-        pick.textContent = item === 'lamp' ? 'Tap Add a lamp above' : 'Tap a colour to add it';
+        pick.textContent = item === 'lamp' ? 'Tap + to add a lamp' : 'Tap a colour to add it';
         cta.href = item === 'lamp' ? mail('Phase Shift RGB Lamp Order') : mail('Custom ' + (item === 'd12' ? 'D12' : 'D20') + ' Dice Order');
         return;
       }
       var sum = order.reduce(function(t, l) { return t + prices[l.item] * l.qty; }, 0);
+      var lines = order.map(function(l) { return l.qty + ' x ' + label(l) + ' (' + money(prices[l.item] * l.qty) + ')'; });
       pick.textContent = total + (total === 1 ? ' item, ' : ' items, ') + money(sum) + (total >= MAX ? ' (max)' : '');
       pick.title = total >= MAX ? 'Up to 5 items per order. For more, send an email.' : '';
-      var lines = order.map(function(l) { return l.qty + ' x ' + label(l) + ' (' + money(prices[l.item] * l.qty) + ')'; });
       var onlyLamps = order.every(function(l) { return l.item === 'lamp'; });
       cta.href = mail(onlyLamps ? 'Phase Shift RGB Lamp Order' : 'Dice Vault Order',
         "Hi Kyle, I'd like to order:\n\n" + lines.join('\n') + '\n\nTotal: ' + money(sum));
     }
 
     itemBtns.forEach(function(b) {
-      b.addEventListener('click', function() { item = b.dataset.item; reviewing = false; update(); });
+      b.addEventListener('click', function() { item = b.dataset.item; update(); });
     });
     chips.forEach(function(c) {
       c.setAttribute('role', 'button');
@@ -1639,10 +1606,9 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); }
       });
     });
-    lampAdd.addEventListener('click', function() { add('lamp', null); });
-    reviewBtn.addEventListener('click', function() { reviewing = !reviewing; update(); });
-    clearBtn.addEventListener('click', function() { order = []; reviewing = false; update(); });
-    document.getElementById('order-back').addEventListener('click', function() { reviewing = false; update(); });
+    lampPlus.addEventListener('click', function() { add('lamp', null); });
+    lampMinus.addEventListener('click', function() { remove('lamp', null); });
+    clearBtn.addEventListener('click', function() { order = []; update(); });
     update();
     // Columns change at the phone breakpoint, so recheck which corner the On Hold pill sits in
     addEventListener('resize', update);
@@ -1651,7 +1617,7 @@
     var forgeBuild = document.getElementById('forge-build');
     if (forgeBuild) forgeBuild.addEventListener('click', function(e) {
       e.preventDefault();
-      item = 'd12'; reviewing = false; update();
+      item = 'd12'; update();
       builder.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   })();

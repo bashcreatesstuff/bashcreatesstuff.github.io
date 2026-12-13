@@ -720,9 +720,21 @@
   .builder-clear { background: none; border: 0; padding: 0.2rem 0.1rem; color: var(--muted); font: inherit; font-size: 0.74rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
   .builder-clear:hover { color: var(--text, #f0f0fa); }
   .builder-step-end { display: inline-flex; align-items: center; gap: 0.7rem; margin-left: auto; }
-  /* Shown at 5 items; hidden without leaving the layout, so the row never changes height */
+  /* The note for orders over 5 shows at 5 items. On wider screens it takes the place of the colour key beside
+     "Pick colours" (placed over it, so nothing moves); on phones, where the key is hidden, it sits beside Clear all. */
   .builder-max-note { font-size: 0.74rem; color: var(--muted); visibility: hidden; }
   .builder-max-note.on { visibility: visible; }
+  .builder-step-row { position: relative; }
+  .builder-max-note.side { position: absolute; right: 0; top: 50%; transform: translateY(-50%); max-width: 14rem; text-align: right; line-height: 1.35; text-wrap: balance; }
+  #builder-max-note { display: none; }
+  .builder-step-row .swatch-legend.maxed { visibility: hidden; }
+  @media (max-width: 520px) {
+    .builder-max-note.side { display: none; }
+    /* Phones: Clear all stays beside the heading and the note takes its own line under it */
+    .builder-step-end { display: contents; }
+    .builder-clear { margin-left: auto; white-space: nowrap; }
+    #builder-max-note.on { display: block; order: 3; flex-basis: 100%; margin-top: -0.3rem; }
+  }
   /* Quantity buttons: the lamp's stepper, and the minus on any colour that's in the order */
   .qty-btn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--accent); background: transparent; color: var(--text, #f0f0fa); font: inherit; font-size: 1rem; line-height: 1; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .qty-btn:hover:not(:disabled) { background: rgba(124,111,224,0.2); }
@@ -1064,6 +1076,7 @@
           </div>
           <div class="builder-step-row">
             <h2 class="builder-step" id="colour-heading"><span>2</span>Pick a colour</h2>
+            <span class="builder-max-note side" id="builder-max-note-side" aria-hidden="true">For large orders, please reach out by email.</span>
             <div class="swatch-legend" id="swatch-legend">
               <div class="swatch-legend-swatch"></div>
               <div class="swatch-legend-labels">
@@ -1167,7 +1180,7 @@
           <div class="builder-step-row">
             <h2 class="builder-step"><span>3</span>Email to order</h2>
             <span class="builder-step-end">
-              <span class="builder-max-note" id="builder-max-note">For more than 5, send an email.</span>
+              <span class="builder-max-note" id="builder-max-note">For large orders, please reach out by email.</span>
               <button type="button" class="builder-clear" id="builder-clear">Clear all</button>
             </span>
           </div>
@@ -1434,7 +1447,7 @@
     var order = [];              // [{ item: 'd20', chip: colour chip or null for the lamp, qty: 1 }]
     var lampMinus = document.getElementById('lamp-minus'), lampPlus = document.getElementById('lamp-plus'), lampN = document.getElementById('lamp-n');
     var clearBtn = document.getElementById('builder-clear');
-    var maxNote = document.getElementById('builder-max-note');
+    var maxNote = document.getElementById('builder-max-note'), maxNoteSide = document.getElementById('builder-max-note-side');
     var colorsRow = builder.querySelector('#colour-step .colors-row');
     var prices = { d20: 40, d12: 35, lamp: 55 };
     var itemBtns = builder.querySelectorAll('.builder-item');
@@ -1499,6 +1512,8 @@
       clearBtn.style.visibility = total ? 'visible' : 'hidden';
       clearBtn.setAttribute('aria-hidden', !total);
       maxNote.classList.toggle('on', total >= MAX);
+      maxNoteSide.classList.toggle('on', total >= MAX);
+      document.getElementById('swatch-legend').classList.toggle('maxed', total >= MAX);
       // Stock is per die: "in-stock" class for the D20, data-stock-d12 for the D12
       function inStock(c) { return item === 'd20' ? c.classList.contains('in-stock') : item === 'd12' ? c.hasAttribute('data-stock-d12') : false; }
       chips.forEach(function(c) {

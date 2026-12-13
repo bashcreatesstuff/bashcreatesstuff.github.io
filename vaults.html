@@ -711,9 +711,10 @@
   .die-num { font-weight: 800; text-anchor: middle; }
   #colour-step .color-chip:hover .die-face { stroke: var(--muted); }
   #colour-step .color-chip:not(.stock-now) .stock-badge:not(.hold-badge) { visibility: hidden; }
-  /* On Hold: a finished vault set aside for a buyer. data-hold-d12 on a chip marks a held D12;
-     its "On Hold" pill shows only while the D12 is picked. */
+  /* On Hold: a finished D12 that's in stock but set aside for a buyer. The chip keeps data-stock-d12
+     and its In Stock pill, and data-hold-d12 adds an "On Hold" pill just under it (D12 picked only). */
   #colour-step .color-chip:not(.hold-now) .hold-badge { visibility: hidden; }
+  #colour-step .stock-badge.hold-badge { top: 17px; }
   .stock-badge.hold-badge {
     color: #f0b45a !important;
     background: rgba(240, 180, 90, 0.12);
@@ -1060,9 +1061,10 @@
           <div id="colour-step">
         <div class="colors-row">
           <!-- Colours run in pairs: each colour, then its flip (body and number colours swapped) -->
-              <div class="color-chip" data-colour="eldritch-purple" data-hold-d12>
+              <div class="color-chip" data-colour="eldritch-purple" data-stock-d12 data-hold-d12>
                 <div class="color-swatch" style="background: linear-gradient(135deg, #1a1a1a 60%, #6b21a8 60%);"></div>
                 <span>Eldritch Purple</span>
+                <span class="stock-badge">In Stock</span>
                 <span class="stock-badge hold-badge">On Hold</span>
               </div>
               <div class="color-chip" data-colour="hex-purple">
@@ -1126,9 +1128,10 @@
                 <div class="color-swatch" style="background: linear-gradient(135deg, #ffffff 60%, #c9a3dc 60%);"></div>
                 <span>Lavender Frost</span>
               </div>
-              <div class="color-chip" data-colour="sakura-pink" data-hold-d12>
+              <div class="color-chip" data-colour="sakura-pink" data-stock-d12 data-hold-d12>
                 <div class="color-swatch" style="background: linear-gradient(135deg, #e8afcf 60%, #ffffff 60%);"></div>
                 <span>Sakura Pink</span>
+                <span class="stock-badge">In Stock</span>
                 <span class="stock-badge hold-badge">On Hold</span>
               </div>
               <div class="color-chip" data-colour="sakura-frost">
@@ -1468,7 +1471,7 @@
         c.classList.toggle('hold-now', onHold(c));
         c.classList.toggle('selected', on);
         c.setAttribute('aria-pressed', on);
-        c.setAttribute('aria-label', colourName(c) + (inStock(c) ? ', in stock' : onHold(c) ? ', on hold' : ''));
+        c.setAttribute('aria-label', colourName(c) + (inStock(c) ? ', in stock' : '') + (onHold(c) ? ', on hold' : ''));
       });
 
       if (item === 'lamp') {

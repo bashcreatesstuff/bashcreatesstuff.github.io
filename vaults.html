@@ -567,6 +567,22 @@
     transition: background 0.15s;
   }
   .tile-contact .cta:hover { background: #6a5ed0; }
+  .biz-portrait { height: 120px; object-fit: contain; flex-shrink: 0; }
+  .biz-etransfer { font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; }
+  /* Wide screens: the tile is as tall as the Pinsomnia tile beside it, so scale the contents up to use the space */
+  @media (min-width: 1150px) {
+    .tile-contact { padding: 1.4rem 1.9rem; gap: 1rem; }
+    .tile-contact .biz-name { font-size: 2.2rem; }
+    .tile-contact .biz-owner { font-size: 1rem; }
+    .biz-lower { gap: 1.4rem; }
+    .biz-portrait { height: 158px; }
+    .tile-contact .links { gap: 0.65rem; }
+    .tile-contact a { font-size: 1rem; }
+    .tile-contact .cta { font-size: 0.95rem; padding: 0.65rem 1.6rem; }
+    .biz-etransfer { font-size: 0.8rem; }
+    .et-text { max-width: 11.5em; }
+    .tile-contact .biz-tagline { font-size: 0.85rem; }
+  }
 
   /* Lightbox */
   .lightbox {
@@ -992,18 +1008,18 @@
         <span class="biz-owner">(Kyle J)</span>
       </div>
       <div class="biz-lower">
-        <img src="BashProfilePic.png" alt="Bash Creates logo" style="height: 120px; object-fit: contain; flex-shrink: 0;">
+        <img src="BashProfilePic.png" alt="Bash Creates logo" class="biz-portrait">
         <div class="links">
           <a href="mailto:info@bashcreates.ca">info@bashcreates.ca</a>
           <a href="https://bashcreates.ca/vaults">bashcreates.ca/vaults</a>
           <a class="cta" href="mailto:info@bashcreates.ca?subject=Custom%20D20%20Dice%20Order">Email to Order</a>
-          <span style="font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem;">
-            E-transfers accepted at info@bashcreates.ca
+          <span class="biz-etransfer">
+            <span class="et-text">E-transfers accepted at info@bashcreates.ca</span>
             <button id="copy-email-btn" title="Copy email" style="background: none; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); cursor: pointer; padding: 3px 6px; line-height: 1; display: inline-flex; flex-direction: column; align-items: center; gap: 2px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span style="font-size: 0.55rem;">Copy</span></button>
           </span>
-          <span class="biz-tagline">🇨🇦 All items designed, printed &amp; hand assembled in Canada</span>
         </div>
       </div>
+      <span class="biz-tagline">🇨🇦 All items designed, printed &amp; hand assembled in Canada</span>
     </div>
 
     <!-- Pinsomnia tile -->
@@ -1378,7 +1394,7 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
-<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.48 &nbsp;·&nbsp; Updated Dec 13, 2026</span></footer>
+<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.49 &nbsp;·&nbsp; Updated Dec 13, 2026</span></footer>
 <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 
 <script>

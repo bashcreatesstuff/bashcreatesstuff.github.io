@@ -66,7 +66,7 @@
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 1120px;
+    max-width: 1280px;
   }
 
   .avatar {
@@ -108,6 +108,7 @@
   .lamp-details { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 1.6rem 1rem 0.8rem; font-size: 0.8rem; line-height: 1.5; color: #f0f0fa; background: linear-gradient(to top, rgba(10,9,20,0.9), rgba(10,9,20,0)); pointer-events: none; }
   .lamp-details strong, .tile-caption strong { font-family: 'Space Mono', monospace; }
   .care-note { margin: 0.6rem 0 0; padding: 0.5rem 0 0 0; border: none; border-top: 1px solid var(--border); border-radius: 0; font-size: 0.8rem; line-height: 1.5; color: var(--muted); }
+  .care-note-plain { border-top: none; margin-top: 0.35rem; padding-top: 0; }
   .care-note strong { color: var(--text, #f0f0fa); font-weight: 600; }
   .print-time {
     display: flex;
@@ -1206,13 +1207,14 @@
             <li>Start collecting dice. And more dice. And even more dice.</li>
           </ol>
           <p class="care-note"><strong>Protect your loot:</strong> Dice Vaults and lamps are printed in PLA, which can soften and warp in high heat. Please don't leave them in a hot car, a sunny window, or near a heater or fireplace.</p>
+          <p class="care-note care-note-plain"><strong>Colours:</strong> Connector and screw colours may differ slightly from the photos, depending on filament and screw availability.</p>
         </div>
       </div>
     </div>
 
     <!-- Hero group shot -->
     <div class="tile tile-2x2">
-      <img src="dice-photos/dice-vault-group-overhead.jpg" alt="Top-down view of all four Dice Vault colours" class="tile-media">
+      <img src="dice-photos/dice-vault-group-overhead.jpg" alt="Top-down view of all four Dice Vault colours" class="tile-media" style="object-position: 90% 50%">
       <span class="tile-caption">Some of the loot</span>
     </div>
 
@@ -1436,7 +1438,7 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
-<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.55 &nbsp;·&nbsp; Updated Jan 1, 2027</span></footer>
+<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.56 &nbsp;·&nbsp; Updated Jan 1, 2027</span></footer>
 <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 
 <script>

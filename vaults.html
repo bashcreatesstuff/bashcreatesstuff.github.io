@@ -589,20 +589,20 @@
   /* Contact tile: details on the left, "In stock now" panel on the right where there's room */
   .tile-contact { flex-direction: row; align-items: stretch; gap: 1.1rem; }
   .contact-main { display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; min-width: 0; }
-  .stock-now { display: none; flex: 1 0 9.5rem; min-width: 9.5rem; flex-direction: column; justify-content: center; gap: 0.55rem; padding-left: 1.1rem; border-left: 1px solid var(--border); }
-  .stock-now-title { font-size: 0.85rem; font-weight: 600; color: var(--text, #f0f0fa); }
-  .stock-now-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
-  .stock-now-list li { display: flex; align-items: center; gap: 0.55rem; font-size: 0.8rem; color: #c8c8e0; line-height: 1.25; }
-  .stock-now-list .sn-text { display: flex; flex-direction: column; min-width: 0; }
-  .stock-now-list svg { width: 30px; height: 30px; flex-shrink: 0; overflow: visible; }
-  .stock-now-list .sn-price { color: var(--muted); font-size: 0.74rem; }
-  .stock-now-note { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+  .instock-panel { display: none; flex: 1 0 9.5rem; min-width: 9.5rem; flex-direction: column; justify-content: center; gap: 0.55rem; padding-left: 1.1rem; border-left: 1px solid var(--border); }
+  .instock-panel-title { font-size: 0.85rem; font-weight: 600; color: var(--text, #f0f0fa); }
+  .instock-panel-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  .instock-panel-list li { display: flex; align-items: center; gap: 0.55rem; font-size: 0.8rem; color: #c8c8e0; line-height: 1.25; }
+  .instock-panel-list .sn-text { display: flex; flex-direction: column; min-width: 0; }
+  .instock-panel-list svg { width: 30px; height: 30px; flex-shrink: 0; overflow: visible; }
+  .instock-panel-list .sn-price { color: var(--muted); font-size: 0.74rem; }
+  .instock-panel-note { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
   @media (min-width: 1150px) { .contact-main { gap: 1rem; } }
-  @media (min-width: 1220px), (min-width: 521px) and (max-width: 860px) { .stock-now:not([hidden]) { display: flex; } }
+  @media (min-width: 1220px), (min-width: 521px) and (max-width: 860px) { .instock-panel:not([hidden]) { display: flex; } }
   @media (max-width: 520px) {
     .tile-contact { flex-direction: column; }
     .contact-main { align-self: stretch; }
-    .stock-now:not([hidden]) { display: flex; padding-left: 0; border-left: none; padding-top: 0.9rem; border-top: 1px solid var(--border); align-self: stretch; }
+    .instock-panel:not([hidden]) { display: flex; padding-left: 0; border-left: none; padding-top: 0.9rem; border-top: 1px solid var(--border); align-self: stretch; }
   }
 
   /* Lightbox */
@@ -1049,10 +1049,10 @@
       <span class="biz-tagline">🇨🇦 All items designed, printed &amp; hand assembled in Canada</span>
       </div>
       <!-- Filled in by the script from the In Stock badges on the colour chips -->
-      <div class="stock-now" id="stock-now" hidden>
-        <span class="stock-now-title">In stock now</span>
-        <ul class="stock-now-list"></ul>
-        <span class="stock-now-note"></span>
+      <div class="instock-panel" id="instock-panel" hidden>
+        <span class="instock-panel-title">In stock now</span>
+        <ul class="instock-panel-list"></ul>
+        <span class="instock-panel-note"></span>
       </div>
     </div>
 
@@ -1466,7 +1466,7 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
-<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.58 &nbsp;·&nbsp; Updated Jan 1, 2027</span></footer>
+<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.59 &nbsp;·&nbsp; Updated Jan 1, 2027</span></footer>
 <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 
 <script>
@@ -1542,9 +1542,9 @@
     });
     // "In stock now" panel on the contact tile, built from the same In Stock badges as the picker
     (function() {
-      var box = document.getElementById('stock-now');
+      var box = document.getElementById('instock-panel');
       if (!box) return;
-      var list = box.querySelector('.stock-now-list'), note = box.querySelector('.stock-now-note');
+      var list = box.querySelector('.instock-panel-list'), note = box.querySelector('.instock-panel-note');
       var rows = [];
       chips.forEach(function(c) {
         var sw = c.querySelector('.color-swatch');

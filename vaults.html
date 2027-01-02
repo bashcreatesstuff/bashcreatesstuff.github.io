@@ -586,6 +586,25 @@
     .tile-contact .biz-tagline { font-size: 0.85rem; }
   }
 
+  /* Contact tile: details on the left, "In stock now" panel on the right where there's room */
+  .tile-contact { flex-direction: row; align-items: stretch; gap: 1.1rem; }
+  .contact-main { display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; min-width: 0; }
+  .stock-now { display: none; flex: 1 0 9.5rem; min-width: 9.5rem; flex-direction: column; justify-content: center; gap: 0.55rem; padding-left: 1.1rem; border-left: 1px solid var(--border); }
+  .stock-now-title { font-size: 0.85rem; font-weight: 600; color: var(--text, #f0f0fa); }
+  .stock-now-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  .stock-now-list li { display: flex; align-items: center; gap: 0.55rem; font-size: 0.8rem; color: #c8c8e0; line-height: 1.25; }
+  .stock-now-list .sn-text { display: flex; flex-direction: column; min-width: 0; }
+  .stock-now-list svg { width: 30px; height: 30px; flex-shrink: 0; overflow: visible; }
+  .stock-now-list .sn-price { color: var(--muted); font-size: 0.74rem; }
+  .stock-now-note { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+  @media (min-width: 1150px) { .contact-main { gap: 1rem; } }
+  @media (min-width: 1220px), (min-width: 521px) and (max-width: 860px) { .stock-now:not([hidden]) { display: flex; } }
+  @media (max-width: 520px) {
+    .tile-contact { flex-direction: column; }
+    .contact-main { align-self: stretch; }
+    .stock-now:not([hidden]) { display: flex; padding-left: 0; border-left: none; padding-top: 0.9rem; border-top: 1px solid var(--border); align-self: stretch; }
+  }
+
   /* Lightbox */
   .lightbox {
     display: none;
@@ -1010,6 +1029,7 @@
 
     <!-- Contact tile -->
     <div class="tile tile-2x1 tile-contact">
+      <div class="contact-main">
       <div class="biz">
         <span class="biz-name">BASH CREATES</span>
         <span class="biz-owner">(Kyle J)</span>
@@ -1027,6 +1047,13 @@
         </div>
       </div>
       <span class="biz-tagline">🇨🇦 All items designed, printed &amp; hand assembled in Canada</span>
+      </div>
+      <!-- Filled in by the script from the In Stock badges on the colour chips -->
+      <div class="stock-now" id="stock-now" hidden>
+        <span class="stock-now-title">In stock now</span>
+        <ul class="stock-now-list"></ul>
+        <span class="stock-now-note"></span>
+      </div>
     </div>
 
     <!-- Pinsomnia tile -->
@@ -1439,7 +1466,7 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
-<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.57 &nbsp;·&nbsp; Updated Jan 1, 2027</span></footer>
+<footer>bashcreates.ca &nbsp;·&nbsp; <a href="https://bashcreatesstuff.github.io" style="color: inherit; text-decoration: none;">bashcreatesstuff.github.io</a><br><span>✦ Portrait art by Sif the Artist</span><br><span>&copy; <span class="copy-year">2026</span> Bash Creates. All rights reserved.</span><br><span class="page-version">v1.58 &nbsp;·&nbsp; Updated Jan 1, 2027</span></footer>
 <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 
 <script>
@@ -1513,6 +1540,34 @@
         sw.dataset.body = cols[0]; sw.dataset.text = cols[1];
       }
     });
+    // "In stock now" panel on the contact tile, built from the same In Stock badges as the picker
+    (function() {
+      var box = document.getElementById('stock-now');
+      if (!box) return;
+      var list = box.querySelector('.stock-now-list'), note = box.querySelector('.stock-now-note');
+      var rows = [];
+      chips.forEach(function(c) {
+        var sw = c.querySelector('.color-swatch');
+        if (c.classList.contains('in-stock')) rows.push({ name: colourName(c) + ' D20', price: items.d20.price, die: 'd20', sw: sw });
+        if (c.hasAttribute('data-stock-d12')) rows.push({ name: colourName(c) + ' D12', price: items.d12.price, die: 'd12', sw: sw });
+      });
+      rows.slice(0, 5).forEach(function(r) {
+        var sh = shapes[r.die];
+        var li = document.createElement('li');
+        li.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="' + sh.points + '" fill="' + r.sw.dataset.body + '"/>' +
+          '<text x="50" y="' + sh.y + '" font-size="' + sh.size + '" font-weight="700" text-anchor="middle" fill="' + r.sw.dataset.text + '">' + sh.label + '</text></svg>' +
+          '<span class="sn-text"><span class="sn-name"></span><span class="sn-price"></span></span>';
+        li.querySelector('.sn-name').textContent = r.name;
+        li.querySelector('.sn-price').textContent = r.price;
+        list.appendChild(li);
+      });
+      note.textContent = rows.length
+        ? 'Ready for pickup in Kamloops.'
+        : 'Nothing in stock right now. Vaults are made to order in about a week.';
+      if (!rows.length) list.remove();
+      box.hidden = false;
+    })();
+
     var currentShape = null;
     function drawSwatches(shape) {
       if (shape === currentShape) return;
